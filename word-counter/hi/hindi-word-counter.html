@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+
+  <title>Hindi Word Counter – हिंदी शब्द गिनती ऑनलाइन | Wordcnt</title>
+
+  <meta name="description" content="Hindi Word Counter – हिंदी टेक्स्ट के शब्द, अक्षर, पेज और रीडिंग टाइम गिनने का मुफ्त ऑनलाइन टूल। 100% browser-based, no login, no tracking.">
+  <meta name="keywords" content="hindi word counter, हिंदी शब्द गिनती, hindi word count online, हिंदी अक्षर गिनती">
+  <meta name="author" content="Wordcnt">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#4f46e5">
+
+  <link rel="canonical" href="https://wordcnt.com/hindi-word-counter.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Hindi Word Counter – हिंदी शब्द गिनती ऑनलाइन">
+  <meta property="og:description" content="हिंदी टेक्स्ट के शब्द, अक्षर और रीडिंग टाइम तुरंत जानें। 100% private.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wordcnt.com/hindi-word-counter.html">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+
+
+  <link rel="canonical" href="https://wordcnt.com/hindi-word-counter.html">
+  <link rel="alternate" hreflang="hi" href="https://wordcnt.com/hindi-word-counter.html">
+<link rel="alternate" hreflang="en" href="https://wordcnt.com/">
+<link rel="alternate" hreflang="x-default" href="https://wordcnt.com/">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Hindi Word Counter",
+    "applicationCategory": "TextAnalysisApplication",
+    "operatingSystem": "Web",
+    "url": "https://wordcnt.com/hindi-word-counter.html",
+    "description": "Hindi Word Counter – हिंदी शब्द, अक्षर, पेज और रीडिंग टाइम गिनने का 100% browser-based टूल। No login, no tracking.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+
+<body class="hindi-page">
+
+<!-- ================= HEADER ================= -->
+<a href="index.html" class="active">Home</a>
+
+
+  </div>
+</header>
+
+
+<!-- ================= MAIN ================= -->
+<main class="app">
+
+  <!-- Intro -->
+  <section class="intro">
+    <h1>Hindi Word Counter – हिंदी शब्द गिनती ऑनलाइन</h1>
+    <p class="subline">
+      हिंदी टेक्स्ट के शब्द, अक्षर, पेज और रीडिंग टाइम तुरंत जानें।
+    </p>
+  </section>
+
+  <!-- Editor -->
+  <section class="editor">
+
+    <div class="language-badge" id="languageBadge">
+      Language detected
+    </div>
+
+    <textarea
+      id="textInput"
+      placeholder="✍️ यहां अपना हिंदी या अंग्रेज़ी टेक्स्ट लिखें या पेस्ट करें…"
+      autocomplete="off"
+      autocapitalize="sentences"
+      spellcheck="false"
+      inputmode="text">
+    </textarea>
+
+    <div class="trust-line">
+      <span>100% browser-based</span>
+      <span class="dot">•</span>
+      <span>No login</span>
+      <span class="dot">•</span>
+      <span>No tracking</span>
+      <span class="dot">•</span>
+      <span>Instant</span>
+    </div>
+
+    <div class="instant-line">
+      Instant word count, reading time & page estimate – updated live.
+    </div>
+
+  </section>
+
+  <!-- Primary Stats -->
+  <section class="stats stats-primary">
+
+    <div class="stat-card stat-primary">
+      <strong id="words">0</strong>
+      <span>Words</span>
+    </div>
+
+    <div class="stat-card">
+      <strong id="chars">0</strong>
+      <span>Characters</span>
+    </div>
+
+    <div class="stat-card">
+      <strong id="pages">0</strong>
+      <span>Pages</span>
+
+      <select id="pageType">
+        <option value="250">Blog / Article (A4)</option>
+        <option value="300">Academic (A4)</option>
+        <option value="400">Book / Novel</option>
+        <option value="180">Handwritten / Exam</option>
+      </select>
+
+      <small class="note">Estimated A4 page</small>
+    </div>
+
+  </section>
+
+  <!-- Secondary Stats -->
+  <section class="stats stats-secondary">
+
+    <div class="stat-card">
+      <strong id="charsNoSpace">0</strong>
+      <span>No-space Characters</span>
+    </div>
+
+    <div class="stat-card">
+      <strong id="readingTime">—</strong>
+      <span>Reading</span>
+    </div>
+
+    <div class="stat-card">
+      <strong id="speakingTime">—</strong>
+      <span>Speaking</span>
+    </div>
+
+  </section>
+
+  <!-- Actions -->
+  <section class="actions">
+    <button type="button" onclick="copyText()">📋 Copy</button>
+    <button type="button" class="ghost" onclick="clearText()">🗑 Clear</button>
+  </section>
+
+  <!-- ================= TOP KEYWORDS ================= -->
+<div class="keywords-wrapper" id="keywordsWrapper" style="display:none">
+  <div class="keywords-header">
+    <h3>Top Keywords</h3>
+    <span class="hint">Auto-generated • Hindi + English</span>
+  </div>
+
+  <div class="keywords-grid" id="keywords"></div>
+
+  <div class="keywords-actions">
+    <button onclick="copyKeywordsComma()">📋 Copy (Comma)</button>
+    <button class="ghost" onclick="copyKeywordsHashtag()"># Copy (Hashtag)</button>
+  </div>
+</div>
+
+</section>
+
+
+  <!-- Word Target -->
+  <div class="word-target">
+    <label>Word Target:</label>
+    <select id="wordTarget">
+      <option value="0">No Target</option>
+      <option value="300">300 words</option>
+      <option value="500">500 words</option>
+      <option value="1000">1000 words</option>
+      <option value="1500">1500 words</option>
+    </select>
+    <div id="targetStatus"></div>
+  </div>
+
+  <!-- SEO Content -->
+  <section class="seo-content">
+
+    <h2>हिंदी वर्ड काउंटर क्या है?</h2>
+    <p>
+      Hindi Word Counter एक मुफ्त ऑनलाइन टूल है जिसकी मदद से आप हिंदी टेक्स्ट के
+      शब्द, अक्षर, पेज और रीडिंग टाइम तुरंत जान सकते हैं।
+    </p>
+
+    <h3>यह टूल किसके लिए उपयोगी है?</h3>
+    <ul>
+      <li>छात्र और परीक्षा देने वाले</li>
+      <li>पत्रकार और लेखक</li>
+      <li>ब्लॉगर और कंटेंट क्रिएटर</li>
+      <li>हिंदी में काम करने वाले प्रोफेशनल</li>
+    </ul>
+
+    <h3>मुख्य विशेषताएं</h3>
+    <ul>
+      <li>100% browser-based – कोई सर्वर नहीं</li>
+      <li>हिंदी और अंग्रेज़ी दोनों के लिए</li>
+      <li>No login, no tracking</li>
+      <li>Instant और accurate परिणाम</li>
+    </ul>
+
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <p class="copyright">
+    © <span id="year"></span> Wordcnt (wordcnt.com)
+  </p>
+  <p class="footer-note">
+    No AI writing • No tracking • Privacy-first tool
+  </p>
+</footer>
+<script src="/assets/app.js"></script>
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

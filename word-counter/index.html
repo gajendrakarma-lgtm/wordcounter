@@ -64,7 +64,7 @@
 
   <meta charset="UTF-8">
 
-<title>Smart Word Counter – Fast, Private & Accurate</title>
+<title>Hindi & English Word Counter - Free, Accurate, Private | Wordcnt</title>
 <meta name="description" content="Count words, characters, pages and reading time instantly. 100% browser-based. No login. No tracking. Hindi & English supported.">
 
 
@@ -76,8 +76,11 @@
   <link rel="canonical" href="https://wordcnt.com/">
 
 
-<meta property="og:title" content="Smart Word Counter">
-<meta property="og:description" content="Fast. Private. Accurate. Built for serious writing.">
+<meta property="og:title" content="Hindi & English Word Counter - Free, Accurate, Private">
+
+
+<meta property="og:description" content="Count words, characters, pages and reading time instantly. 100% browser-based. No login. No tracking.">
+
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordcnt.com/">
 
@@ -87,76 +90,65 @@
 
   <link rel="icon" href="favicon.ico" type="image/x-icon">
 
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
 <link rel="stylesheet" href="assets/style.css">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-</head> 
-<body>
 
 <!-- ================= HEADER ================= -->
-
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="logo">Wordcnt<span>.</span></div>
-      <div class="tagline">Smart Word Counter</div>
-    </div>
+<a href="/" class="logo">
+
+    Wordcnt<span>.</span>
+  </a>
+  <div class="tagline">Smart Word Counter</div>
+</div>
 
    <nav class="top-nav">
-  <a href="/index.html" class="active">Home</a>
-
+  <a href="/" class="active" aria-current="page">Home</a>
   <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
-
   <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
-
-
-<a href="how-to-use.html">How to Use</a>
-
-
-
+  <a href="/how-to-use.html">How to Use</a>
   <a href="/privacy.html">Privacy</a>
-
   <a href="/about-us.html">About</a>
-
   <a href="/contact.html">Contact</a>
 </nav>
 
-  </div>
 
-  <!-- Mobile Menu -->
-  <div id="mobileMenu" class="mobile-menu">
-  <a href="/index.html">Home</a>
-  <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
-  <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
-  <a href="/privacy.html">Privacy</a>
-  <a href="/about-us.html">About</a>
-  <a href="/contact.html">Contact</a>
-</div>
+  </div>
+</header>
+
 
 
 <!-- ================= MAIN ================= -->
 <main class="app">
 
-  <!-- Intro -->
-<section class="intro">
-  <h1>Smart Word Counter for Hindi & English Writing</h1>
+<h1>
+  Free Hindi & English Word Counter
+  <span>(Accurate & Private)</span>
+</h1>
+
+
   <p class="subtitle">
-    Count words, characters, pages and reading time – instantly and privately.
+    Count words, characters, pages, reading time & speaking time instantly.
+100% browser-based. No login. No tracking. No data storage.
+
   </p>
+
+  <div class="intro-trust">
+    <span>✔ Hindi + English support</span>
+    <span>✔ Live word count</span>
+    <span>✔ 100% private</span>
+  </div>
 </section>
 
 
-</section>
 
 <section class="editor">
 
@@ -171,20 +163,6 @@
     placeholder="✍️ Type or paste your English or Hindi text here…"
     autocomplete="off"
     spellcheck="false"></textarea>
-
-  <div class="trust-line">
-    <span>100% browser-based</span>
-    <span class="dot">•</span>
-    <span>No login</span>
-    <span class="dot">•</span>
-    <span>No tracking</span>
-    <span class="dot">•</span>
-    <span>Instant</span>
-  </div>
-
-  <p class="instant-note">
-Instant word count, reading time & page estimate - updated live.
-</p>
 
 
   
@@ -226,7 +204,8 @@ Instant word count, reading time & page estimate - updated live.
 <section class="stats stats-secondary">
 
   <div class="stat-card">
-    <strong id="noSpaceChars">5584</strong>
+  <strong id="charsNoSpace">0</strong>
+
     <span class="stat-label">No-space Characters</span>
   </div>
 
@@ -247,12 +226,12 @@ Instant word count, reading time & page estimate - updated live.
     <span class="stat-label">Typing Speed (Live)</span>
   </div>
 
-  <div class="stat-card trust-card">
-    <span>Your text never leaves your device.</span>
-  </div>
 
 </section>
 
+<div id="keywordsWrapper">
+  <div id="keywords"></div>
+</div>
 
 
 <div id="contextBar" class="context-bar" style="display:none"></div>
@@ -297,7 +276,8 @@ Instant word count, reading time & page estimate - updated live.
   
 
 <!-- ================= TOP KEYWORDS ================= -->
-<section class="keywords-section" id="keywordsWrapper" style="display:none">
+<section class="keywords-section" id="keywordsWrapper">
+
   <div class="keywords-header">
     <h3>Top Keywords</h3>
     <span class="keywords-sub">Auto-generated • Hindi + English</span>
@@ -318,91 +298,101 @@ Instant word count, reading time & page estimate - updated live.
     
   </p> </section>
 
-
-<h2>Hindi & English Word Counter – 100% Free and Private</h2>
+  <section class="trust-intro">
 <p>
-Wordcnt is a free online word counter for Hindi and English text.
-It works entirely in your browser and instantly shows word count,
-character count, reading time, speaking time, and page estimates.
-Your text never leaves your device.
+Wordcnt is a fast and accurate word counter for Hindi and English writing.
+It counts words, characters, reading time, speaking time and pages instantly.
+Everything runs directly in your browser. No login. No tracking.
 </p>
-<ul>
-<li><a href="/hi/hindi-word-counter.html">Hindi Word Counter</a></li>
-<li><a href="/hi/hindi-character-counter.html">Hindi Character Counter</a></li>
+</section>
 
+
+  <section class="home-seo">
+
+<h2>About This Word Counter Tool</h2>
+
+<p>
+Wordcnt is a fast and accurate word counter designed for Hindi, English, and mixed writing. 
+It counts words, characters, pages, reading time, and speaking time instantly. 
+Everything runs directly in your browser, so your text never leaves your device.
+No login, no tracking, and no data storage.
+</p>
+
+<p>
+This tool is built for students, journalists, bloggers, and writers who need accurate word limits. 
+Unlike basic counters, it correctly handles Hindi Unicode text, matras, and mixed-language sentences.
+</p>
+
+<h2>Why This Word Counter Is Different</h2>
+<ul>
+<li>Accurate Hindi Unicode word counting</li>
+<li>Supports Hindi + English mixed text</li>
+<li>Instant live results</li>
+<li>Reading and speaking time estimates</li>
+<li>A4 page count estimation</li>
+<li>100% browser-based privacy</li>
+<li>No login required</li>
+<li>No text storage</li>
 </ul>
 
+<h2>How Word Count Works</h2>
+<p>
+English word counting is simple because words are separated by spaces. 
+Hindi is more complex due to matras and combined letters. 
+This tool uses Unicode-aware logic to count Hindi and English text correctly.
+</p>
 
- <section class="seo-content">
+<p>
+Examples:
+<br>भारत एक महान देश है → 5 words  
+<br>India is a great country → 5 words  
+<br>भारत is growing fast → 4 words
+</p>
 
-  <h2>Why Use Wordcnt for Hindi and English Writing?</h2>
+<h2>Character Count and Page Estimate</h2>
+<p>
+Character count helps with forms, captions, and limits. 
+The page counter estimates A4 pages for articles, exams, and assignments.
+</p>
 
+<h2>Privacy First Tool</h2>
+<p>
+Everything runs inside your browser. 
+No text is uploaded or stored anywhere. 
+This makes it safe for academic and professional writing.
+</p>
 
-  <p>
-    Smart Word Counter is a browser-based tool to count words, characters,
-    pages, and reading time in Hindi and English text. Unlike other word counters,
-    your content never leaves your device.
-  </p>
+<h2>Who Can Use This Tool</h2>
+<ul>
+<li>Students</li>
+<li>Journalists</li>
+<li>Bloggers</li>
+<li>Content writers</li>
+<li>Anyone writing in Hindi or English</li>
+</ul>
 
-  <h3>Why This Word Counter Is Different</h3>
-  <ul>
-    <li>100% browser-based, no server processing</li>
-    <li>Works for Hindi, English and mixed-language content</li>
-    <li>Ideal for students, writers, journalists and bloggers</li>
-    <li>No login, no tracking, no data storage</li>
-  </ul>
+<h2>FAQ</h2>
 
-  <h3>Who Can Use This Tool?</h3>
-  <ul>
-    <li>Writers and journalists</li>
-    <li>Students and exam aspirants</li>
-    <li>Bloggers and content creators</li>
-    <li>International users working with Hindi content</li>
-  </ul>
+<h3>Is this word counter accurate for Hindi?</h3>
+<p>Yes. It uses Unicode-based counting for accurate Hindi results.</p>
 
-  <h3>Key Features</h3>
-  <ul>
-    <li>Instant word and character count</li>
-    <li>No-space character calculation</li>
-    <li>Reading and speaking time estimation</li>
-    <li>Page count for blogs, exams, and A4 documents</li>
-    <li>100% browser-based, no login required</li>
-  </ul>
+<h3>Does it store text?</h3>
+<p>No. Everything runs locally in your browser.</p>
 
-  <!-- Hindi SEO (Hidden from UX) -->
-  <div class="seo-hindi">
-    <h3>हिंदी वर्ड काउंटर</h3>
-    <p>
-      यह टूल हिंदी लेखकों, छात्रों और पत्रकारों के लिए उपयोगी है।
-      इससे आप हिंदी टेक्स्ट के शब्द, अक्षर और रीडिंग टाइम जान सकते हैं।
-    </p>
-  </div>
+<h3>Is it free?</h3>
+<p>Yes. Completely free.</p>
 
-  <a href="/hi/hindi-word-counter.html">Hindi Word Counter</a>
+<p>
+Explore tools:
+<a href="/hi/hindi-word-counter.html">Hindi Word Counter</a> •
+<a href="/hi/hindi-character-counter.html">Hindi Character Counter</a>
+</p>
+
 
 
 </section>
 
 
-  <!-- FAQ -->
-  <section class="faq">
-    <h2>Frequently Asked Questions</h2>
-
-    <div class="faq-item">
-      <h3>What is Smart Word Counter?</h3>
-      <p>It is a browser-based tool to analyze Hindi and English text instantly.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Is it safe?</h3>
-      <p>Yes. Everything runs locally in your browser.</p>
-    </div>
-
-    <div class="faq-item">
-      <h3>Does it modify text?</h3>
-      <p>No. It only analyzes what you write.</p>
-    </div>
-  </section>
 
 </main>
 <!-- Floating compact stats -->
@@ -414,21 +404,26 @@ Your text never leaves your device.
 <div id="writingHint" class="writing-hint" style="display:none"></div>
 
 
-<!-- ================= FOOTER ================= -->
-<footer>
-  <p>© 2026 Wordcnt.com</p>
-  <p>No AI · No Tracking · Privacy-First</p>
-  <p>Built for writers, students & journalists</p>
-</footer>
-
-
 
 <!-- Writing intelligence -->
 
-<div id="writingSignals" class="signal-box"></div>
-<div id="uxHint" class="ux-hint"></div>
-
 <script src="assets/app.js"></script>
+
+
+<div class="final-trust">
+✔ 100% Browser Based • No Login • No Tracking • Private Tool
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+<footer>
+<p>© <span id="year"></span> Wordcnt.com</p>
+
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 
 </body>

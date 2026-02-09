@@ -3,8 +3,52 @@
 ================================ */
 
 const textarea = document.getElementById("textInput");
-
 const typingSpeedEl = document.getElementById("typingSpeed");
+
+const GOAL_RULES = {
+  general: {
+    minWords: 0,
+    idealSentence: [10, 22],
+    readingWPM: 200,
+    hint: "Balanced writing for general use."
+  },
+  exam: {
+    minWords: 100,
+    idealSentence: [8, 16],
+    readingWPM: 180,
+    hint: "Short, clear sentences work best in exams."
+  },
+  news: {
+    minWords: 200,
+    idealSentence: [12, 20],
+    readingWPM: 220,
+    hint: "News prefers clarity and medium-length sentences."
+  },
+  blog: {
+    minWords: 300,
+    idealSentence: [14, 24],
+    readingWPM: 240,
+    hint: "Blogs work best with readable flow."
+  },
+  speech: {
+    minWords: 150,
+    idealSentence: [6, 14],
+    readingWPM: 160,
+    hint: "Speeches should sound natural when spoken."
+  },
+  social: {
+    minWords: 30,
+    idealSentence: [4, 12],
+    readingWPM: 260,
+    hint: "Social content should be punchy and short."
+  }
+};
+
+/* ====== YAHAN TAK ====== */
+
+
+let keywordTimer = null;
+
 
 
 const IDLE_LIMIT = 5000; // 5 sec pause allowed
@@ -196,18 +240,6 @@ function humanWritingHint(text) {
 }
 
 
-const signals = getWritingSignals(text, "news"); // or exam/blog
-
-const signalBox = document.getElementById("writingSignals");
-if (signalBox && signals) {
-  signalBox.innerHTML = `
-    <div><strong>Tone:</strong> ${signals.tone}</div>
-    <div><strong>Avg sentence:</strong> ${signals.avgSentence} words</div>
-    <div style="color:#64748b;font-size:13px">
-      ${signals.hint}
-    </div>
-  `;
-}
 
 const uxHint = document.getElementById("uxHint");
 
@@ -368,7 +400,7 @@ function calculateKeywords(text) {
     .filter(Boolean);
 
   /* ---------- MIN WORD LIMIT ---------- */
-  if (words.length < 40) {
+  if (words.length < 10) {
     wrapper.style.display = "none";
     list.innerHTML = "";
     return;
@@ -463,17 +495,18 @@ function calculateKeywords(text) {
     if (STOP_WORDS.has(word)) return;
     if (BANNED_KEYWORDS.has(word)) return;
 
-    const isHindi = /^[\u0900-\u097F]{4,}$/.test(word);
-    const isEnglish = /^[a-z]{4,}$/.test(word);
+   const isHindi = /^[\u0900-\u097F]{3,}$/.test(word);
+const isEnglish = /^[a-z]{3,}$/.test(word);
 
-    if (!isHindi && !isEnglish) return;
+if (!isHindi && !isEnglish) return;
+
 
     freq[word] = (freq[word] || 0) + 1;
   });
 
   /* ---------- FINAL KEYWORDS ---------- */
   const keywords = Object.entries(freq)
-    .filter(([, count]) => count >= 2)
+    .filter(([, count]) => count >= 1)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 12);
 
@@ -622,44 +655,7 @@ function copyKeywordsHashtag() {
     window.__KEYWORDS__.map(k => `#${k}`).join(" ")
   );
 }
-const GOAL_RULES = {
-  general: {
-    minWords: 0,
-    idealSentence: [10, 22],
-    readingWPM: 200,
-    hint: "Balanced writing for general use."
-  },
-  exam: {
-    minWords: 100,
-    idealSentence: [8, 16],
-    readingWPM: 180,
-    hint: "Short, clear sentences work best in exams."
-  },
-  news: {
-    minWords: 200,
-    idealSentence: [12, 20],
-    readingWPM: 220,
-    hint: "News prefers clarity and medium-length sentences."
-  },
-  blog: {
-    minWords: 300,
-    idealSentence: [14, 24],
-    readingWPM: 240,
-    hint: "Blogs work best with readable flow."
-  },
-  speech: {
-    minWords: 150,
-    idealSentence: [6, 14],
-    readingWPM: 160,
-    hint: "Speeches should sound natural when spoken."
-  },
-  social: {
-    minWords: 30,
-    idealSentence: [4, 12],
-    readingWPM: 260,
-    hint: "Social content should be punchy and short."
-  }
-};
+
 
 function getWritingSignals(text, goalType = "general") {
   const rule = GOAL_RULES[goalType] || GOAL_RULES.general;

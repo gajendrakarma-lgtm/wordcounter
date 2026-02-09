@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Terms & Conditions – Smart Word Counter</title>
+<title>Terms & Conditions | Wordcnt - Smart Word Counter</title>
+<link rel="canonical" href="https://wordcnt.com/terms.html">
+
 
   <!-- SEO -->
   <meta name="description" content="Read the terms and conditions of Smart Word Counter. A browser-only, privacy-first word counting tool for Hindi and English.">
@@ -14,25 +16,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/word-counter/assets/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
+
+
 
 <body>
 
 <!-- ================= HEADER ================= -->
 <header class="topbar">
   <div class="topbar-inner">
-
     <div class="brand">
-      <span class="logo">Smart Word Counter</span>
-      <span class="tagline">Fast • Private • Accurate</span>
+      <div class="logo">Wordcnt<span>.</span></div>
+      <div class="tagline">Smart Word Counter</div>
     </div>
 
     <nav class="top-nav">
       <a href="index.html">Home</a>
       <a href="about-us.html">About</a>
       <a href="privacy.html">Privacy</a>
-      <a href="terms.html" class="active">Terms</a>
+      <a href="terms.html" class="active" aria-current="page">Terms</a>
+
       <a href="contact.html">Contact</a>
     </nav>
 
@@ -123,16 +130,19 @@
 </main>
 
 <!-- ================= FOOTER ================= -->
-<footer>
-  <p class="copyright">
-    © <span id="year"></span> Smart Word Counter (wordcnt.com). All rights reserved.
-  </p>
-
-  <p class="footer-note">
-    A browser-only writing tool built with clarity, fairness, and transparency.
+<footer class="site-footer">
+  <p class="footer-line">
+    © <span id="year"></span> Wordcnt.com · No AI · No Tracking · Privacy-First
   </p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+
+
+<script src="/word-counter/assets/app.js"></script>
+
 </body>
 </html>

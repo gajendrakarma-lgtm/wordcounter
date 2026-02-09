@@ -2,19 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Privacy Policy – Smart Word Counter</title>
+  <title>Privacy Policy | Wordcnt - Smart Word Counter</title>
+<link rel="canonical" href="https://wordcnt.com/privacy.html">
+
 
   <!-- SEO -->
-  <meta name="description" content="Privacy Policy of Smart Word Counter. Learn how your data is handled with a privacy-first, browser-only word counting tool for Hindi and English.">
+  <meta name="description" content="Privacy Policy of Wordcnt. A privacy-first, browser-only smart word counter for Hindi and English.">
   <meta name="keywords" content="smart word counter privacy policy, privacy first word counter">
-  <meta name="author" content="Smart Word Counter">
+  <meta name="author" content="Wordcnt">
   <meta name="robots" content="index, follow">
 
   <!-- Mobile -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- Canonical -->
+  <link rel="canonical" href="https://wordcnt.com/privacy.html">
+
   <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/word-counter/assets/style.css">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" href="/word-counter/favicon.ico">
 </head>
 
 <body>
@@ -22,95 +35,110 @@
 <!-- ================= HEADER ================= -->
 <header class="topbar">
   <div class="topbar-inner">
-
     <div class="brand">
-      <span class="logo">Smart Word Counter</span>
-      <span class="tagline">Fast • Private • Accurate</span>
-    </div>
+  <a href="/word-counter/index.html" class="logo">
+    Wordcnt<span>.</span>
+  </a>
+  <div class="tagline">Smart Word Counter</div>
+</div>
+
 
     <nav class="top-nav">
-      <a href="index.html">Home</a>
-      <a href="about-us.html">About</a>
-      <a href="privacy.html" class="active">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="contact.html">Contact</a>
+      <a href="/word-counter/index.html">Home</a>
+      <a href="/word-counter/hi/hindi-word-counter.html">Hindi Word Count</a>
+      <a href="/word-counter/hi/hindi-character-counter.html">Hindi Characters</a>
+      <a href="/word-counter/how-to-use.html">How to Use</a>
+      <a href="/word-counter/privacy.html"
+         class="active" aria-current="page">
+         Privacy
+      </a>
+      <a href="/word-counter/about-us.html">About</a>
+      <a href="/word-counter/contact.html">Contact</a>
     </nav>
-
   </div>
 </header>
+
 
 <!-- ================= MAIN ================= -->
 <main class="app">
 
-  <!-- Intro -->
   <section class="intro">
     <h1>Privacy Policy</h1>
     <p>
-      Your privacy is important to us. This page explains how Smart Word Counter
+      Your privacy is important to us. This page explains how Wordcnt
       handles your data and ensures complete privacy while using the tool.
     </p>
   </section>
 
-  <!-- Content -->
   <section class="editor">
 
     <h2>1. No Data Collection</h2>
     <p>
-      Smart Word Counter does not collect, store, or transmit any user text.
-      All processing happens locally in your browser.
+      Wordcnt does not collect, store, or transmit any user text.
+      All processing happens locally within your browser.
     </p>
 
-    <h2 style="margin-top:24px;">2. No Account Required</h2>
+    <h2>2. No Account Required</h2>
     <p>
-      You can use Smart Word Counter without registration, login,
+      You can use Wordcnt without registration, login,
       or providing any personal information.
     </p>
 
-    <h2 style="margin-top:24px;">3. Local Processing Only</h2>
+    <h2>3. Local Processing Only</h2>
     <p>
-      Your text never leaves your device. We do not upload or send content
-      to any server.
+      Your text never leaves your device.
+      We do not upload or send content to any server.
     </p>
 
-    <h2 style="margin-top:24px;">4. Cookies & Tracking</h2>
+    <h2>4. Cookies & Tracking</h2>
     <p>
-      Smart Word Counter does not use tracking cookies, analytics,
+      Wordcnt does not use tracking cookies, analytics,
       or fingerprinting technologies.
-    </p>
-    <p>
-      Basic browser storage (localStorage) may be used only to save your text
-      locally for convenience.
+      Basic browser storage (localStorage) may be used only
+      to save your text locally for convenience.
     </p>
 
-    <h2 style="margin-top:24px;">5. Third-Party Services</h2>
+    <h2>5. Third-Party Services</h2>
     <p>
       We do not share data with third parties.
-      Any future advertisements or services will follow strict privacy standards.
+      Any future services will follow strict privacy standards.
     </p>
 
-    <h2 style="margin-top:24px;">6. Policy Updates</h2>
+    <h2>6. Policy Updates</h2>
     <p>
       This privacy policy may be updated to reflect improvements
       or legal requirements. Continued use of the website
       implies acceptance of the updated policy.
     </p>
+    <h2>7. Who This Policy Is For</h2>
+<p>
+This privacy policy applies to all users of Wordcnt,
+including visitors using the tool for personal,
+educational, or professional writing purposes.
+</p>
+
+<h2>8. Contact for Privacy Questions</h2>
+<p>
+If you have any questions or concerns about this privacy policy,
+you may contact us via the Contact page.
+</p>
+
 
   </section>
 
 </main>
 
 <!-- ================= FOOTER ================= -->
-<footer>
-  <p class="copyright">
-    © <span id="year"></span> Smart Word Counter (wordcnt.com). All rights reserved.
-  </p>
-
-  <p class="footer-note">
-    Smart Word Counter is a privacy-first, browser-only writing tool.
-    Your text stays on your device — always.
+<footer class="site-footer">
+  <p class="footer-line">
+    © <span id="year"></span> Wordcnt.com · No AI · No Tracking · Privacy-First
   </p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+
 </body>
 </html>

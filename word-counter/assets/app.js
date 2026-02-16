@@ -44,18 +44,19 @@ const GOAL_RULES = {
   }
 };
 
-/* ====== YAHAN TAK ====== */
 
 
 let keywordTimer = null;
 
 
 
-const IDLE_LIMIT = 5000; // 5 sec pause allowed
+const IDLE_LIMIT = 5000; 
 
 const pageTypeEl = document.getElementById("pageType");
 const wordTargetEl = document.getElementById("wordTarget");
-const writingGoalEl = document.getElementById("writingGoal");
+const writingGoalEl = document.getElementById("writingMode");
+
+
 const goalHintEl = document.getElementById("goalHint");
 
 
@@ -84,11 +85,15 @@ function resetTypingSpeed() {
 }
 
 /* Paste → speed reset */
+if(textarea){
 textarea.addEventListener("paste", () => {
+
   resetTypingSpeed();
-});
+}); }
+
 
 /* Key typing */
+if (textarea) {
 textarea.addEventListener("keydown", () => {
   const now = Date.now();
   const wordsNow = countUnicodeWordsForSpeed(textarea.value);
@@ -96,7 +101,7 @@ textarea.addEventListener("keydown", () => {
   if (!typingStartTime) {
     typingStartTime = now;
     lastWords = wordsNow;
-    typingSpeedEl.textContent = "Calculating…";
+    if (typingSpeedEl) typingSpeedEl.textContent = "Calculating…";
     return;
   }
 
@@ -106,6 +111,7 @@ textarea.addEventListener("keydown", () => {
     resetTypingSpeed();
   }, 3000);
 });
+}
 
 /* Live WPM calculation */
 setInterval(() => {
@@ -171,7 +177,8 @@ function countText() {
 
   const wordsEl = document.getElementById("words");
   const charsEl = document.getElementById("chars");
-  const charsNoSpaceEl = document.getElementById("noSpaceChars");
+ const charsNoSpaceEl = document.getElementById("charsNoSpace");
+
 
 
   const sentencesEl = document.getElementById("sentences");
@@ -180,10 +187,20 @@ function countText() {
   const readingTimeEl = document.getElementById("readingTime");
   const speakingTimeEl = document.getElementById("speakingTime");
 
+
   const chars = text.length;
   const charsNoSpace = text.replace(/\s/g, "").length;
   const wordsArr = text.trim() ? text.trim().split(/\s+/) : [];
   const words = wordsArr.length;
+
+  
+  const topWords = document.getElementById("topWords");
+const topChars = document.getElementById("topChars");
+
+  
+if(topWords) topWords.textContent = words;
+if(topChars) topChars.textContent = chars;
+
 
   const sentences = text.split(/[.!?।]+/).filter(s => s.trim()).length;
   const paragraphs = text.split(/\n+/).filter(p => p.trim()).length;
@@ -200,76 +217,59 @@ const fWords = document.getElementById("fWords");
 const fChars = document.getElementById("fChars");
 const floating = document.getElementById("floatingStats");
 
-if (words > 20) {
-  floating.style.display = "flex";
-  fWords.textContent = words;
-  fChars.textContent = chars;
-} else {
-  floating.style.display = "none";
+const fAI = document.getElementById("fAI");
+
+if (floating) {
+  if (words > 0) {
+    floating.style.display = "flex";
+    fWords.textContent = words;
+    fChars.textContent = chars;
+
+    if (fAI) {
+      const aiVal = document.getElementById("aiPercent")?.textContent || "0%";
+      fAI.textContent = aiVal;
+    }
+  } else {
+    floating.style.display = "none";
+  }
+}
+
 
   humanWritingHint(text);
 
-}
-
-/* ===============================
-   HUMAN WRITING SIGNAL (SAFE)
-================================ */
-
-function humanWritingHint(text) {
-  const box = document.getElementById("writingHint");
-  if (!box) return;
-
-  const sentences = text.split(/[.!?।]+/).filter(s => s.trim());
-  if (sentences.length < 5) {
-    box.style.display = "none";
-    return;
-  }
-
-  const lengths = sentences.map(s => s.trim().split(/\s+/).length);
-  const avg = lengths.reduce((a,b)=>a+b,0) / lengths.length;
-
-  const tooUniform = lengths.every(l => Math.abs(l - avg) < 2);
-
-  if (tooUniform) {
-    box.style.display = "block";
-    box.textContent =
-      "Writing feels very structured. Adding natural variation can improve human feel.";
-  } else {
-    box.style.display = "none";
-  }
-}
 
 
-
+ 
+/* UX hint */
 const uxHint = document.getElementById("uxHint");
-
-if (words === 0) {
-  uxHint.textContent = "Start typing to see live stats.";
-}
-else if (words < 100) {
-  uxHint.textContent = "Good start. Keep writing for better insights.";
-}
-else if (words < 300) {
-  uxHint.textContent = "Readable length. Suitable for short answers.";
-}
-else {
-  uxHint.textContent = "Well-developed content. Ready for review.";
+if (uxHint) {
+  if (words === 0) {
+    uxHint.textContent = "Start typing to see live stats.";
+  } else if (words < 100) {
+    uxHint.textContent = "Good start. Keep writing for better insights.";
+  } else if (words < 300) {
+    uxHint.textContent = "Readable length. Suitable for short answers.";
+  } else {
+    uxHint.textContent = "Well-developed content. Ready for review.";
+  }
 }
 
-
+/* Context bar */
 const contextBar = document.getElementById("contextBar");
+if (contextBar) {
+  if (words < 100) {
+    contextBar.style.display = "none";
+  } 
+  else if (words < 300) {
+    contextBar.style.display = "block";
+    contextBar.textContent = "Good start. Add more detail for clarity.";
+  }
+  else {
+    contextBar.style.display = "block";
+    contextBar.textContent = getWritingContext(words);
+  }
+}
 
-if (words < 100) {
-  contextBar.style.display = "none";
-} 
-else if (words < 300) {
-  contextBar.style.display = "block";
-  contextBar.textContent = "Good start. Add more detail for clarity.";
-}
-else {
-  contextBar.style.display = "block";
-  contextBar.textContent = getWritingContext(words);
-}
 
 
   /* ---------- PAGES ---------- */
@@ -346,6 +346,39 @@ if (writingGoalEl && goalHintEl) {
     messages.length ? messages.join(" ") : rule.hint;
 }
 }
+
+
+/* ===============================
+   HUMAN WRITING SIGNAL (SAFE)
+================================ */
+
+function humanWritingHint(text) {
+  const box = document.getElementById("writingHint");
+  if (!box) return;
+
+  const sentences = text.split(/[.!?।]+/).filter(s => s.trim());
+  if (sentences.length < 5) {
+    box.style.display = "none";
+    return;
+  }
+
+  const lengths = sentences.map(s => s.trim().split(/\s+/).length);
+  const avg = lengths.reduce((a,b)=>a+b,0) / lengths.length;
+
+const tooUniform = lengths.every(l => Math.abs(l - avg) < 3);
+
+
+  if (tooUniform) {
+    box.style.display = "block";
+    box.textContent =
+      "Writing feels very structured. Adding natural variation can improve human feel.";
+  } else {
+    box.style.display = "none";
+  }
+}
+
+
+
 
 /* ===============================
    WORD TARGET ENGINE
@@ -532,26 +565,215 @@ if (!isHindi && !isEnglish) return;
 }
 
 /* ===============================
-   LANGUAGE DETECTION
+   LANGUAGE DETECTION (FINAL)
 ================================ */
 
-function detectLanguage(text) {
-  const badge = document.getElementById("languageBadge");
-  if (!badge) return;
+const languageBadge = document.getElementById("languageBadge");
 
-  if (!text.trim()) {
-    badge.textContent = "Language detected";
+function detectLanguage(text){
+
+  if(!languageBadge) return;
+
+  const t = text.trim();
+
+  if(t.length === 0){
+    languageBadge.style.display = "none";
     return;
   }
 
-  const hasHindi = /[\u0900-\u097F]/.test(text);
-  const hasEnglish = /[A-Za-z]/.test(text);
+  languageBadge.style.display = "inline-block";
 
-  if (hasHindi && hasEnglish) badge.textContent = "Language: Mixed";
-  else if (hasHindi) badge.textContent = "Language: Hindi";
-  else if (hasEnglish) badge.textContent = "Language: English";
-  else badge.textContent = "Language detected";
+  const hasHindi = /[\u0900-\u097F]/.test(t);
+  const hasEnglish = /[a-zA-Z]/.test(t);
+
+  if(hasHindi && hasEnglish){
+   languageBadge.textContent = "Auto: Hindi + English";
+
+  }
+  else if(hasHindi){
+    languageBadge.textContent = "Hindi";
+  }
+  else if(hasEnglish){
+    languageBadge.textContent = "English";
+  }
 }
+// ===== AI CHECK =====
+const aiHindiPatterns = [
+"बल्कि","साथ-साथ","अलग-अलग","इसी दौरान","इसी बीच","इसी क्रम में","इसी कड़ी में",
+"इसके अलावा","इसके तहत","इसके चलते","ऐसे में","दरअसल","हालांकि","वहीं","वहीं दूसरी ओर",
+"कुल मिलाकर","फिलहाल","लगभग","गौरतलब है कि","उल्लेखनीय है कि","बता दें कि",
+"जानकारी के अनुसार","आयोजकों के अनुसार","विशेषज्ञों के अनुसार","प्रशासन के अनुसार","सूत्रों के अनुसार",
+"इसका उद्देश्य","इसका मकसद","इस पहल का उद्देश्य","एक अनूठी पहल","एक नई शुरुआत",
+"एक महत्वपूर्ण कदम","एक बड़ा निर्णय","एक खास कार्यक्रम","एक प्रमुख कारण","एक अहम भूमिका",
+"एक बड़ी उपलब्धि","बड़ी संख्या में","लोगों ने बढ़-चढ़कर","शहरवासियों ने","कार्यक्रम का आयोजन",
+"कार्यक्रम का समापन","कार्यक्रम में मौजूद","मंच पर उपस्थित","शहर में आयोजित","शहर भर में",
+"घर-घर","जगह-जगह","दिन-प्रतिदिन","लगातार बढ़ रहा","तेजी से बढ़ रहा","प्रगति कर रहा",
+"संचालित किया जा रहा","किया गया","किया जा रहा","किया गया है","शुरू किया गया",
+"प्रारंभ किया गया","समापन हुआ","संपन्न हुआ","आयोजित किया गया","आयोजित किया जा रहा",
+"निर्मित किया गया","स्थापित किया गया","अवगत कराया","उल्लेख किया","परिलक्षित हुआ",
+"प्राप्त हुआ","व्याख्या की","अवलोकन किया","आवश्यक कदम","महत्वपूर्ण भूमिका","विशेष पहचान",
+"समग्र विकास","व्यापक स्तर पर","विभिन्न क्षेत्रों में","अलग-अलग क्षेत्रों में","विविधता और एकता",
+"सांस्कृतिक समृद्धि","सामाजिक सहभागिता","नागरिकों की भागीदारी","लोगों की सहभागिता",
+"शहर की पहचान","शहर की तस्वीर","शहर की संस्कृति","शहर की विरासत","परंपरा और आधुनिकता",
+"नई दिशा","नई ऊंचाइयां","नई संभावनाएं","बेहतर भविष्य","बेहतर व्यवस्था","व्यापक सुधार",
+"सशक्तिकरण","प्रोत्साहन","पहल","अभियान","आयोजन","मंच","प्रस्तुति","अभिव्यक्ति","योगदान",
+"उपलब्धि","संरचना","प्रबंधन","संचालन","संस्थान","औद्योगिक","औषधि","केंद्र","वरिष्ठ",
+"दुर्लभ","श्रृंखला","व्यक्तित्व","समृद्धि","विरासत","परिदृश्य","परिप्रेक्ष्य","दृष्टिकोण",
+"प्रेरणा","विस्तार","सहभागिता","प्रतिबद्धता","नागरिक","प्रतिष्ठान","समूह","दल",
+"शिक्षण संस्थान","चिकित्सालय","योजना","परियोजना","समापन","प्रारंभ","नवीन","अत्यंत","विशेष",
+"आवश्यक","भिन्न","तीव्र","उत्कृष्ट","विशाल","नवीनतम","प्रमुख","अहम","उल्लेखनीय",
+"प्रभावी","सकारात्मक","नकारात्मक","उक्त","निम्नलिखित","उपरोक्त","तत्पश्चात","परिणामस्वरूप",
+"इस संदर्भ में","इस परिप्रेक्ष्य में","इस क्रम में","इस दिशा में","इस तरह","इस प्रकार",
+"इसी तरह","इसी प्रकार","इसी वजह से","इसी कारण","इसी आधार पर","इसके मद्देनजर","मद्देनजर",
+"ध्यान में रखते हुए","इस बात पर जोर दिया","जोर दिया गया","रेखांकित किया","स्पष्ट किया",
+"सामने आया","बताया गया कि","कहा गया कि","साझा किया","जानकारी दी","आयोजित हुआ",
+"संचालित हुआ","प्रारंभ हुआ","समापन हुआ","संपन्न हुआ","विकसित किया गया","बढ़ावा दिया",
+"प्रोत्साहित किया","सुनिश्चित किया","कदम उठाया","पहल की","प्रयास किया","प्रयास जारी",
+"समग्र रूप से","व्यापक रूप से","बड़े पैमाने पर","छोटे स्तर पर","विभिन्न स्तरों पर",
+"स्थानीय स्तर पर","राज्य स्तर पर","राष्ट्रीय स्तर पर","अंतरराष्ट्रीय स्तर पर","प्रभावी रूप से",
+"सकारात्मक रूप से","क्रमिक रूप से","निरंतर रूप से","चरणबद्ध तरीके से","व्यवस्थित रूप से",
+"सुव्यवस्थित रूप से","बेहतर तरीके से","सुचारु रूप से","प्रभावी ढंग से", "सफलतापूर्वक", 
+"उल्लेखनीय रूप से", "ज़" , "मुताबिक" , "बल्कि" , "रुपये" , "अधिक", "भाग" , "—", "धीरे-धीरे"
+
+]; 
+
+
+const aiEnglishPatterns = [
+"startup","startups","initiative","campaign","focus","update","report","data","digital","platform","system","technology","development","management","network","support","training","feedback","monitoring","connect","launch","promotion","service","office","sector","industry","event","project","team","leader","community","engagement","growth","improvement","opportunity","solution","impact","strategy","vision","mission","objective","key role","major step","significant step","important step","unique initiative","new beginning","moving forward","overall","currently","meanwhile","however","therefore","in addition","furthermore","on the other hand","according to","experts say","officials said","sources said","it aims to","the objective is","the purpose is","large number of","rapidly growing","fast growing","has been launched","has been started","has been organized","was conducted","was held","was organized","is being conducted","is being organized","is being developed","is being implemented","plays a key role","plays an important role","major contribution","strong presence","positive response","received appreciation","took part","participated actively","concluded with","ended with","highlighted that","emphasized that","noted that","stated that","shared that","added that","said that","overall impact","future plans","next step","key highlight","main highlight","big achievement","great success","significant achievement","rapid development",
+"in this regard","in this context","in this direction","in this way","in this manner","as a result","as a result of this","consequently","thus","hence","at the same time","moving ahead","going forward","in the coming days","in the coming weeks","in the coming months","in the near future","in the long run","in the short term","overall performance","overall development","overall growth","overall improvement","key objective","main objective","primary objective","major objective","core objective","central objective","main purpose","primary purpose","major purpose","key purpose","significant role","crucial role","vital role","pivotal role","key factor","major factor","significant factor","crucial factor","vital factor","plays a significant role","plays a crucial role","plays a vital role","has been implemented","has been introduced","has been initiated","has been carried out","has been developed","has been created","has been designed","has been planned","has been prepared","has been executed","has been completed","has been finalized","has been approved","has been announced","has been shared","has been highlighted","has been emphasized","has been noted","has been stated","has been clarified","has been explained","is being introduced","is being launched","is being carried out","is being created","is being designed","is being planned","is being prepared","is being executed","is being monitored","is being evaluated","is being reviewed","is being assessed","will be implemented","will be introduced","will be launched","will be carried out","will be conducted","will be organized","will be developed","will be created","will be designed","will be planned","will be prepared","will be executed","will be monitored","will be evaluated","will be reviewed","will be assessed","aims to improve","aims to enhance","aims to strengthen","aims to support","aims to promote","aims to provide","aims to ensure","aims to create","aims to develop","aims to build","aims to increase","aims to reduce","aims to address","aims to tackle","aims to resolve","aims to deliver","aims to achieve","aims to establish","aims to expand","aims to accelerate","aims to facilitate","aims to encourage","aims to empower"
+];
+const aiWords = [...aiHindiPatterns, ...aiEnglishPatterns];
+
+function runAI(){
+
+const el = document.getElementById("textInput");
+if(!el) return;
+
+const text = el.value.toLowerCase().trim();
+
+if(!text){
+updateAI(0,100,0,0,0);
+return;
+}
+
+let aiScore = 0;
+let humanScore = 0;
+let patternHits = 0;
+
+const topAI = document.getElementById("topAI");
+if(topAI) topAI.textContent = "0%";
+
+
+const sentences = text.split(/[.!?।]+/).filter(s=>s.trim());
+const wordsArr = text.split(/\s+/).filter(Boolean);
+
+
+aiWords.forEach(w=>{
+if(text.includes(w)){
+patternHits++;
+aiScore += 1.2;
+
+}
+});
+
+/* pattern ratio */
+const patternRatio =
+  patternHits / (sentences.length || 1);
+
+if (patternRatio > 0.6) aiScore += 8;
+else if (patternRatio > 0.3) aiScore += 4;
+
+
+/* sentence length */
+const avgWordsPerSentence =
+  wordsArr.length / (sentences.length || 1);
+
+if (avgWordsPerSentence > 22) aiScore += 10;
+else if (avgWordsPerSentence < 8) humanScore += 5;
+
+/* repetition */
+const words = text.split(/\s+/);
+const freq = {};
+
+words.forEach(w=>{
+if(w.length<4) return;
+freq[w]=(freq[w]||0)+1;
+});
+
+let repeat = 0;
+Object.values(freq).forEach(v=>{
+if(v>=5) repeat++;
+});
+
+const repRatio = repeat/(words.length||1);
+
+if(repRatio > 0.08) aiScore += 10;
+else humanScore += 6;
+
+/* diversity */
+const unique = new Set(words).size;
+const diversity = unique/(words.length||1);
+
+if (diversity < 0.35) aiScore += 10;
+else if (diversity > 0.55) humanScore += 10;
+
+/* final percent */
+let aiPercent =
+  Math.round((aiScore/(aiScore+humanScore||1))*100);
+
+aiPercent = Math.max(5, Math.min(aiPercent, 90));
+
+const humanPercent = 100 - aiPercent;
+
+updateAI(
+  aiPercent,
+  humanPercent,
+  patternHits,
+  repeat,
+  avgWordsPerSentence
+);
+}
+
+
+function updateAI(a,h,p,r,s){
+
+document.getElementById("aiPercent").textContent = a + "%";
+document.getElementById("humanPercent").textContent = h + "%";
+document.getElementById("patternScore").textContent = p;
+document.getElementById("repeatScore").textContent = r;
+document.getElementById("structureScore").textContent = Math.round(s);
+
+const noteEl = document.getElementById("aiNote");
+if(!noteEl) return;
+
+let note = "AI likelihood estimate · Not proof";
+
+if(a <= 20){
+  note =
+  "A low AI percentage is common in normal human writing. The text may have been written entirely by a person.";
+}
+else if(a <= 60){
+  note =
+  "Mixed signals. This result is only an estimate and not proof of AI use.";
+}
+else{
+  note =
+  "This text may be AI-generated or AI-assisted. However, this is only an estimate and not definitive proof.";
+}
+
+noteEl.textContent = note;
+
+}
+
+
+
+// IMPORTANT FIX
+window.addEventListener("DOMContentLoaded",()=>{
+const el=document.getElementById("textInput");
+if(el){
+el.addEventListener("input",runAI);
+}
+});
 
 /* ===============================
    AUTO HEIGHT + SAVE
@@ -559,8 +781,19 @@ function detectLanguage(text) {
 
 function autoGrowTextarea(el) {
   el.style.height = "auto";
-  el.style.height = Math.min(el.scrollHeight, 420) + "px";
+
+  let newHeight = el.scrollHeight;
+
+  if (newHeight > 700) {
+    newHeight = 700;
+    el.style.overflowY = "auto";
+  } else {
+    el.style.overflowY = "hidden";
+  }
+
+  el.style.height = newHeight + "px";
 }
+
 
 
 const STORAGE_KEY = "wordcnt_text";
@@ -593,8 +826,9 @@ document.getElementById("speakingSpeed")?.addEventListener("change", countText);
 pageTypeEl?.addEventListener("change", countText);
 wordTargetEl?.addEventListener("change", countText);
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
 
 /* ===============================
    ACTIONS
@@ -617,13 +851,15 @@ function clearText() {
 function toggleMenu() {
   document.getElementById("mobileMenu").classList.toggle("open");
 }
-textarea.addEventListener("focus", () => {
-  document.body.classList.add("focus-mode");
-});
+if (textarea) {
+  textarea.addEventListener("focus", () => {
+    document.body.classList.add("focus-mode");
+  });
 
-textarea.addEventListener("blur", () => {
-  document.body.classList.remove("focus-mode");
-});
+  textarea.addEventListener("blur", () => {
+    document.body.classList.remove("focus-mode");
+  });
+}
 
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -714,3 +950,284 @@ function analyzeSentences(text) {
   return Math.round(totalWords / sentences.length);
 }
 document.getElementById("writingMode")?.addEventListener("change", countText);
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+async function extractPDF(file){
+
+  const buffer = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({data:buffer}).promise;
+
+  let finalText = "";
+
+  for(let p=1;p<=pdf.numPages;p++){
+
+    const page = await pdf.getPage(p);
+
+    const viewport = page.getViewport({scale:2});
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    await page.render({
+      canvasContext:ctx,
+      viewport
+    }).promise;
+
+   const {data:{text}} = await Tesseract.recognize(
+  canvas,
+  "hin+eng",
+  {
+    tessedit_pageseg_mode:6,
+    preserve_interword_spaces:1,
+    tessedit_char_whitelist:
+    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789अआइईउऊएऐओऔकखगघचछजझटठडढतथदधनपफबभमयरलवशषसहािीुूेैोौंँः।,-()\"' "
+  }
+);
+
+
+    finalText += text + "\n\n";
+  }
+
+  return cleanHindi(finalText);
+}
+
+function cleanHindi(t){
+
+  t = t.replace(/\u00A0/g," ");
+  t = t.replace(/[ ]{2,}/g," ");
+
+  t = t.replace(/([क-ह])\s+ि/g,"ि$1");
+  t = t.replace(/([क-ह])\s+े/g,"े$1");
+  t = t.replace(/([क-ह])\s+ो/g,"ो$1");
+  t = t.replace(/([क-ह])\s+ौ/g,"ौ$1");
+
+  t = t.replace(/AT e@“/g,"");
+t = t.replace(/<R/g,"");
+t = t.replace(/[^\u0900-\u097Fa-zA-Z0-9\s.,:()\-]/g,"");
+
+
+  t = t.replace(/([\u0915-\u0939])\s+्\s*([\u0915-\u0939])/g,"$1्$2");
+
+  return t.trim();
+}
+
+document.getElementById("pdfUpload")
+.addEventListener("change", async e=>{
+
+  const file = e.target.files[0];
+  if(!file) return;
+
+  const text = await extractPDF(file);
+
+  textarea.value = text;
+  textarea.dispatchEvent(new Event("input",{bubbles:true}));
+});
+
+/* ===============================
+   FINAL NEWS AUTO-CORRECT
+================================ */
+function finalHindiNewsFix(text){
+
+  const fixes = {
+
+    // location
+    "SR,": "इंदौर,",
+    "SR": "इंदौर",
+
+    // film names
+    "फाइल््स": "फाइल्स",
+    "ख्री": "स्त्री",
+
+    // spacing / hyphen
+    "दृश्य श्रव्य": "दृश्य-श्रव्य",
+    "ई. एम. आर. सी.": "ई.एम.आर.सी.",
+    "भाईजान ,": "भाईजान,",
+
+    // spelling
+    "सन्दर्भ": "संदर्भ",
+    "चन्दन": "चंदन",
+
+    // line breaks
+    "कहे। उन्होंने": "कहे।\nउन्होंने",
+    "पढ़ते रहना चाहिए छोटी": "पढ़ते रहना चाहिए।\nछोटी",
+    "बताई गई कार्यक्रम": "बताई गई।\nकार्यक्रम",
+
+    // punctuation
+    " -": "—",
+    " ,": ",",
+    " .": ".",
+    " ।": "।"
+  };
+
+  Object.keys(fixes).forEach(w=>{
+    const r = new RegExp(w,"g");
+    text = text.replace(r, fixes[w]);
+  });
+
+  // extra spaces
+  text = text.replace(/[ ]{2,}/g," ");
+
+  return text.trim();
+}
+/* ===============================
+   NEWSPAPER OCR HARD CLEAN
+================================ */
+function newspaperHardFix(text){
+
+  // 1. junk english caps remove
+  text = text.replace(/\b[A-Z]{2,}\b/g,"");
+
+  // 2. random OCR garbage
+  text = text.replace(/\b(e|T|R|S|NNR|SRR)\b/g,"");
+
+  // 3. number junk
+  text = text.replace(/00 किमी/g,"0 किमी");
+  text = text.replace(/\.75/g,"0.75");
+
+  // 4. common OCR hindi fixes
+  const fixes = {
+    "SR,": "इंदौर,",
+    "ख्री": "स्त्री",
+    "फाइल््स": "फाइल्स",
+    "सन्दर्भ": "संदर्भ",
+    "चन्दन": "चंदन",
+    "भाईजान ,": "भाईजान,",
+    "दृश्य श्रव्य": "दृश्य-श्रव्य",
+    "ई. एम. आर. सी.": "ई.एम.आर.सी."
+  };
+
+  Object.keys(fixes).forEach(k=>{
+    const r = new RegExp(k,"g");
+    text = text.replace(r, fixes[k]);
+  });
+
+  // 5. broken lines join
+  text = text.replace(/\n+/g,"\n");
+  text = text.replace(/([क-ह])\n([क-ह])/g,"$1 $2");
+
+  // 6. extra spaces
+  text = text.replace(/[ ]{2,}/g," ");
+
+  return text.trim();
+}
+
+
+/* ==========================================
+   ULTRA HINDI NEWSPAPER PDF FIX (FINAL)
+========================================== */
+function fixHindiPDF(text){
+
+  text = text.replace(/\u00A0/g," ");
+  text = text.replace(/[ ]{2,}/g," ");
+
+  // matra before letter fix
+  text = text.replace(/ि\s*([क-ह])/g,"ि$1");
+  text = text.replace(/े\s*([क-ह])/g,"े$1");
+  text = text.replace(/ै\s*([क-ह])/g,"ै$1");
+  text = text.replace(/ो\s*([क-ह])/g,"ो$1");
+  text = text.replace(/ौ\s*([क-ह])/g,"ौ$1");
+
+  // reverse matra order
+  text = text.replace(/([क-ह])\s+ि/g,"ि$1");
+
+  // half letter
+  text = text.replace(/([\u0915-\u0939])\s+्\s*([\u0915-\u0939])/g,"$1्$2");
+
+  // nukta
+  text = text.replace(/([क-ह])\s+़/g,"$1़");
+
+
+  // punctuation
+  text = text.replace(/\s+([,:।])/g,"$1");
+  text = text.replace(/([,:।])([^\s])/g,"$1 $2");
+
+  return text.trim();
+}
+function krutiToUnicode(text){
+
+  const map = {
+    "nsoh":"देवी",
+    "vfgY;k":"अहिल्या",
+    "fo'ofo|ky;":"विश्वविद्यालय",
+    "bUnkSj":"इंदौर",
+    "izsl":"प्रेस",
+    "foKfIr":"विज्ञप्ति",
+    "Qjojh":"फरवरी",
+    "202":"202",
+    "6":"6"
+  };
+
+  Object.keys(map).forEach(k=>{
+    const r=new RegExp(k,"g");
+    text=text.replace(r,map[k]);
+  });
+
+  return text;
+
+  
+}
+function krutiToUnicode(text){
+
+  const replace = (from, to) => {
+    const re = new RegExp(from, "g");
+    text = text.replace(re, to);
+  };
+
+  // basic vowels
+  replace("v","अ");
+  replace("vk","आ");
+  replace("b","इ");
+  replace("bh","ई");
+  replace("u","उ");
+  replace("uw","ऊ");
+  replace(",s","ए");
+  replace(",","ए");
+  replace(";","ओ");
+
+  // consonants
+  replace("d","क");
+  replace("D","ख");
+  replace("x","ग");
+  replace("X","घ");
+  replace("p","च");
+  replace("P","छ");
+  replace("t","ज");
+  replace("T","झ");
+  replace("N","ण");
+  replace("n","न");
+  replace("m","म");
+  replace("y","य");
+  replace("j","र");
+  replace("l","ल");
+  replace("L","ळ");
+  replace("s","स");
+  replace("S","श");
+  replace("h","ह");
+
+  // matras
+  replace("k","ा");
+  replace("f","ि");
+  replace("h","ी");
+  replace("q","ु");
+  replace("w","ू");
+  replace("ks","ो");
+  replace("kS","ौ");
+  replace("kZ","ं");
+
+  // half
+  replace("् ","्");
+
+  // common fixes
+  replace("हव","वि");
+  replace("हह","हि");
+  replace("हवद","विद");
+  replace("हवश","विश");
+  replace("हवद्य","विद्य");
+
+  return text;
+}

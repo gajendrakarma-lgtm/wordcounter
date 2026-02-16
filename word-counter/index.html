@@ -98,7 +98,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+</head>
 
+<body>
 <!-- ================= HEADER ================= -->
 <header class="topbar">
   <div class="topbar-inner">
@@ -136,8 +138,8 @@
 
 
   <p class="subtitle">
-    Count words, characters, pages, reading time & speaking time instantly.
-100% browser-based. No login. No tracking. No data storage.
+    Instant word, character & page counter with reading time.
+Private. Browser-only. No login.
 
   </p>
 
@@ -146,28 +148,45 @@
     <span>✔ Live word count</span>
     <span>✔ 100% private</span>
   </div>
-</section>
 
+
+
+<div class="language-badge" id="languageBadge" style="display:none;">
+  Hindi + English
+</div>
 
 
 <section class="editor">
 
-  <div class="language-badge" id="languageBadge">
-    Language: Mixed
-  </div>
-
-  
-
-  <textarea
-    id="textInput"
-    placeholder="✍️ Type or paste your English or Hindi text here…"
-    autocomplete="off"
-    spellcheck="false"></textarea>
+<div class="live-bar">
+  <span>Words: <b id="topWords">0</b></span>
+  <span>Chars: <b id="topChars">0</b></span>
+  <span>AI: <b id="topAI">0%</b></span>
+</div>
 
 
-  
+<textarea
+  id="textInput"
+  placeholder="✍️ Type or paste your English or Hindi text here…"
+  autocomplete="off"
+  spellcheck="false"></textarea>
 
-</section>
+
+<div class="action-row">
+  <button onclick="copyText()">📋 Copy</button>
+  <button onclick="clearText()">🗑 Clear</button>
+</div>
+
+<div class="pdf-import">
+  <label for="pdfUpload" class="pdf-btn">
+    📄 Import text from PDF (Max 10MB)
+  </label>
+  <input type="file" id="pdfUpload" accept="application/pdf" hidden>
+</div>
+
+<p class="privacy-line">
+Your text never leaves your device. 100% private.
+</p>
 
 
 
@@ -226,54 +245,67 @@
     <span class="stat-label">Typing Speed (Live)</span>
   </div>
 
+</section>
+<div class="actions">
+
+  
+<label>
+Writing Mode
+<select id="writingMode">
+<option value="general">General Writing</option>
+<option value="exam">Exam</option>
+<option value="news">News</option>
+<option value="blog">Blog</option>
+<option value="speech">Speech</option>
+<option value="social">Social</option>
+</select>
+</label>
+
+<label>
+Word Target
+<select id="wordTarget">
+<option value="0">No Target</option>
+<option value="300">300</option>
+<option value="500">500</option>
+<option value="1000">1000</option>
+<option value="1500">1500</option>
+</select>
+</label>
+</div>
+
+<div id="targetStatus"></div>
+<section class="ai-section compact">
+
+  <div class="ai-title">Writing Pattern Check (Beta)</div>
+
+  <div class="ai-box">
+    <div>AI: <span id="aiPercent">0%</span></div>
+    <div>Human: <span id="humanPercent">100%</span></div>
+
+    <div class="ai-details">
+      Pattern: <span id="patternScore">0</span><br>
+      Repetition: <span id="repeatScore">0</span><br>
+      Structure: <span id="structureScore">0</span>
+    </div>
+  </div>
 
 </section>
 
-<div id="keywordsWrapper">
-  <div id="keywords"></div>
+
+<!-- Floating compact stats -->
+<div id="floatingStats" class="floating-stats">
+  <span>Words: <b id="fWords">0</b></span>
+  <span>Chars: <b id="fChars">0</b></span>
+  <span>AI: <b id="fAI">0%</b></span>
 </div>
+
+<div id="writingHint" class="writing-hint" style="display:none"></div>
+
 
 
 <div id="contextBar" class="context-bar" style="display:none"></div>
 
 
-<section class="actions">
-
-  <div class="action-row">
-    <button type="button" onclick="copyText()">📋 Copy</button>
-    <button type="button" class="ghost" onclick="clearText()">🗑 Clear</button>
-  </div>
-
-  <div class="action-row">
-    <label>
-      Writing Mode
-      <select id="writingMode">
-        <option value="general">General Writing</option>
-        <option value="exam">Exam</option>
-        <option value="news">News</option>
-        <option value="blog">Blog</option>
-        <option value="speech">Speech</option>
-        <option value="social">Social</option>
-      </select>
-    </label>
-
-    <label>
-      Word Target
-      <select id="wordTarget">
-        <option value="0">No Target</option>
-        <option value="300">300</option>
-        <option value="500">500</option>
-        <option value="1000">1000</option>
-        <option value="1500">1500</option>
-      </select>
-    </label>
-  </div>
-
-  <div id="targetStatus"></div>
-
-</section>
-
-  
 
 <!-- ================= TOP KEYWORDS ================= -->
 <section class="keywords-section" id="keywordsWrapper">
@@ -294,17 +326,19 @@
   </button>
 </div>
 
-  <p class="keywords-note">
-    
-  </p> </section>
 
-  <section class="trust-intro">
-<p>
-Wordcnt is a fast and accurate word counter for Hindi and English writing.
-It counts words, characters, reading time, speaking time and pages instantly.
-Everything runs directly in your browser. No login. No tracking.
-</p>
+<p class="keywords-note"></p>
 </section>
+
+</main>
+
+
+<div class="tagline-wrap">
+  Wordcnt is a fast and accurate word counter for Hindi and English writing.
+  It counts words, characters, reading time, speaking time and pages instantly.
+  Everything runs directly in your browser. No login. No tracking.
+</div>
+
 
 
   <section class="home-seo">
@@ -393,19 +427,12 @@ Explore tools:
 </section>
 
 
-
-</main>
-<!-- Floating compact stats -->
-<div id="floatingStats" class="floating-stats">
-  <span>Words: <b id="fWords">0</b></span>
-  <span>Chars: <b id="fChars">0</b></span>
-</div>
-
-<div id="writingHint" class="writing-hint" style="display:none"></div>
+<!-- PDF.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
 
 
 
-<!-- Writing intelligence -->
 
 <script src="assets/app.js"></script>
 
@@ -425,6 +452,6 @@ Explore tools:
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
-
 </body>
 </html>
+

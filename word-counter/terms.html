@@ -9,16 +9,25 @@
   <!-- SEO -->
   <meta name="description" content="Read the terms and conditions of Smart Word Counter. A browser-only, privacy-first word counting tool for Hindi and English.">
   <meta name="keywords" content="smart word counter terms, terms and conditions word counter">
-  <meta name="author" content="Smart Word Counter">
+<meta name="author" content="Wordcnt">
   <meta name="robots" content="index, follow">
 
   <!-- Mobile -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- CSS -->
-<link rel="stylesheet" href="/word-counter/assets/style.css">
 
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<meta property="og:title" content="Terms & Conditions | Wordcnt">
+<meta property="og:description" content="Read the terms and conditions of Wordcnt Smart Word Counter.">
+<meta property="og:url" content="https://wordcnt.com/terms.html">
+<meta property="og:image" content="https://wordcnt.com/og.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wordcnt.com/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon-512.png" sizes="512x512">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 
 
@@ -30,17 +39,16 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="logo">Wordcnt<span>.</span></div>
+      <a href="/" class="logo">Wordcnt<span>.</span></a>
       <div class="tagline">Smart Word Counter</div>
     </div>
 
     <nav class="top-nav">
-      <a href="index.html">Home</a>
-      <a href="about-us.html">About</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html" class="active" aria-current="page">Terms</a>
-
-      <a href="contact.html">Contact</a>
+<a href="/">Home</a>
+<a href="/about-us.html">About</a>
+<a href="/privacy.html">Privacy</a>
+<a href="/terms.html" class="active">Terms</a>
+<a href="/contact.html">Contact</a>
     </nav>
 
   </div>
@@ -125,24 +133,46 @@
       If you have any questions regarding these terms,
       please contact us through the Contact page.
     </p>
-  </section>
+</section>
 
+    <section class="editor" style="margin-top:24px;">
+<h2>Governing Law</h2>
+<p>
+These terms shall be governed by and interpreted in accordance with the laws of India.
+</p>
+</section>
+
+<section class="editor" style="margin-top:24px;">
+<h2>Service Identity</h2>
+<p>
+Wordcnt is an independent browser-based writing utility tool.
+</p>
+</section>
+    
 </main>
 
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
+
+  <div class="footer-links">
+    <a href="/privacy.html">Privacy</a>
+    <a href="/about-us.html">About</a>
+    <a href="/contact.html">Contact</a>
+  </div>
+
   <p class="footer-line">
     © <span id="year"></span> Wordcnt.com · No AI · No Tracking · Privacy-First
   </p>
+
 </footer>
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
+<script src="/assets/app.js" defer></script>
 
-
-<script src="/word-counter/assets/app.js"></script>
-
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon-512.png" sizes="512x512">
 </body>
 </html>

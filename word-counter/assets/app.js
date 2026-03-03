@@ -6,41 +6,47 @@ const textarea = document.getElementById("textInput");
 const typingSpeedEl = document.getElementById("typingSpeed");
 
 const GOAL_RULES = {
+
   general: {
     minWords: 0,
     idealSentence: [10, 22],
     readingWPM: 200,
-    hint: "Balanced writing for general use."
+    hint: "Balanced writing. Clear and easy to read."
   },
+
   exam: {
     minWords: 100,
     idealSentence: [8, 16],
     readingWPM: 180,
-    hint: "Short, clear sentences work best in exams."
+    hint: "Good for exams. Keep answers clear and to the point."
   },
+
   news: {
     minWords: 200,
     idealSentence: [12, 20],
     readingWPM: 220,
-    hint: "News prefers clarity and medium-length sentences."
+    hint: "Suitable for news writing. Keep sentences clear and factual."
   },
+
   blog: {
     minWords: 300,
     idealSentence: [14, 24],
     readingWPM: 240,
-    hint: "Blogs work best with readable flow."
+    hint: "Good for blog writing. Maintain flow and readability."
   },
+
   speech: {
     minWords: 150,
     idealSentence: [6, 14],
     readingWPM: 160,
-    hint: "Speeches should sound natural when spoken."
+    hint: "Good for speech. Keep sentences short and natural for speaking."
   },
+
   social: {
     minWords: 30,
     idealSentence: [4, 12],
     readingWPM: 260,
-    hint: "Social content should be punchy and short."
+    hint: "Good for social posts. Keep it short, clear and engaging."
   }
 };
 
@@ -254,22 +260,9 @@ if (uxHint) {
   }
 }
 
-/* Context bar */
-const contextBar = document.getElementById("contextBar");
-if (contextBar) {
-  if (words < 100) {
-    contextBar.style.display = "none";
-  } 
-  else if (words < 300) {
-    contextBar.style.display = "block";
-    contextBar.textContent = "Good start. Add more detail for clarity.";
-  }
-  else {
-    contextBar.style.display = "block";
-    contextBar.textContent = getWritingContext(words);
-  }
-}
 
+const contextBar = document.getElementById("contextBar");
+if (contextBar) contextBar.style.display = "none";
 
 
   /* ---------- PAGES ---------- */
@@ -318,33 +311,14 @@ if (contextBar) {
   clearTimeout(keywordTimer);
   keywordTimer = setTimeout(() => calculateKeywords(text), 300);
 
-
-  /* ---------- GOAL BASED LOGIC ---------- */
+/* ---------- GOAL HINT CLEAN ---------- */
 if (writingGoalEl && goalHintEl) {
   const goal = writingGoalEl.value;
   const rule = GOAL_RULES[goal];
 
-  const avgSentence = analyzeSentences(text);
-
-  let messages = [];
-
-  if (words < rule.minWords) {
-    messages.push(`Write at least ${rule.minWords} words.`);
-  }
-
-  if (
-    avgSentence &&
-    (avgSentence < rule.idealSentence[0] ||
-     avgSentence > rule.idealSentence[1])
-  ) {
-    messages.push(
-      `Ideal sentence length: ${rule.idealSentence[0]}–${rule.idealSentence[1]} words.`
-    );
-  }
-
-  goalHintEl.textContent =
-    messages.length ? messages.join(" ") : rule.hint;
+  goalHintEl.textContent = rule.hint;
 }
+
 }
 
 
@@ -400,21 +374,19 @@ function updateWordTarget(words) {
   const percent = Math.min(100, Math.round((words / target) * 100));
 
   if (remaining > 0) {
-    targetBox.innerHTML = `
-      <span style="color:#2563eb">
-        ${percent}% complete · ${remaining} words remaining
-      </span>
-    `;
+    targetBox.innerHTML =
+      `${percent}% complete · ${remaining} words remaining`;
+    targetBox.className = "target-info";
     document.body.classList.remove("target-done");
-  } else {
-    targetBox.innerHTML = `
-      <span style="color:#16a34a;font-weight:600">
-        ✔ Target completed (${Math.abs(remaining)} words extra)
-      </span>
-    `;
+  } 
+  else {
+    targetBox.innerHTML =
+      `✔ Target completed (${Math.abs(remaining)} extra words)`;
+    targetBox.className = "target-success";
     document.body.classList.add("target-done");
   }
 }
+
 
 /* ===============================
    KEYWORDS ENGINE
@@ -469,10 +441,20 @@ function calculateKeywords(text) {
 "लिए","लेकिन",
 "व","वह","वे",
 "सकता","सकती","सकते","सबसे","सभी","साथ","से",
-"है","हैं","हो","होगा","होगी","होंगे","होना","होने",
+"है","हैं","हो","होगा","होगी","होंगे","होना","होने", 
+"आया","मिला","अपना","अपनी","अपने",
+"वाली","वाला","वाले",
+"पड़ी","पड़ा","पड़े",
+"गया","गई","गए",
+"रहा","रही","रहे",
+"हुआ","हुई","हुए",
+"किया","किए",
+"देना","देकर","देते",
+"लेना","लेकर","लेते", "खर्च", "किसी", "कार्यक्रम", "घंटा",  "करीब" , "हजार" ,  "दर्शकों"  , "होती" , 
+"प्रति", "प्रस्तुति" , "अनेक" , "आयोजित" ,  "बताया" , "प्रस्तुत" , "जाता" , "शर्मा" , "मुख्य" , 
 
     // English grammar
-    "is","are","was","were","be","been","being",
+    , "is","are","was","were","be","been","being",
     "the","a","an","and","or","but",
     "to","of","in","on","for","with",
     "this","that","these","those",
@@ -528,7 +510,7 @@ function calculateKeywords(text) {
     if (STOP_WORDS.has(word)) return;
     if (BANNED_KEYWORDS.has(word)) return;
 
-   const isHindi = /^[\u0900-\u097F]{3,}$/.test(word);
+   const isHindi = /^[\u0900-\u097F]{4,}$/.test(word);
 const isEnglish = /^[a-z]{3,}$/.test(word);
 
 if (!isHindi && !isEnglish) return;
@@ -539,7 +521,8 @@ if (!isHindi && !isEnglish) return;
 
   /* ---------- FINAL KEYWORDS ---------- */
   const keywords = Object.entries(freq)
-    .filter(([, count]) => count >= 1)
+   .filter(([, count]) => count >= 2)
+
     .sort((a, b) => b[1] - a[1])
     .slice(0, 12);
 
@@ -556,7 +539,8 @@ if (!isHindi && !isEnglish) return;
   keywords.forEach(([word, count]) => {
     const chip = document.createElement("span");
     chip.className = "keyword-chip";
-    chip.textContent = `${word} ${count}`;
+   chip.textContent = `${word} • ${count}`;
+
     list.appendChild(chip);
   });
 
@@ -993,7 +977,14 @@ async function extractPDF(file){
     finalText += text + "\n\n";
   }
 
-  return cleanHindi(finalText);
+let t = cleanHindi(finalText);
+t = fixHindiPDF(t);
+t = finalHindiNewsFix(t);
+t = newspaperHardFix(t);
+
+t = fixHindiSpacing(t); 
+return t;
+
 }
 
 function cleanHindi(t){
@@ -1034,46 +1025,32 @@ document.getElementById("pdfUpload")
 function finalHindiNewsFix(text){
 
   const fixes = {
-
-    // location
     "SR,": "इंदौर,",
     "SR": "इंदौर",
-
-    // film names
     "फाइल््स": "फाइल्स",
     "ख्री": "स्त्री",
 
-    // spacing / hyphen
+    "डॉ ": "डॉ. ",
+    "डॉ\n": "डॉ.\n",
+    "डॉ,": "डॉ.,",
+    "डॉ-": "डॉ.-",
+
     "दृश्य श्रव्य": "दृश्य-श्रव्य",
     "ई. एम. आर. सी.": "ई.एम.आर.सी.",
     "भाईजान ,": "भाईजान,",
 
-    // spelling
     "सन्दर्भ": "संदर्भ",
-    "चन्दन": "चंदन",
-
-    // line breaks
-    "कहे। उन्होंने": "कहे।\nउन्होंने",
-    "पढ़ते रहना चाहिए छोटी": "पढ़ते रहना चाहिए।\nछोटी",
-    "बताई गई कार्यक्रम": "बताई गई।\nकार्यक्रम",
-
-    // punctuation
-    " -": "—",
-    " ,": ",",
-    " .": ".",
-    " ।": "।"
+    "चन्दन": "चंदन"
   };
 
-  Object.keys(fixes).forEach(w=>{
-    const r = new RegExp(w,"g");
-    text = text.replace(r, fixes[w]);
+  Object.keys(fixes).forEach(k=>{
+    const r = new RegExp(k,"g");
+    text = text.replace(r, fixes[k]);
   });
 
-  // extra spaces
-  text = text.replace(/[ ]{2,}/g," ");
-
-  return text.trim();
+  return text;
 }
+
 /* ===============================
    NEWSPAPER OCR HARD CLEAN
 ================================ */
@@ -1148,29 +1125,8 @@ function fixHindiPDF(text){
 
   return text.trim();
 }
-function krutiToUnicode(text){
-
-  const map = {
-    "nsoh":"देवी",
-    "vfgY;k":"अहिल्या",
-    "fo'ofo|ky;":"विश्वविद्यालय",
-    "bUnkSj":"इंदौर",
-    "izsl":"प्रेस",
-    "foKfIr":"विज्ञप्ति",
-    "Qjojh":"फरवरी",
-    "202":"202",
-    "6":"6"
-  };
-
-  Object.keys(map).forEach(k=>{
-    const r=new RegExp(k,"g");
-    text=text.replace(r,map[k]);
-  });
-
-  return text;
-
   
-}
+
 function krutiToUnicode(text){
 
   const replace = (from, to) => {
@@ -1230,4 +1186,151 @@ function krutiToUnicode(text){
   replace("हवद्य","विद्य");
 
   return text;
+}
+
+
+/* ===============================
+   HINDI WORD SPACING FIX (FINAL)
+================================ */
+function fixHindiSpacing(text){
+
+  const fixes = {
+
+    // basic joins
+    "ह में": "हमें",
+    "इन के": "इनके",
+    "इस के": "इसके",
+    "उन के": "उनके",
+    "उन से": "उनसे",
+    "कर के": "करके",
+
+    // press note joins
+    "केकैरेक्टर": "के कैरेक्टर",
+    "कैसेसमझ": "कैसे समझ",
+    "जाननेके": "जानने के",
+    "केबारे": "के बारे",
+    "कोकुछ": "को कुछ",
+    "केदौरान": "के दौरान",
+    "सेकई": "से कई",
+    "उन्होंनेदिए": "उन्होंने दिए",
+
+    "तोहमें": "तो हमें",
+    "कोकभी": "को कभी",
+    "लगेरहोमुन्ना": "लगे रहो मुन्ना",
+    "केछात्रों": "के छात्रों",
+    "कोसंबोधित": "को संबोधित",
+    "करतेहुए": "करते हुए",
+    "उन्होंनेविद्यार्थियों": "उन्होंने विद्यार्थियों",
+    "कोबताया": "को बताया",
+    "किकैसे": "कि कैसे",
+    "कोसमझना": "को समझना",
+    "कोविकसित": "को विकसित",
+    "केलिए": "के लिए",
+    "बारेमें": "बारे में",
+    "जाननेकेलिए": "जानने के लिए",
+    "इनकेजवाब": "इनके जवाब",
+    "ढूढ़नेचाहिए": "ढूढ़ने चाहिए",
+    "पढ़तेरहना": "पढ़ते रहना",
+    "सेशुरुआत": "से शुरुआत",
+    "करकेफिर": "करके फिर",
+    "पढ़नेचाहिए": "पढ़ने चाहिए",
+    "जिससेहमारी": "जिससे हमारी",
+    "सोचनेकी": "सोचने की",
+    "शक्तिभी": "शक्ति भी",
+    "कोक्रिएटिविटी": "को क्रिएटिविटी",
+    "केबारेमें": "के बारे में",
+    "बताईगई": "बताई गई",
+    "कार्यक्रमकेदौरान": "कार्यक्रम के दौरान",
+    "नेसेकई": "ने कई",
+    "जिनकेजवाब": "जिनके जवाब",
+    "नेकिया": "ने किया",
+    "उनकेप्रति": "उनके प्रति" ,
+
+      "कोसंवारा":"को संवारा",
+    "सेशुरू":"से शुरू",
+    "केजनक":"के जनक",
+    "हैकितकनीक":"है कि तकनीक",
+    "सबसेबड़ी":"सबसे बड़ी",
+    "सबसेप्रभावशाली":"सबसे प्रभावशाली",
+    "कोसीधेतौर":"को सीधे तौर",
+    "मुनाफेसे":"मुनाफे से",
+    "केदौर":"के दौर",
+    "कर सकतेहैं":"कर सकते हैं",
+    "पेश करतेहैं":"पेश करते हैं",
+    "ऐसेप्लेटफॉर्म्स":"ऐसे प्लेटफॉर्म्स",
+    "जिन्होंनेनागरिक":"जिन्होंने नागरिक",
+    "सेलेकर":"से लेकर",
+    "कोछुआ":"को छुआ",
+    "वेदेश":"वे देश",
+    "चर्चामें":"चर्चा में",
+    "अपनेपरोपकार":"अपने परोपकार",
+    "कोस्पष्ट":"को स्पष्ट",
+    "कहतेहैं":"कहते हैं",
+    "बननेके":"बनने के",
+    "आपकोबस":"आपको बस",
+    "देनेकेसार":"देने के सार",
+    "लेना होगो":"लेना होगा",
+    "इष्टिकोण हैजिसका":"इष्टिकोण है जिसका",
+    "कोखोजना":"को खोजना",
+    "उसेभरना":"उसे भरना",
+    "बल्किनागरिक":"बल्कि नागरिक",
+    "केतीन":"के तीन",
+    "जोनागरिकों":"जो नागरिकों",
+    "केबीच":"के बीच",
+    "अपनेप्रियजनों":"अपने प्रियजनों",
+    "निर्धारित करनेकी":"निर्धारित करने की",
+    "अनुमतिदेता":"अनुमति देता",
+    "सेजोड़ा":"से जोड़ा",
+    "केमाध्यम":"के माध्यम",
+    "करनेमें":"करने में",
+    "कोसशक्त":"को सशक्त",
+    "बनानेकी":"बनाने की",
+    "जरूरतों कोध्यान":"जरूरतों को ध्यान",
+    "कोस्वास्थ्य":"को स्वास्थ्य",
+    "जातेहैं":"जाते हैं",
+    "कोन केवल":"को न केवल",
+    "रहनेमें":"रहने में",
+    "अपनेभविष्य":"अपने भविष्य",
+    "सेजुड़नेके":"से जुड़ने के",
+    "मानना हैकि":"मानना है कि",
+    "तोवह":"तो वह",
+    "उन्नतिमें":"उन्नति में",
+    "कोदूर":"को दूर",
+    "जैसेरेस्तरां":"जैसे रेस्तरां",
+    "सेजोड़ता":"से जोड़ता",
+    "होनेसे":"होने से",
+    "पीछेनहीं":"पीछे नहीं",
+    "लॉकडाउनके":"लॉकडाउन के",
+    "नेपर्यावरण":"ने पर्यावरण",
+    "कोभी":"को भी",
+    "शिक्षा केक्षेत्र":"शिक्षा के क्षेत्र",
+    "सेअधिक":"से अधिक",
+    "छात्रों केभविष्य":"छात्रों के भविष्य",
+    "कोसंवारनेमें":"को संवारने में",
+    "कोसुलभ":"को सुलभ",
+    "पहुंचानेमें":"पहुँचाने में",
+    "कोडिजिटल":"को डिजिटल",
+    "सेबचनेके":"से बचने के",
+    "केसफर":"के सफर",
+    "नेखुद":"ने खुद",
+    "केरूप":"के रूप",
+    "मेंटर केरूप":"मेंटर के रूप",
+    "करतेहैं":"करते हैं",
+    "केनिर्माण":"के निर्माण",
+    "केप्रतिजागरूक":"के प्रति जागरूक" 
+  };
+
+  Object.keys(fixes).forEach(k=>{
+    const r = new RegExp(k,"g");
+    text = text.replace(r, fixes[k]);
+  });
+
+  // generic smart spacing rules
+  text = text.replace(/\b(इन|इस|उन)\s+(के|से|में)\b/g, "$1$2");
+  text = text.replace(/\bकर\s+के\b/g,"करके");
+
+  // remove double spaces
+  text = text.replace(/[ ]{2,}/g," ");
+
+  return text.trim();
 }

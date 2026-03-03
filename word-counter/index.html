@@ -164,6 +164,13 @@ Private. Browser-only. No login.
   <span>AI: <b id="topAI">0%</b></span>
 </div>
 
+<div id="ocrProgressWrap" style="display:none;margin:10px 0;">
+  <div style="height:6px;background:#e5e7eb;border-radius:6px;overflow:hidden">
+    <div id="ocrBar" style="height:6px;width:0%;background:#4f46e5"></div>
+  </div>
+  <div id="ocrText" style="font-size:12px;margin-top:4px">Processing 0%</div>
+</div>
+
 
 <textarea
   id="textInput"
@@ -173,8 +180,12 @@ Private. Browser-only. No login.
 
 
 <div class="action-row">
-  <button onclick="copyText()">📋 Copy</button>
-  <button onclick="clearText()">🗑 Clear</button>
+<button onclick="copyKeywordsComma(this)">
+📋 Copy (Comma)
+</button>
+ <button class="ghost" onclick="copyKeywordsHashtag(this)">
+# Copy (Hashtag)
+</button>
 </div>
 
 <div class="pdf-import">
@@ -273,7 +284,11 @@ Word Target
 </label>
 </div>
 
+<div id="goalHint" class="goal-hint"></div>
 <div id="targetStatus"></div>
+
+
+
 <section class="ai-section compact">
 
   <div class="ai-title">Writing Pattern Check (Beta)</div>

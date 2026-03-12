@@ -191,12 +191,13 @@ function countText() {
   const wordsArr = text.trim() ? text.trim().split(/\s+/) : [];
   const words = wordsArr.length;
 
-  
   const topWords = document.getElementById("topWords");
 const topChars = document.getElementById("topChars");
 const topCharsNoSpace = document.getElementById("topCharsNoSpace");
 
-  
+const fWords = document.getElementById("fWords");
+const fChars = document.getElementById("fChars");
+
 if(topWords) topWords.textContent = words;
 if(topChars) topChars.textContent = chars;
 if(topCharsNoSpace) topCharsNoSpace.textContent = charsNoSpace;
@@ -204,8 +205,7 @@ if(topCharsNoSpace) topCharsNoSpace.textContent = charsNoSpace;
 if (fWords) fWords.textContent = words;
 if (fChars) fChars.textContent = chars;
 
-  const sentences = text.split(/[.!?।]+/).filter(s => s.trim()).length;
-  const paragraphs = text.split(/\n+/).filter(p => p.trim()).length;
+const sentences = text.split(/[.!?।]+/).filter(s => s.trim()).length;
 
   animateNumber(wordsEl, words);
   animateNumber(charsEl, chars);
@@ -214,9 +214,7 @@ if (fChars) fChars.textContent = chars;
   if (sentencesEl) animateNumber(sentencesEl, sentences);
   if (paragraphsEl) animateNumber(paragraphsEl, paragraphs);
 
-// Floating stats update (PRO THRESHOLD)
-const fWords = document.getElementById("fWords");
-const fChars = document.getElementById("fChars");
+
 const floating = document.getElementById("floatingStats");
 
  
@@ -268,10 +266,11 @@ parseInt(document.getElementById("speakingSpeed")?.value) || 130;
     const sSec = Math.round((words / speakingWPM) * 60);
 
     if (readingTimeEl) {
-      readingTimeEl.textContent =
-        rSec < 60
-          ? `${rSec} sec`
-          : `${Math.floor(rSec / 60)} min ${rSec % 60} sec`;
+      const hr = Math.floor(rSec / 3600);
+const min = Math.floor((rSec % 3600) / 60);
+
+readingTimeEl.textContent =
+  hr > 0 ? `${hr} hr ${min} min` : `${min} min`;
     }
 
     if (speakingTimeEl) {

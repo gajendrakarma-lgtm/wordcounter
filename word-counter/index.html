@@ -169,9 +169,16 @@
 
 
 <nav class="top-nav">
+
   <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
   <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
+
+  <a href="/character-counter.html">Character Counter</a>
+  <a href="/essay-word-count.html">Essay Word Count</a>
+  <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
+
   <a href="/how-to-use.html">How to Use</a>
+
 </nav>
 
   </div>
@@ -223,11 +230,12 @@
 
 <div class="textarea-wrapper">
 
-  <textarea
-    id="textInput"
-    placeholder="✍️ Type or paste your English or Hindi text here…"
-    autocomplete="off"
-    spellcheck="false"></textarea>
+<textarea
+  id="textInput"
+  placeholder="✍️ Type or paste your English or Hindi text here…"
+  autocomplete="off"
+  spellcheck="false"
+  oninput="countText()"></textarea>
 
   <div class="textarea-controls">
     

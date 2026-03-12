@@ -38,9 +38,11 @@ body{
 
 .topbar-inner{
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  padding:16px 26px;
+  justify-content:space-between;
+  max-width:1200px;
+  margin:auto;
+  padding:0 20px;
 }
 
 .logo{
@@ -57,9 +59,8 @@ body{
 
 .top-nav{
   display:flex;
-  gap:24px;
-  justify-content:center;
-  width:100%;
+  gap:28px;
+  margin-left:auto;
 }
 
 @media(max-width:768px){
@@ -75,10 +76,14 @@ body{
   color:#334155;
 }
 
-.top-nav a.active{
-  color:var(--primary);
-  border-bottom:2px solid var(--primary);
+.top-nav a:visited{
+  color:#334155;
 }
+.top-nav a.active{
+  color:#4f46e5;
+  border-bottom:2px solid #4f46e5;
+}
+
 
 /* ================= MAIN ================= */
 
@@ -320,7 +325,7 @@ button.secondary{
   color:#3730a3;
 }
 
-/* ================= SEO ================= */
+
 
 .home-seo{
   max-width:var(--max);
@@ -376,7 +381,12 @@ button.secondary{
   }
 }
 
-
+#textInput{
+  height:260px;
+  max-height:260px;
+  overflow-y:auto;
+  resize:none;
+}
 .lang-detect{
   font-size:14px;
   color:#666;
@@ -613,9 +623,6 @@ footer{
     grid-template-columns:1fr 1fr;
   }
 
-  .topbar-inner{
-    padding:10px 14px;
-  }
 
 
   h1{
@@ -1439,3 +1446,60 @@ html{
   font-size:18px;
 }
 
+/* ===== MOBILE HEADER: Logo + Scrollable Tools Menu ===== */
+
+@media (max-width:768px){
+
+/* Header layout */
+.topbar-inner{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:12px 16px;
+}
+
+/* Logo area */
+.brand{
+  margin-bottom:8px;
+}
+
+/* Scrollable tools menu */
+.top-nav{
+  display:flex;
+  gap:12px;
+  width:100%;
+  overflow-x:auto;
+  white-space:nowrap;
+  padding-bottom:6px;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* Links style */
+.top-nav a{
+  flex-shrink:0;
+  font-size:14px;
+  background:#f3f4f6;
+  border-radius:18px;
+  padding:6px 12px;
+  text-decoration:none;
+}
+
+/* Hide scrollbar */
+.top-nav::-webkit-scrollbar{
+  display:none;
+}
+
+}
+/* ===== DESKTOP NAV RIGHT SPACE ===== */
+
+@media (min-width:1024px){
+
+.topbar-inner{
+  max-width:1400px;   
+}
+
+.top-nav{
+  margin-left:120px;  
+}
+
+}

@@ -201,6 +201,8 @@ if(topWords) topWords.textContent = words;
 if(topChars) topChars.textContent = chars;
 if(topCharsNoSpace) topCharsNoSpace.textContent = charsNoSpace;
 
+if (fWords) fWords.textContent = words;
+if (fChars) fChars.textContent = chars;
 
   const sentences = text.split(/[.!?।]+/).filter(s => s.trim()).length;
   const paragraphs = text.split(/\n+/).filter(p => p.trim()).length;

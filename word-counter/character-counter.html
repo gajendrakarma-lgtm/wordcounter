@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Character Counter Online Free | Count Characters (Hindi & English)</title>
+<meta name="description" content="Free online character counter. Count characters with and without spaces, for Twitter, Instagram, WhatsApp, SMS. Works for Hindi & English text instantly.">
+<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://wordcnt.com/character-counter.html">
+<link rel="alternate" hreflang="en" href="https://wordcnt.com/character-counter.html">
+<meta property="og:title" content="Free Character Counter — Hindi & English | Wordcnt">
+<meta property="og:description" content="Count characters free. Twitter, Instagram, SMS limits. Works for Hindi and English. No login needed.">
+<meta property="og:url" content="https://wordcnt.com/character-counter.html">
+<meta property="og:type" content="website">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Character Counter",
+  "url": "https://wordcnt.com/character-counter.html",
+  "applicationCategory": "TextApplication",
+  "operatingSystem": "Web",
+  "isAccessibleForFree": true,
+  "description": "Free online character counter for Hindi and English. Check Twitter, Instagram, SMS character limits instantly."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Twitter character limit kitna hai?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Twitter (now X) ka character limit 280 characters hai standard accounts ke liye. Twitter Blue/X Premium users ke liye 25,000 characters tak post kar sakte hain." }
+    },
+    {
+      "@type": "Question",
+      "name": "Instagram bio mein kitne characters hote hain?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Instagram bio mein maximum 150 characters allowed hain. Caption mein 2200 characters aur username mein 30 characters limit hai." }
+    },
+    {
+      "@type": "Question",
+      "name": "SMS mein kitne characters hote hain?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ek SMS message mein 160 characters hote hain (standard). 160 se zyada characters hone par multiple SMS send hote hain. Hindi/Unicode SMS mein ek message 70 characters ka hota hai." }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --brand: #4f46e5;
+    --brand-light: #eef2ff;
+    --text: #1e1b4b;
+    --muted: #6b7280;
+    --bg: #f9fafb;
+    --white: #ffffff;
+    --border: #e5e7eb;
+    --green: #059669;
+    --orange: #d97706;
+    --red: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+  .topbar { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .topbar-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .logo { font-size: 1.3rem; font-weight: 800; color: var(--text); text-decoration: none; }
+  .logo span { color: var(--brand); }
+  .top-nav { display: flex; gap: 20px; }
+  .top-nav a { font-size: 0.85rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .top-nav a:hover { color: var(--brand); }
+
+  .hero { background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); color: white; padding: 48px 24px; text-align: center; }
+  .hero h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; margin-bottom: 12px; }
+  .hero p { font-size: 1rem; opacity: 0.9; max-width: 600px; margin: 0 auto 20px; }
+  .hero-badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* MAIN COUNTER */
+  .counter-main { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin: 32px 0; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  
+  textarea { width: 100%; height: 160px; padding: 14px; border: 2px solid var(--border); border-radius: 10px; font-family: 'Manrope', sans-serif; font-size: 0.95rem; resize: vertical; outline: none; transition: border-color 0.2s; }
+  textarea:focus { border-color: var(--brand); }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 16px; }
+  .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+  .stat-box .num { font-size: 1.6rem; font-weight: 800; color: var(--brand); }
+  .stat-box .lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+  /* PLATFORM LIMITS */
+  .platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 16px 0; }
+  .platform-card { background: var(--white); border: 2px solid var(--border); border-radius: 10px; padding: 14px 12px; text-align: center; transition: all 0.2s; cursor: default; }
+  .platform-card .icon { font-size: 1.4rem; margin-bottom: 4px; }
+  .platform-card .name { font-size: 0.85rem; font-weight: 700; }
+  .platform-card .limit { font-size: 0.8rem; color: var(--muted); }
+  .platform-card .remaining { font-size: 1rem; font-weight: 800; margin-top: 4px; }
+  .remaining.ok { color: var(--green); }
+  .remaining.warn { color: var(--orange); }
+  .remaining.over { color: var(--red); }
+
+  .section { margin: 36px 0; }
+  .section h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
+  .section h3 { font-size: 1.1rem; font-weight: 700; margin: 20px 0 8px; color: var(--brand); }
+  .section p { color: #374151; margin-bottom: 12px; }
+
+  table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
+  th { background: var(--brand); color: white; padding: 12px 16px; text-align: left; font-size: 0.88rem; font-weight: 700; }
+  td { padding: 11px 16px; border-bottom: 1px solid var(--border); font-size: 0.9rem; background: var(--white); }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f8faff; }
+
+  .faq-item { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 10px; background: var(--white); }
+  .faq-q { padding: 14px 18px; font-weight: 700; font-size: 0.95rem; cursor: pointer; display: flex; justify-content: space-between; }
+  .faq-q:hover { background: var(--brand-light); }
+  .faq-a { padding: 0 18px; max-height: 0; overflow: hidden; transition: max-height 0.3s, padding 0.3s; font-size: 0.9rem; color: #374151; }
+  .faq-item.open .faq-a { max-height: 200px; padding: 12px 18px; }
+  .faq-arrow { transition: transform 0.3s; font-size: 0.8rem; color: var(--muted); }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  .related-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+  .related-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.9rem; transition: border-color 0.2s; }
+  .related-card:hover { border-color: var(--brand); }
+  .related-card small { display: block; color: var(--muted); font-weight: 400; margin-top: 4px; font-size: 0.8rem; }
+
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 24px; text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
+  footer a { color: var(--muted); text-decoration: none; margin: 0 8px; }
+  footer a:hover { color: var(--brand); }
+
+  @media (max-width: 600px) { .top-nav { display: none; } .hero { padding: 32px 16px; } .container { padding: 0 16px; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">Wordcnt<span>.</span></a>
+    <nav class="top-nav">
+      <a href="index.html">Word Counter</a>
+      <a href="essay-word-count.html">Essay Counter</a>
+      <a href="hi/hindi-word-counter.html">Hindi Counter</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Character Counter — Free Online Tool</h1>
+  <p>Twitter, Instagram, WhatsApp, SMS — sabhi platforms ke character limits ek saath check karo. Hindi aur English dono ke liye.</p>
+  <div class="hero-badges">
+    <span class="badge">✔ Live Counter</span>
+    <span class="badge">✔ All Platform Limits</span>
+    <span class="badge">✔ Hindi + English</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- MAIN COUNTER -->
+  <div class="counter-main">
+    <textarea id="mainText" placeholder="Yahan text type ya paste karo — Hindi ya English…" oninput="updateAll()"></textarea>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="num" id="totalChars">0</div>
+        <div class="lbl">Total Characters</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="noSpaceChars">0</div>
+        <div class="lbl">Without Spaces</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="wordCount">0</div>
+        <div class="lbl">Words</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="lineCount">0</div>
+        <div class="lbl">Lines</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="sentenceCount">0</div>
+        <div class="lbl">Sentences</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="paraCount">0</div>
+        <div class="lbl">Paragraphs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATFORM LIMITS -->
+  <div class="section">
+    <h2>📱 Platform Character Limits — Live Check</h2>
+    <p>Apne text ke hisaab se har platform ka remaining character count dekhte hain:</p>
+
+    <div class="platforms">
+      <div class="platform-card">
+        <div class="icon">🐦</div>
+        <div class="name">Twitter / X</div>
+        <div class="limit">Limit: 280</div>
+        <div class="remaining ok" id="twRemain">280 left</div>
+      </div>
+      <div class="platform-card">
+        <div class="icon">📸</div>
+        <div class="name">Instagram Bio</div>
+        <div class="limit">Limit: 150</div>
+        <div class="remaining ok" id="igBioRemain">150 left</div>
+      </div>
+      <div class="platform-card">
+        <div class="icon">📸</div>
+        <div class="name">Instagram Caption</div>
+        <div class="limit">Limit: 2200</div>
+        <div class="remaining ok" id="igCapRemain">2200 left</div>
+      </div>
+      <div class="platform-card">
+        <div class="icon">💬</div>
+        <div class="name">SMS (English)</div>
+        <div class="limit">Per SMS: 160</div>
+        <div class="remaining ok" id="smsRemain">160 left</div>
+      </div>
+      <div class="platform-card">
+        <div class="icon">💬</div>
+        <div class="name">SMS (Hindi)</div>
+        <div class="limit">Per SMS: 70</div>
+        <div class="remaining ok" id="hindiSmsRemain">70 left</div>
+      </div>
+      <div class="platform-card">
+        <div class="icon">🔗</div>
+        <div class="name">Meta Title</div>
+        <div class="limit">SEO: 60</div>
+        <div class="remaining ok" id="metaTitleRemain">60 left</div>
+      </div>
+      <div class="platform-card">
+        <div class="icon">🔍</div>
+        <div class="name">Meta Description</div>
+        <div class="limit">SEO: 155</div>
+        <div class="remaining ok" id="metaDescRemain">155 left</div>
+      </div>
+      <div class="platform-card">
+        <div class="icon">💼</div>
+        <div class="name">LinkedIn Post</div>
+        <div class="limit">Limit: 3000</div>
+        <div class="remaining ok" id="liRemain">3000 left</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIMITS TABLE -->
+  <div class="section">
+    <h2>📊 Social Media Character Limits — Full Table</h2>
+    <table>
+      <tr>
+        <th>Platform</th>
+        <th>Content Type</th>
+        <th>Character Limit</th>
+      </tr>
+      <tr><td>Twitter / X</td><td>Tweet</td><td>280</td></tr>
+      <tr><td>Twitter / X Premium</td><td>Long post</td><td>25,000</td></tr>
+      <tr><td>Instagram</td><td>Caption</td><td>2,200</td></tr>
+      <tr><td>Instagram</td><td>Bio</td><td>150</td></tr>
+      <tr><td>Instagram</td><td>Username</td><td>30</td></tr>
+      <tr><td>Facebook</td><td>Post</td><td>63,206</td></tr>
+      <tr><td>LinkedIn</td><td>Post</td><td>3,000</td></tr>
+      <tr><td>LinkedIn</td><td>Article</td><td>1,25,000</td></tr>
+      <tr><td>YouTube</td><td>Title</td><td>100</td></tr>
+      <tr><td>YouTube</td><td>Description</td><td>5,000</td></tr>
+      <tr><td>WhatsApp</td><td>Message</td><td>65,536</td></tr>
+      <tr><td>SMS (English)</td><td>Per message</td><td>160</td></tr>
+      <tr><td>SMS (Hindi/Unicode)</td><td>Per message</td><td>70</td></tr>
+      <tr><td>Google Meta Title</td><td>SEO</td><td>60</td></tr>
+      <tr><td>Google Meta Description</td><td>SEO</td><td>155-160</td></tr>
+    </table>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section">
+    <h2>❓ FAQ — Character Count ke Baare Mein</h2>
+
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Character count aur word count mein kya fark hai? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Character count mein har letter, space, punctuation mark count hota hai. Word count mein sirf space se separated words count hote hain. "Hello World" = 2 words, 11 characters (with space) ya 10 characters (without space).</div>
+    </div>
+
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Hindi characters count kaise hota hai? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Hindi ka har akshar (letter) ek character count hota hai. Matras (जैसे ा, ि, ी) bhi separate characters hain. "भारत" = 5 characters (भ + ा + र + ा + त). Is tool mein ye sab accurately count hota hai.</div>
+    </div>
+
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Twitter mein Hindi tweet karti 280 se zyada characters kyun count hote hain? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Twitter CJK (Chinese/Japanese/Korean) aur some other scripts ke liye 2 characters count karta hai per character. Hindi ke liye bhi kuch cases mein aisa ho sakta hai. Twitter ki internal counting slightly alag ho sakti hai.</div>
+    </div>
+
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">SEO ke liye meta title kitne characters ka hona chahiye? <span class="faq-arrow">▼</span></div>
+      <div class="faq-a">Google ke liye meta title 50-60 characters ideal hai. 60 se zyada characters Google search results mein truncate (cut) ho jaata hai. Meta description ke liye 150-155 characters best hai.</div>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="section">
+    <h2>🔗 Related Tools</h2>
+    <div class="related-links">
+      <a class="related-card" href="index.html">📝 Word Counter<small>Complete word counter</small></a>
+      <a class="related-card" href="hi/hindi-character-counter.html">🔤 Hindi Character<small>Hindi ke liye</small></a>
+      <a class="related-card" href="essay-word-count.html">✍️ Essay Counter<small>Essay word limit</small></a>
+      <a class="related-card" href="upsc-answer-word-limit.html">🎯 UPSC Guide<small>UPSC word limits</small></a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div style="margin-bottom:8px;">
+    <a href="privacy.html">Privacy</a>
+    <a href="about-us.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="index.html">Home</a>
+  </div>
+  <p>© <span id="yr"></span> Wordcnt.com · Free Character Counter · No Tracking</p>
+</footer>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  const LIMITS = {
+    tw: 280, igBio: 150, igCap: 2200,
+    sms: 160, hindiSms: 70, metaTitle: 60,
+    metaDesc: 155, li: 3000
+  };
+
+  function updateAll() {
+    const raw = document.getElementById("mainText").value;
+    const noSpace = raw.replace(/\s/g, '');
+    const words = raw.trim() === "" ? 0 : raw.trim().split(/\s+/).length;
+    const lines = raw === "" ? 0 : raw.split('\n').length;
+    const sentences = raw === "" ? 0 : (raw.match(/[.!?।]+/g) || []).length;
+    const paras = raw === "" ? 0 : raw.split(/\n\s*\n/).filter(p => p.trim().length > 0).length;
+    const chars = raw.length;
+
+    document.getElementById("totalChars").textContent = chars;
+    document.getElementById("noSpaceChars").textContent = noSpace.length;
+    document.getElementById("wordCount").textContent = words;
+    document.getElementById("lineCount").textContent = lines;
+    document.getElementById("sentenceCount").textContent = sentences;
+    document.getElementById("paraCount").textContent = paras;
+
+    updatePlatform("twRemain", LIMITS.tw, chars);
+    updatePlatform("igBioRemain", LIMITS.igBio, chars);
+    updatePlatform("igCapRemain", LIMITS.igCap, chars);
+    updatePlatform("smsRemain", LIMITS.sms, chars);
+    updatePlatform("hindiSmsRemain", LIMITS.hindiSms, chars);
+    updatePlatform("metaTitleRemain", LIMITS.metaTitle, chars);
+    updatePlatform("metaDescRemain", LIMITS.metaDesc, chars);
+    updatePlatform("liRemain", LIMITS.li, chars);
+  }
+
+  function updatePlatform(id, limit, chars) {
+    const el = document.getElementById(id);
+    const rem = limit - chars;
+    if (rem >= 0) {
+      const pct = rem / limit;
+      el.textContent = rem + " left";
+      el.className = "remaining " + (pct > 0.2 ? "ok" : "warn");
+    } else {
+      el.textContent = Math.abs(rem) + " over";
+      el.className = "remaining over";
+    }
+  }
+</script>
+</body>
+</html>

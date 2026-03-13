@@ -95,7 +95,7 @@
   .tbtn { padding: 7px 14px; border: 2px solid var(--border); border-radius: 8px; background: var(--bg); cursor: pointer; font-family: 'Manrope', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--text); transition: all 0.2s; }
   .tbtn:hover, .tbtn.active { border-color: var(--brand); background: var(--brand-light); color: var(--brand); }
 
-  textarea { width: 100%; height: 160px; padding: 14px; border: 2px solid var(--border); border-radius: 10px; font-family: 'Manrope', sans-serif; font-size: 1rem; resize: vertical; outline: none; }
+  textarea { width: 100%; height: 75px; padding: 8px 12px; border: 2px solid var(--border); border-radius: 10px; font-family: 'Manrope', sans-serif; font-size: 1rem; resize: none; outline: none; }
   textarea:focus { border-color: var(--brand); }
 
   .count-row { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
@@ -145,16 +145,23 @@
 
   @media (max-width: 600px) { .top-nav { display: none; } .hero { padding: 32px 16px; } .container { padding: 0 16px; } }
 </style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a href="index.html" class="logo">Wordcnt<span>.</span></a>
+    <div class="brand">
+      <a href="/" class="logo">Wordcnt<span>.</span></a>
+      <div class="tagline">Smart Word Counter</div>
+    </div>
     <nav class="top-nav">
-      <a href="index.html">Word Counter</a>
-      <a href="hi/hindi-word-counter.html">Hindi Counter</a>
-      <a href="upsc-answer-word-limit.html">UPSC Guide</a>
+      <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
+      <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
+      <a href="/character-counter.html">Character Counter</a>
+      <a href="/essay-word-count.html">Essay Word Count</a>
+      <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
+      <a href="/how-to-use.html">How to Use</a>
     </nav>
   </div>
 </header>
@@ -183,8 +190,7 @@
       <button class="tbtn" onclick="setT(1200,this)">1200 शब्द</button>
     </div>
 
-    <textarea id="nibText" placeholder="अपना हिंदी निबंध यहाँ paste करें…&#10;&#10;जैसे: भारत एक महान देश है। यहाँ की संस्कृति अनूठी है…" oninput="countNib()"></textarea>
-
+    <textarea id="nibText" placeholder="अपना हिंदी निबंध यहाँ paste करें…" oninput="countNib()" style="width:100%;height:70px;padding:8px 12px;font-size:0.9rem;border:2px solid #c7d2fe;border-radius:10px;font-family:inherit;resize:none;outline:none;box-sizing:border-box;display:block;"></textarea>
     <div class="count-row">
       <div class="chip">शब्द: <span id="wC">0</span></div>
       <div class="chip">अक्षर: <span id="cC">0</span></div>
@@ -304,15 +310,22 @@
 
 </div>
 
-<footer>
-  <div style="margin-bottom:8px;">
-    <a href="privacy.html">Privacy</a>
-    <a href="about-us.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="index.html">Home</a>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
+    <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
+    <a href="/character-counter.html">Character Counter</a>
+    <a href="/essay-word-count.html">Essay Word Count</a>
+    <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
+    <a href="/hindi-nibandh-word-count.html">Hindi Nibandh</a>
+    <a href="/how-to-use.html">How to Use</a>
+    <a href="/about-us.html">About</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/contact.html">Contact</a>
   </div>
-  <p>© <span id="yr"></span> Wordcnt.com · हिंदी शब्द गणना · Free · No Tracking</p>
+  <p class="footer-line">&copy; <span id="year"></span> Wordcnt.com &middot; No AI &middot; No Tracking &middot; Privacy-First</p>
 </footer>
+<script src="assets/pages.js" defer></script>
 
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Essay Word Count Guide | Free Online Essay Counter (Hindi & English)</title>
+<link rel="icon" href="assets/favicon.png"> type="image/png">
 <meta name="description" content="Essay word count checker free. 500 words essay, 1000 words essay, school essay, college essay, UPSC essay — check instantly. Works for Hindi & English.">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,9 +13,12 @@
 <meta property="og:description" content="Check your essay word count instantly. 500, 1000, 1500 words essay guide. Works for school, college, UPSC essays in Hindi and English.">
 <meta property="og:url" content="https://wordcnt.com/essay-word-count.html">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://wordcnt.com/og.jpg">
+<meta property="og:image" content="https://wordcnt.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Wordcnt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wordcnt.com/assets/og.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,111 +57,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-  :root {
-    --brand: #4f46e5;
-    --brand-dark: #3730a3;
-    --brand-light: #eef2ff;
-    --text: #1e1b4b;
-    --muted: #6b7280;
-    --bg: #f9fafb;
-    --white: #ffffff;
-    --border: #e5e7eb;
-    --green: #059669;
-    --orange: #d97706;
-    --red: #dc2626;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-
-  .topbar { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 24px; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-  .topbar-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  .logo { font-size: 1.3rem; font-weight: 800; color: var(--text); text-decoration: none; }
-  .logo span { color: var(--brand); }
-  .top-nav { display: flex; gap: 20px; }
-  .top-nav a { font-size: 0.85rem; font-weight: 600; color: var(--muted); text-decoration: none; }
-  .top-nav a:hover { color: var(--brand); }
-
-  .hero { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); color: white; padding: 48px 24px; text-align: center; }
-  .hero h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; margin-bottom: 12px; }
-  .hero p { font-size: 1rem; opacity: 0.9; max-width: 600px; margin: 0 auto 20px; }
-  .hero-badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .badge { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
-
-  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
-
-  .counter-section { background: #ecfdf5; border: 2px solid #059669; border-radius: 16px; padding: 28px; margin: 32px 0; }
-  .counter-section h2 { font-size: 1.2rem; font-weight: 700; color: #065f46; margin-bottom: 8px; }
-  .counter-section p { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
-
-  .target-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 16px; }
-  .target-btn { padding: 8px 12px; border: 2px solid var(--border); border-radius: 8px; background: var(--white); cursor: pointer; font-family: 'Manrope', sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--text); transition: all 0.2s; }
-  .target-btn:hover, .target-btn.active { border-color: #059669; background: #ecfdf5; color: #065f46; }
-
-  textarea { width: 100%; height: 160px; padding: 14px; border: 2px solid var(--border); border-radius: 10px; font-family: 'Manrope', sans-serif; font-size: 0.95rem; resize: vertical; outline: none; transition: border-color 0.2s; }
-  textarea:focus { border-color: #059669; }
-
-  .live-count { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
-  .count-chip { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; font-size: 0.9rem; font-weight: 700; }
-  .count-chip span { color: #059669; font-size: 1.2rem; }
-
-  .progress-wrap { margin-top: 16px; }
-  .progress-label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
-  .progress-bar-bg { background: #d1fae5; border-radius: 999px; height: 10px; overflow: hidden; }
-  .progress-bar { background: #059669; height: 100%; border-radius: 999px; transition: width 0.4s ease; width: 0%; }
-  .progress-bar.over { background: var(--red); }
-
-  .section { margin: 36px 0; }
-  .section h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 16px; }
-  .section h3 { font-size: 1.1rem; font-weight: 700; margin: 20px 0 8px; color: var(--brand); }
-  .section p { color: #374151; margin-bottom: 12px; }
-
-  .essay-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
-  .essay-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
-  .essay-card .num { font-size: 1.8rem; font-weight: 800; color: var(--brand); }
-  .essay-card .label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
-  .essay-card .detail { font-size: 0.8rem; color: #374151; margin-top: 8px; font-weight: 500; }
-
-  table { width: 100%; border-collapse: collapse; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
-  th { background: var(--brand); color: white; padding: 12px 16px; text-align: left; font-size: 0.88rem; font-weight: 700; }
-  td { padding: 11px 16px; border-bottom: 1px solid var(--border); font-size: 0.9rem; background: var(--white); }
-  tr:last-child td { border-bottom: none; }
-  tr:nth-child(even) td { background: #f8faff; }
-
-  .tip-box { background: var(--brand-light); border-left: 4px solid var(--brand); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 16px 0; }
-  .tip-box strong { color: var(--brand); }
-
-  .faq-item { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 10px; background: var(--white); }
-  .faq-q { padding: 14px 18px; font-weight: 700; font-size: 0.95rem; cursor: pointer; display: flex; justify-content: space-between; }
-  .faq-q:hover { background: var(--brand-light); }
-  .faq-a { padding: 0 18px; max-height: 0; overflow: hidden; transition: max-height 0.3s, padding 0.3s; font-size: 0.9rem; color: #374151; }
-  .faq-item.open .faq-a { max-height: 200px; padding: 12px 18px; }
-  .faq-arrow { transition: transform 0.3s; font-size: 0.8rem; color: var(--muted); }
-  .faq-item.open .faq-arrow { transform: rotate(180deg); }
-
-  .related-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
-  .related-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.9rem; transition: border-color 0.2s; }
-  .related-card:hover { border-color: var(--brand); }
-  .related-card small { display: block; color: var(--muted); font-weight: 400; margin-top: 4px; font-size: 0.8rem; }
-
-  footer { background: var(--white); border-top: 1px solid var(--border); padding: 24px; text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
-  footer a { color: var(--muted); text-decoration: none; margin: 0 8px; }
-  footer a:hover { color: var(--brand); }
-
-  @media (max-width: 600px) { .top-nav { display: none; } .hero { padding: 32px 16px; } .container { padding: 0 16px; } }
-</style>
+<link rel="preload" href="assets/style.css" as="style">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
- <a href="/" class="logo">Wordcnt<span>.</span></a>
-<a href="index.html">Word Counter</a>
-<a href="upsc-answer-word-limit.html">UPSC Guide</a>
-<a href="hi/hindi-word-counter.html">Hindi Counter</a>
+
+    <div class="brand">
+      <a href="/" class="logo">
+        Wordcnt<span>.</span>
+      </a>
+      <div class="tagline">Smart Word Counter</div>
+    </div>
+
+    <nav class="top-nav">
+      <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
+      <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
+      <a href="/character-counter.html">Character Counter</a>
+      <a href="/essay-word-count.html">Essay Word Count</a>
+      <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
+      <a href="/how-to-use.html">How to Use</a>
     </nav>
+
   </div>
 </header>
+
+
 
 <div class="hero">
   <h1>Essay Word Count — Free Online Checker</h1>
@@ -299,54 +226,72 @@
   <div class="section">
     <h2>🔗 Related Tools</h2>
     <div class="related-links">
-      <a class="related-card" href="/">...</a>
-<a class="related-card" href="/upsc-answer-word-limit.html">...</a>
-<a class="related-card" href="/hi/hindi-word-counter.html">...</a>
-<a class="related-card" href="/character-counter.html">...</a>
+      <a class="related-card" href="/">Word Counter</a>
+
+<a class="related-card" href="/upsc-answer-word-limit.html">
+UPSC Answer Word Limit
+</a>
+
+<a class="related-card" href="/hi/hindi-word-counter.html">
+Hindi Word Counter
+</a>
+
+<a class="related-card" href="/character-counter.html">
+Character Counter
+</a>
     </div>
   </div>
 
 </div>
 
-<footer>
-  <div style="margin-bottom:8px;">
-    <a href="privacy.html">Privacy</a>
-    <a href="about-us.html">About</a>
-    <a href="contact.html">Contact</a>
-    <a href="index.html">Home</a>
+<footer class="site-footer">
+
+  <div class="footer-links">
+    <a href="/privacy.html">Privacy</a>
+    <a href="/about-us.html">About</a>
+    <a href="/contact.html">Contact</a>
   </div>
-  <p>© <span id="yr"></span> Wordcnt.com · Free Essay Word Count Tool · No Tracking</p>
+
+  <p class="footer-line">
+    © <span id="year"></span> Wordcnt.com · No AI · No Tracking · Privacy-First
+  </p>
+
 </footer>
 
 <script>
-  document.getElementById("yr").textContent = new Date().getFullYear();
-  let currentTarget = 500;
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  function setTarget(val, btn) {
-    currentTarget = val;
-    document.querySelectorAll('.target-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    countEssay();
-  }
+let currentTarget = 500;
 
-  function countEssay() {
-    const text = document.getElementById("essayText").value.trim();
-    const words = text === "" ? 0 : text.split(/\s+/).filter(w => w.length > 0).length;
-    const chars = document.getElementById("essayText").value.length;
-    const pages = (words / 250).toFixed(1);
-    const readMins = words > 0 ? Math.ceil(words / 200) : 0;
+function setTarget(val, btn) {
+  currentTarget = val;
+  document.querySelectorAll('.target-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  countEssay();
+}
 
-    document.getElementById("wCount").textContent = words;
-    document.getElementById("cCount").textContent = chars;
-    document.getElementById("pCount").textContent = pages;
-    document.getElementById("rTime").textContent = readMins > 0 ? readMins + " min" : "—";
+function countEssay() {
+  const text = document.getElementById("essayText").value.trim();
+  const words = text === "" ? 0 : text.split(/\s+/).filter(w => w.length > 0).length;
+  const chars = document.getElementById("essayText").value.length;
+  const pages = (words / 250).toFixed(1);
+  const readMins = words > 0 ? Math.ceil(words / 200) : 0;
 
-    const pct = Math.min((words / currentTarget) * 100, 110);
-    const bar = document.getElementById("progressBar");
-    bar.style.width = Math.min(pct, 100) + "%";
-    bar.className = "progress-bar" + (words > currentTarget * 1.1 ? " over" : "");
-    document.getElementById("progressText").textContent = words + " / " + currentTarget + " words";
-  }
+  document.getElementById("wCount").textContent = words;
+  document.getElementById("cCount").textContent = chars;
+  document.getElementById("pCount").textContent = pages;
+  document.getElementById("rTime").textContent = readMins > 0 ? readMins + " min" : "—";
+
+  const pct = Math.min((words / currentTarget) * 100, 110);
+  const bar = document.getElementById("progressBar");
+
+  bar.style.width = Math.min(pct, 100) + "%";
+  bar.className = "progress-bar" + (words > currentTarget * 1.1 ? " over" : "");
+
+  document.getElementById("progressText").textContent =
+    words + " / " + currentTarget + " words";
+}
 </script>
+
 </body>
 </html>

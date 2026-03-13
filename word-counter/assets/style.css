@@ -1552,24 +1552,33 @@ height:220px;
     min-width: unset;
   }
 }
+.hero{
+  text-align:center;
+  max-width:1200px;
+  margin:30px auto 20px;
+  padding:48px 24px 32px;
+}
 
-/* ================= CHARACTER COUNTER PAGE ================= */
-.hero { ... }
-.counter-main { ... }
+.hero h1{
+  font-size:36px;
+  font-weight:800;
+  margin-bottom:8px;
+}
 
-/* ================= UPSC PAGE ================= */
-.counter-section { ... }
+.hero p{
+  color:#6b7280;
+  margin-bottom:10px;
+}
+.counter-main{
+  max-width:900px;
+  margin:auto;
+}
 
-/* ================================================
-   WORDCNT — STYLE ADDITIONS
-   Paste at the END of assets/style.css
-   Covers: Character Counter, UPSC, How to Use, Contact
-   ================================================ */
-
-
-/* ================================================
-   CHARACTER COUNTER PAGE  (character-counter.html)
-   ================================================ */
+.counter-section{
+  background:#fff;
+  padding:20px;
+  border-radius:18px;
+}
 
 .cc-hero {
   background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
@@ -3051,4 +3060,21 @@ margin-bottom:6px;
 }
 .upsc-textarea-wrap{
 margin-top:12px;
+}
+.hero{
+  text-align:center;
+  max-width:1200px;
+  margin:30px auto 20px;
+  padding:48px 24px 32px;
+}
+
+.hero h1{
+font-size:36px;
+font-weight:800;
+margin-bottom:8px;
+}
+
+.hero p{
+color:#6b7280;
+margin-bottom:10px;
 }

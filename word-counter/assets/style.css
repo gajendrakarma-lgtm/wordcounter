@@ -1216,11 +1216,6 @@ html{
     margin-top:14px;
   }
 
-  textarea{
-    min-height:220px;
-    font-size:16px;
-    border-radius:16px;
-  }
 
   /* ACTION BUTTONS */
   .action-row{
@@ -1557,10 +1552,6 @@ height:220px;
     min-width: unset;
   }
 }
-/* ================= HOW TO USE PAGE ================= */
-.how-hero { ... }
-.tool-card { ... }
-.how-container { ... }
 
 /* ================= CHARACTER COUNTER PAGE ================= */
 .hero { ... }
@@ -1890,6 +1881,7 @@ height:220px;
   pointer-events: none;
 }
 
+
 .upsc-hero h1 {
   font-size: clamp(1.5rem, 4vw, 2.2rem);
   font-weight: 800;
@@ -1954,22 +1946,20 @@ height:220px;
   margin-bottom: 16px;
 }
 
-.upsc-textarea {
-  width: 100%;
-  height: 72px;
-  padding: 8px 12px;
-  border: 2px solid #c7d2fe;
-  border-radius: 10px;
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.97rem;
-  line-height: 1.7;
-  resize: vertical;
-  outline: none;
-  background: #fff;
-  color: #1a1a2e;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  box-sizing: border-box;
+
+.upsc-textarea{
+width:100%;
+height:160px;
+padding:8px 12px;
+font-size:0.9rem;
+border:2px solid #c7d2fe;
+border-radius:10px;
+font-family:inherit;
+resize:vertical;
+outline:none;
+box-sizing:border-box;
 }
+
 
 .upsc-textarea:focus {
   border-color: #4f46e5;
@@ -3042,4 +3032,23 @@ height:220px;
   .ssc-counter-section { padding: 14px; }
   .ssc-live-count { gap: 6px; }
   .ssc-count-chip { padding: 5px 10px; font-size: 0.78rem; }
+}
+
+.upsc-select{
+margin-left:8px;
+padding:4px 8px;
+border-radius:6px;
+border:1px solid #d1d5db;
+font-family:inherit;
+}
+.upsc-label{
+font-weight:600;
+font-size:0.85rem;
+color:#374151;
+display:block;
+text-align:left;
+margin-bottom:6px;
+}
+.upsc-textarea-wrap{
+margin-top:12px;
 }

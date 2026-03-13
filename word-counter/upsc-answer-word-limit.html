@@ -11,6 +11,7 @@
 <meta property="og:description" content="UPSC Mains answer word limit for GS, Essay, Optional papers. Use free word counter to track your answers.">
 <meta property="og:url" content="https://wordcnt.com/upsc-answer-word-limit.html">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://wordcnt.com/assets/upsc-word-limit.png">
 <link rel="alternate" hreflang="en" href="https://wordcnt.com/upsc-answer-word-limit.html">
 
 <script type="application/ld+json">
@@ -48,6 +49,7 @@
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="/favicon-512.png">
@@ -86,19 +88,29 @@
 
   <div class="upsc-counter-section">
     <h2>&#127919; UPSC Answer Word Counter &mdash; Live Check</h2>
-    <p>Paste your answer below and instantly see your word count</p>
-    <label style="font-weight:600;font-size:0.85rem;color:#374151;display:block;text-align:left;margin-bottom:6px;">
-      Select target:
-      <select id="targetSelect" onchange="checkStatus()" style="margin-left:8px;padding:4px 8px;border-radius:6px;border:1px solid #d1d5db;font-family:inherit;">
-        <option value="150">150 words (10 marks GS)</option>
-        <option value="250">250 words (15 marks GS)</option>
-        <option value="400">400 words (20 marks GS)</option>
-        <option value="1000">1000 words (Essay)</option>
-        <option value="1200">1200 words (Essay Max)</option>
-      </select>
-    </label>
-    <div style="margin-top:12px;">
-     <textarea id="upscText" placeholder="Paste your UPSC answer here — Hindi or English both supported" oninput="countWords()" style="width:100%;height:70px;padding:8px 12px;font-size:0.9rem;border:2px solid #c7d2fe;border-radius:10px;font-family:inherit;resize:vertical;outline:none;box-sizing:border-box;"></textarea>
+ <p>
+Paste your answer below and instantly see your word count. 
+You can also use our <a href="/">Word Counter</a> or 
+<a href="/essay-word-count.html">Essay Word Count tool</a> for practice.
+</p>
+   <label class="upsc-label">
+Select target:
+<select id="targetSelect" onchange="checkStatus()" class="upsc-select">
+
+<option value="150">150 words (10 marks GS)</option>
+<option value="250">250 words (15 marks GS)</option>
+<option value="400">400 words (20 marks GS)</option>
+<option value="1000">1000 words (Essay)</option>
+<option value="1200">1200 words (Essay Max)</option>
+
+</select>
+</label>
+   <div class="upsc-textarea-wrap">
+    <textarea id="upscText"
+placeholder="Paste your UPSC answer here — Hindi or English both supported"
+oninput="countWords()"
+class="upsc-textarea">
+</textarea>
     </div>
     <div class="upsc-live-count">
       <div class="upsc-count-chip">Words: <span id="wCount">0</span></div>
@@ -112,13 +124,25 @@
     <h2>&#128203; UPSC GS Mains &mdash; Word Limit Table</h2>
     <p>UPSC Mains does not officially define strict word limits, but based on UPSC guidelines and topper strategies, the following standards are recommended:</p>
     <table class="upsc-table">
-      <tr><th>Marks</th><th>Recommended Words</th><th>Approx Pages</th><th>Time</th></tr>
-      <tr><td><strong>10 marks</strong></td><td>150 words</td><td>1 page</td><td>7&ndash;8 min</td></tr>
-      <tr><td><strong>15 marks</strong></td><td>250 words</td><td>1.5 pages</td><td>10&ndash;12 min</td></tr>
-      <tr><td><strong>20 marks</strong></td><td>350&ndash;400 words</td><td>2 pages</td><td>15 min</td></tr>
-      <tr><td><strong>12.5 marks (Optional)</strong></td><td>200 words</td><td>1&ndash;1.5 pages</td><td>8&ndash;10 min</td></tr>
-      <tr><td><strong>20 marks (Optional)</strong></td><td>300&ndash;350 words</td><td>2 pages</td><td>12&ndash;15 min</td></tr>
-    </table>
+
+<thead>
+<tr>
+<th>Marks</th>
+<th>Recommended Words</th>
+<th>Approx Pages</th>
+<th>Time</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><td><strong>10 marks</strong></td><td>150 words</td><td>1 page</td><td>7–8 min</td></tr>
+<tr><td><strong>15 marks</strong></td><td>250 words</td><td>1.5 pages</td><td>10–12 min</td></tr>
+<tr><td><strong>20 marks</strong></td><td>350–400 words</td><td>2 pages</td><td>15 min</td></tr>
+<tr><td><strong>12.5 marks (Optional)</strong></td><td>200 words</td><td>1–1.5 pages</td><td>8–10 min</td></tr>
+<tr><td><strong>20 marks (Optional)</strong></td><td>300–350 words</td><td>2 pages</td><td>12–15 min</td></tr>
+</tbody>
+
+</table>
     <div class="upsc-tip-box"><strong>&#128161; Pro Tip:</strong> Writing 10&ndash;15% fewer words than the limit is better than padding your answer. Examiners value quality over quantity.</div>
   </div>
 
@@ -211,7 +235,6 @@
   <p class="footer-line">&copy; <span id="year"></span> Wordcnt.com &middot; No AI &middot; No Tracking &middot; Privacy-First</p>
 </footer>
 
-<script src="assets/pages.js" defer></script>
 
 </body>
 </html>

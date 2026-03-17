@@ -1,285 +1,802 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Essay Word Count Guide | Free Online Essay Counter (Hindi & English)</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-<link rel="icon" href="/favicon-512.png" type="image/png">
-<meta name="description" content="Essay word count checker free. 500 words essay, 1000 words essay, school essay, college essay, UPSC essay — check instantly. Works for Hindi & English.">
-<meta name="robots" content="index, follow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://wordcnt.com/essay-word-count.html">
-<link rel="alternate" hreflang="en" href="https://wordcnt.com/essay-word-count.html">
-<meta property="og:title" content="Essay Word Count — Free Counter for Hindi & English Essays">
-<meta property="og:description" content="Check your essay word count instantly. 500, 1000, 1500 words essay guide. Works for school, college, UPSC essays in Hindi and English.">
-<meta property="og:url" content="https://wordcnt.com/essay-word-count.html">
-<meta property="og:type" content="article">
-<meta property="og:image" content="https://wordcnt.com/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:site_name" content="Wordcnt">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://wordcnt.com/assets/og.jpg">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "500 words essay kitne pages ka hota hai?",
-      "acceptedAnswer": { "@type": "Answer", "text": "500 words essay approximately 1.5 to 2 A4 pages hota hai, font size 12pt aur double spacing ke saath. Single spacing mein 1 page hota hai." }
+  <!-- ═══ SEO TITLE & META ═══ -->
+  <title>Essay Word Count Checker — Free Online Tool (Hindi & English) | Wordcnt</title>
+  <meta name="description" content="Free essay word count checker for 300, 500, 1000 & 2000 words. Works for Hindi and English essays. Live counter with progress tracker. Used by students & UPSC aspirants."/>
+  <meta name="keywords" content="essay word count, word count essay, essay word counter, check essay word count, 500 word essay pages, hindi essay word count, upsc essay word limit, nibandh word count"/>
+  <meta name="author" content="Wordcnt"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="language" content="English"/>
+
+  <!-- ═══ CANONICAL ═══ -->
+  <link rel="canonical" href="https://wordcnt.com/essay-word-count"/>
+
+  <!-- ═══ OPEN GRAPH (Social Sharing) ═══ -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Essay Word Count Checker — Free Online Tool"/>
+  <meta property="og:description" content="Check your essay word count instantly. Supports Hindi & English. Free forever."/>
+  <meta property="og:url" content="https://wordcnt.com/essay-word-count"/>
+  <meta property="og:site_name" content="Wordcnt"/>
+  <meta property="og:image" content="https://wordcnt.com/og-essay-word-count.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+
+  <!-- ═══ TWITTER CARD ═══ -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Essay Word Count Checker — Free Online Tool"/>
+  <meta name="twitter:description" content="Check your essay word count instantly. Hindi & English support. Free forever."/>
+  <meta name="twitter:image" content="https://wordcnt.com/og-essay-word-count.png"/>
+
+  <!-- ═══ CSS LINK ═══ -->
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- ═══ FAQ SCHEMA ═══ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many pages is a 500 word essay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "500 words is approximately 2 A4 pages with double spacing (12pt font). Single spaced it is 1 page. Handwritten it can be 2-3 pages depending on handwriting size."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does it take to write a 1000 word essay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At average typing speed of 40 WPM, 1000 words takes about 25 minutes to type. With research, thinking and editing, a realistic estimate is 1.5 to 2 hours."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Hindi essay word count the same as English?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. In Hindi, every word is counted as one word. For example, the sentence 'भारत एक महान देश है' counts as 5 words. Wordcnt accurately counts Hindi Unicode text."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is writing more than the word limit acceptable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Word limit is a guideline and up to 10% tolerance is generally acceptable. In school and college exams, strictly follow word limits or marks may be deducted."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many pages is a 1000 word essay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 1000 word essay is approximately 4 pages with double spacing (12pt font, Times New Roman). Single spaced it is about 2 pages."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the word limit for UPSC essay paper?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The UPSC Essay paper requires essays of 1000 to 1200 words, covering approximately 4 to 5 A4 pages. It takes around 1.5 hours to write."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- ═══ WEB APPLICATION SCHEMA ═══ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Essay Word Count Checker",
+    "url": "https://wordcnt.com/essay-word-count",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
     },
-    {
-      "@type": "Question",
-      "name": "1000 words essay likhne mein kitna time lagta hai?",
-      "acceptedAnswer": { "@type": "Answer", "text": "1000 words essay likhne mein average 45 minutes to 1 hour lagta hai. Research aur editing milake 2-3 hours total time estimate karo." }
-    },
-    {
-      "@type": "Question",
-      "name": "Good essay ke liye kitne words hone chahiye?",
-      "acceptedAnswer": { "@type": "Answer", "text": "School essay: 300-500 words. College essay: 500-1000 words. UPSC essay: 1000-1200 words. Blog post: 1500-2000 words. Word count purpose pe depend karta hai." }
+    "description": "Free online essay word count tool for Hindi and English essays with live counter and progress tracker.",
+    "creator": {
+      "@type": "Organization",
+      "name": "Wordcnt",
+      "url": "https://wordcnt.com"
     }
-  ]
-}
-</script>
+  }
+  </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wordcnt.com/"},
-    {"@type": "ListItem", "position": 2, "name": "Essay Word Count", "item": "https://wordcnt.com/essay-word-count.html"}
-  ]
-}
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="preload" href="assets/style.css" as="style">
-<link rel="stylesheet" href="assets/style.css">
+  <!-- ═══ BREADCRUMB SCHEMA ═══ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://wordcnt.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Essay Word Count",
+        "item": "https://wordcnt.com/essay-word-count"
+      }
+    ]
+  }
+  </script>
+<link rel="stylesheet" href="essaypage.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
+<!-- ════════════════════════════════
+     NAVBAR
+════════════════════════════════ -->
+<header>
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-inner">
 
-    <div class="brand">
-      <a href="/" class="logo">
-        Wordcnt<span>.</span>
+      <a href="/" class="logo" aria-label="Wordcnt Home">
+        <span class="logo-text">Wordcnt<span class="logo-dot">.</span></span>
+        <span class="logo-sub">Smart Word Counter</span>
       </a>
-      <div class="tagline">Smart Word Counter</div>
+
+   <button class="faq-q" onclick="toggleEssayFaq(this)"></button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/hindi-word-count">Hindi Word Count</a></li>
+        <li><a href="/hindi-characters">Hindi Characters</a></li>
+        <li><a href="/character-counter">Character Counter</a></li>
+        <li><a href="/essay-word-count" class="active" aria-current="page">Essay Word Count</a></li>
+        <li><a href="/upsc-word-limit">UPSC Word Limit</a></li>
+        <li><a href="/how-to-use">How to Use</a></li>
+      </ul>
+
     </div>
-
-    <nav class="top-nav">
-      <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
-      <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
-      <a href="/character-counter.html">Character Counter</a>
-      <a href="/essay-word-count.html">Essay Word Count</a>
-      <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
-      <a href="/how-to-use.html">How to Use</a>
-    </nav>
-
-  </div>
+  </nav>
 </header>
 
-<div class="hero">
-  <h1>Essay Word Count — Free Online Checker</h1>
-  <p>500 words se 2000 words tak — apna essay paste karo aur turant word count check karo. Hindi aur English dono ke liye.</p>
-  <div class="hero-badges">
-    <span class="badge">✔ Live Counter</span>
-    <span class="badge">✔ Progress Tracker</span>
-    <span class="badge">✔ Hindi + English</span>
+
+<!-- ════════════════════════════════
+     BREADCRUMB
+════════════════════════════════ -->
+<div class="breadcrumb-bar">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li aria-hidden="true">›</li>
+        <li aria-current="page">Essay Word Count</li>
+      </ol>
+    </nav>
   </div>
 </div>
 
-<div class="container">
 
-  <!-- COUNTER -->
-  <div class="counter-section">
-    <h2>📝 Essay Word Count Checker</h2>
-    <p>Target choose karo, phir apna essay paste karo</p>
-
-    <div class="target-grid">
-      <button class="target-btn" onclick="setTarget(300, this)">300 words</button>
-      <button class="target-btn active" onclick="setTarget(500, this)">500 words</button>
-      <button class="target-btn" onclick="setTarget(1000, this)">1000 words</button>
-      <button class="target-btn" onclick="setTarget(1500, this)">1500 words</button>
-      <button class="target-btn" onclick="setTarget(2000, this)">2000 words</button>
-    </div>
-
-    <label for="essayText" class="visually-hidden">Essay text input</label>
-    <textarea id="essayText" placeholder="Apna essay yahan paste karo… (Hindi ya English)" oninput="countEssay()"></textarea>
-
-    <div class="live-count">
-      <div class="count-chip">Words: <span id="wCount">0</span></div>
-      <div class="count-chip">Chars: <span id="cCount">0</span></div>
-      <div class="count-chip">Pages: <span id="pCount">0</span></div>
-      <div class="count-chip">Read: <span id="rTime">—</span></div>
-    </div>
-
-    <div class="progress-wrap">
-      <div class="progress-label">
-        <span>Progress</span>
-        <span id="progressText">0 / 500 words</span>
-      </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
+<!-- ════════════════════════════════
+     HERO SECTION
+════════════════════════════════ -->
+<section class="hero" aria-label="Hero Section">
+  <div class="hero-bg-circle hero-circle-1"></div>
+  <div class="hero-bg-circle hero-circle-2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✨ Free — No Sign Up Required</div>
+    <h1 class="hero-title">Essay Word Count Checker</h1>
+    <p class="hero-subtitle">
+      Instantly check word count for 300 to 2000 word essays.<br/>
+      Supports <strong>Hindi</strong> and <strong>English</strong> — Live counter with progress tracker.
+    </p>
+    <div class="hero-badges" role="list">
+      <span class="badge" role="listitem">✅ Live Counter</span>
+      <span class="badge" role="listitem">📊 Progress Tracker</span>
+      <span class="badge" role="listitem">🇮🇳 Hindi + English</span>
+      <span class="badge" role="listitem">⚡ Instant Results</span>
+      <span class="badge" role="listitem">🔒 No Data Stored</span>
     </div>
   </div>
+</section>
 
-  <!-- ESSAY SIZE CARDS -->
-  <div class="section">
-    <h2>📊 Essay Word Limits — Quick Reference</h2>
-    <div class="essay-cards">
-      <div class="essay-card">
-        <div class="num">300</div>
-        <div class="label">Short Essay</div>
-        <div class="detail">School assignments<br>1-1.5 pages</div>
-      </div>
-      <div class="essay-card">
-        <div class="num">500</div>
-        <div class="label">Standard Essay</div>
-        <div class="detail">Class 10-12<br>2 pages</div>
-      </div>
-      <div class="essay-card">
-        <div class="num">1000</div>
-        <div class="label">Long Essay</div>
-        <div class="detail">College / UPSC<br>3-4 pages</div>
-      </div>
-      <div class="essay-card">
-        <div class="num">1500+</div>
-        <div class="label">Research Essay</div>
-        <div class="detail">Thesis / Blog<br>5+ pages</div>
+
+<!-- ════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════ -->
+<main class="container" id="main-content">
+
+
+  <!-- ── CHECKER TOOL ── -->
+  <section class="checker-card" aria-label="Essay Word Count Tool">
+    <div class="checker-header">
+      <h2>📝 Essay Word Count Checker</h2>
+      <p class="checker-subtitle">Select your target word count, then paste your essay below</p>
+    </div>
+
+    <!-- Target Buttons -->
+    <div class="target-section">
+      <p class="target-label" id="target-group-label">Choose Target Word Count</p>
+      <div class="target-btns" role="group" aria-labelledby="target-group-label">
+        <button class="target-btn selected" data-target="300" aria-pressed="true">300 words</button>
+        <button class="target-btn" data-target="500" aria-pressed="false">500 words</button>
+        <button class="target-btn" data-target="1000" aria-pressed="false">1000 words</button>
+        <button class="target-btn" data-target="1500" aria-pressed="false">1500 words</button>
+        <button class="target-btn" data-target="2000" aria-pressed="false">2000 words</button>
       </div>
     </div>
-  </div>
 
-  <!-- DETAILED TABLE -->
-  <div class="section">
-    <h2>📋 Essay Word Count — Complete Guide</h2>
-    <table>
-      <tr>
-        <th>Essay Type</th>
-        <th>Word Count</th>
-        <th>Pages (A4)</th>
-        <th>Writing Time</th>
-      </tr>
-      <tr><td>Short answer / paragraph</td><td>100-200</td><td>0.5-1</td><td>10-15 min</td></tr>
-      <tr><td>School essay (Class 6-8)</td><td>200-300</td><td>1-1.5</td><td>15-20 min</td></tr>
-      <tr><td>School essay (Class 9-12)</td><td>400-600</td><td>2</td><td>25-35 min</td></tr>
-      <tr><td>College admission essay</td><td>500-650</td><td>2</td><td>30-40 min</td></tr>
-      <tr><td>University assignment</td><td>1000-2000</td><td>4-7</td><td>1-2 hours</td></tr>
-      <tr><td>UPSC Essay Paper</td><td>1000-1200</td><td>4-5</td><td>1.5 hours</td></tr>
-      <tr><td>Blog post</td><td>1500-2500</td><td>6-9</td><td>2-3 hours</td></tr>
-      <tr><td>Research paper</td><td>3000-5000</td><td>10-18</td><td>2-5 days</td></tr>
-    </table>
-  </div>
-
-  <!-- TIPS -->
-  <div class="section">
-    <h2>✍️ Essay Writing Tips — Word Limit Ke Saath</h2>
-
-    <h3>500 Words Essay Structure</h3>
-    <p>Introduction: 75-100 words (15-20%). Body paragraph 1: 100-125 words. Body paragraph 2: 100-125 words. Body paragraph 3: 100 words. Conclusion: 75-100 words (15%).</p>
-
-    <h3>1000 Words Essay Structure</h3>
-    <p>Introduction: 100-150 words. 3-4 body paragraphs of 150-200 words each. Conclusion: 100-150 words. Har paragraph ek main idea pe focus karo.</p>
-
-    <div class="tip-box">
-      <strong>💡 Golden Rule:</strong> Word limit se 10% kam ya zyada — dono problematic hain. Target ka 90-100% complete karna best practice hai.
+    <!-- Textarea -->
+    <div class="textarea-wrap">
+      <textarea
+        id="essayInput"
+        placeholder="Paste your essay here… (Hindi or English)"
+        aria-label="Essay input area"
+        spellcheck="true"
+      ></textarea>
+      <button class="clear-btn" id="clearBtn" aria-label="Clear text">✕ Clear</button>
     </div>
 
-    <h3>Hindi Essay (निबंध) ke liye</h3>
-    <p>Hindi nibandh mein bhi same word count rules apply hote hain. "भूमिका" (intro), "विस्तार" (body), "उपसंहार" (conclusion) structure follow karo. Ek Hindi shabd = ek word count hota hai is tool mein.</p>
+    <!-- Stats Row -->
+    <div class="stats-row" role="region" aria-label="Essay Statistics" aria-live="polite">
+      <div class="stat-box">
+        <div class="stat-value" id="wordCount">0</div>
+        <div class="stat-label">Words</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="charCount">0</div>
+        <div class="stat-label">Characters</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="pageCount">0</div>
+        <div class="stat-label">Pages (A4)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="sentenceCount">0</div>
+        <div class="stat-label">Sentences</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="paraCount">0</div>
+        <div class="stat-label">Paragraphs</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="readTime">—</div>
+        <div class="stat-label">Read Time</div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-section" role="region" aria-label="Writing Progress">
+      <div class="progress-header">
+        <span id="progressLabel">Progress: 0 / 300 words</span>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar-bg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarRole">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <div class="progress-status" id="progressStatus">Start writing your essay…</div>
+    </div>
+
+  </section>
+
+
+  <!-- ── WORDS TO PAGES TABLE ── -->
+  <section class="section-block" aria-labelledby="words-pages-title">
+    <h2 class="section-title" id="words-pages-title">📄 Words to Pages — Quick Converter</h2>
+    <p class="section-desc">How many pages is your essay? Reference chart for A4 paper (12pt font, Times New Roman)</p>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table aria-label="Words to pages conversion table">
+          <thead>
+            <tr>
+              <th scope="col">Word Count</th>
+              <th scope="col">Single Spaced</th>
+              <th scope="col">Double Spaced</th>
+              <th scope="col">Handwritten</th>
+              <th scope="col">Read Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>100 words</strong></td>
+              <td>0.2 pages</td>
+              <td>0.4 pages</td>
+              <td>0.5 pages</td>
+              <td>~1 min</td>
+            </tr>
+            <tr>
+              <td><strong>250 words</strong></td>
+              <td>0.5 pages</td>
+              <td>1 page</td>
+              <td>1–1.5 pages</td>
+              <td>~1.5 min</td>
+            </tr>
+            <tr>
+              <td><strong>500 words</strong></td>
+              <td>1 page</td>
+              <td>2 pages</td>
+              <td>2–3 pages</td>
+              <td>~2.5 min</td>
+            </tr>
+            <tr>
+              <td><strong>750 words</strong></td>
+              <td>1.5 pages</td>
+              <td>3 pages</td>
+              <td>3–4 pages</td>
+              <td>~4 min</td>
+            </tr>
+            <tr>
+              <td><strong>1000 words</strong></td>
+              <td>2 pages</td>
+              <td>4 pages</td>
+              <td>4–5 pages</td>
+              <td>~5 min</td>
+            </tr>
+            <tr>
+              <td><strong>1500 words</strong></td>
+              <td>3 pages</td>
+              <td>6 pages</td>
+              <td>6–7 pages</td>
+              <td>~8 min</td>
+            </tr>
+            <tr>
+              <td><strong>2000 words</strong></td>
+              <td>4 pages</td>
+              <td>8 pages</td>
+              <td>8–10 pages</td>
+              <td>~10 min</td>
+            </tr>
+            <tr>
+              <td><strong>3000 words</strong></td>
+              <td>6 pages</td>
+              <td>12 pages</td>
+              <td>12–14 pages</td>
+              <td>~15 min</td>
+            </tr>
+            <tr>
+              <td><strong>5000 words</strong></td>
+              <td>10 pages</td>
+              <td>20 pages</td>
+              <td>20–22 pages</td>
+              <td>~25 min</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── QUICK REFERENCE CARDS ── -->
+  <section class="section-block" aria-labelledby="quick-ref-title">
+    <h2 class="section-title" id="quick-ref-title">📋 Essay Word Limits — Quick Reference</h2>
+    <div class="quick-ref-grid">
+
+      <article class="ref-card ref-card-1">
+        <div class="ref-words">300</div>
+        <div class="ref-type">Short Essay</div>
+        <div class="ref-sub">School Assignments</div>
+        <div class="ref-pages">📄 1–1.5 pages</div>
+      </article>
+
+      <article class="ref-card ref-card-2">
+        <div class="ref-words">500</div>
+        <div class="ref-type">Standard Essay</div>
+        <div class="ref-sub">Class 10–12</div>
+        <div class="ref-pages">📄 2 pages</div>
+      </article>
+
+      <article class="ref-card ref-card-3">
+        <div class="ref-words">1000</div>
+        <div class="ref-type">Long Essay</div>
+        <div class="ref-sub">College / UPSC</div>
+        <div class="ref-pages">📄 3–4 pages</div>
+      </article>
+
+      <article class="ref-card ref-card-4">
+        <div class="ref-words">1500+</div>
+        <div class="ref-type">Research Essay</div>
+        <div class="ref-sub">Thesis / Blog</div>
+        <div class="ref-pages">📄 5+ pages</div>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- ── COMPLETE GUIDE TABLE ── -->
+  <section class="section-block" aria-labelledby="guide-title">
+    <h2 class="section-title" id="guide-title">📖 Essay Word Count — Complete Guide</h2>
+    <p class="section-desc">Standard word counts for different types of essays across academic levels</p>
+
+    <div class="table-card">
+      <div class="table-scroll">
+        <table aria-label="Complete essay word count guide">
+          <thead>
+            <tr>
+              <th scope="col">Essay Type</th>
+              <th scope="col">Word Count</th>
+              <th scope="col">Pages (A4)</th>
+              <th scope="col">Writing Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Short answer / paragraph</td>
+              <td><span class="badge-pill badge-blue">100–200</span></td>
+              <td>0.5–1</td>
+              <td>10–15 min</td>
+            </tr>
+            <tr>
+              <td>School essay (Class 6–8)</td>
+              <td><span class="badge-pill badge-green">200–300</span></td>
+              <td>1–1.5</td>
+              <td>15–20 min</td>
+            </tr>
+            <tr>
+              <td>School essay (Class 9–12)</td>
+              <td><span class="badge-pill badge-orange">400–600</span></td>
+              <td>2</td>
+              <td>25–35 min</td>
+            </tr>
+            <tr>
+              <td>College admission essay</td>
+              <td><span class="badge-pill badge-orange">500–650</span></td>
+              <td>2</td>
+              <td>30–40 min</td>
+            </tr>
+            <tr>
+              <td>University assignment</td>
+              <td><span class="badge-pill badge-blue">1000–2000</span></td>
+              <td>4–7</td>
+              <td>1–2 hours</td>
+            </tr>
+            <tr>
+              <td>UPSC Essay Paper</td>
+              <td><span class="badge-pill badge-pink">1000–1200</span></td>
+              <td>4–5</td>
+              <td>1.5 hours</td>
+            </tr>
+            <tr>
+              <td>Blog post</td>
+              <td><span class="badge-pill badge-green">1500–2500</span></td>
+              <td>6–9</td>
+              <td>2–3 hours</td>
+            </tr>
+            <tr>
+              <td>Research paper</td>
+              <td><span class="badge-pill badge-pink">3000–5000</span></td>
+              <td>10–18</td>
+              <td>2–5 days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── ESSAY WRITING TIPS ── -->
+  <section class="section-block" aria-labelledby="tips-title">
+    <h2 class="section-title" id="tips-title">✍️ Essay Writing Tips — Word Limit Guide</h2>
+    <div class="tips-grid">
+
+      <article class="tip-card">
+        <h3>📝 500 Words Essay Structure</h3>
+        <ul class="tip-list">
+          <li>Introduction: 75–100 words <span class="tip-pct">(15–20%)</span></li>
+          <li>Body paragraph 1: 100–125 words</li>
+          <li>Body paragraph 2: 100–125 words</li>
+          <li>Body paragraph 3: 100 words</li>
+          <li>Conclusion: 75–100 words <span class="tip-pct">(15%)</span></li>
+        </ul>
+      </article>
+
+      <article class="tip-card">
+        <h3>📄 1000 Words Essay Structure</h3>
+        <ul class="tip-list">
+          <li>Introduction: 100–150 words</li>
+          <li>3–4 body paragraphs (150–200 words each)</li>
+          <li>Conclusion: 100–150 words</li>
+          <li>Focus on one idea per paragraph</li>
+        </ul>
+        <div class="golden-rule">
+          💡 <strong>Golden Rule:</strong> 10% kam ya zyada — dono avoid karo. Target ka 90–100% complete karna best practice hai.
+        </div>
+      </article>
+
+      <article class="tip-card tip-card-full">
+        <h3>🇮🇳 Hindi Essay (निबंध) — Word Count Guide</h3>
+        <p>Hindi nibandh mein bhi same word count rules apply hote hain. Follow this structure:</p>
+        <div class="hindi-structure">
+          <div class="hs-item">
+            <span class="hs-icon">1</span>
+            <div>
+              <strong>भूमिका (Introduction)</strong>
+              <span>15–20% of total words</span>
+            </div>
+          </div>
+          <div class="hs-item">
+            <span class="hs-icon">2</span>
+            <div>
+              <strong>विस्तार (Body)</strong>
+              <span>60–70% of total words</span>
+            </div>
+          </div>
+          <div class="hs-item">
+            <span class="hs-icon">3</span>
+            <div>
+              <strong>उपसंहार (Conclusion)</strong>
+              <span>15–20% of total words</span>
+            </div>
+          </div>
+        </div>
+        <p class="note-text">Note: Ek Hindi shabd = ek word count. "भारत एक महान देश है" = 5 words. Wordcnt Hindi Unicode accurately count karta hai.</p>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- ── FAQ SECTION ── -->
+  <section class="section-block" aria-labelledby="faq-title">
+    <h2 class="section-title" id="faq-title">❓ Frequently Asked Questions</h2>
+    <p class="section-desc">Everything you need to know about essay word counts</p>
+
+    <div class="faq-list" role="list">
+
+      <div class="faq-item open" role="listitem">
+        <button class="faq-q" aria-expanded="true" onclick="toggleFaq(this)">
+          <span>How many pages is a 500 word essay?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>500 words is approximately <strong>2 A4 pages</strong> with double spacing (12pt font). Single spacing = 1 page. Handwritten = 2–3 pages depending on handwriting size.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>How many pages is a 1000 word essay?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>A 1000 word essay is approximately <strong>4 A4 pages</strong> with double spacing (12pt, Times New Roman). Single spaced = 2 pages. Handwritten = 4–5 pages.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>How long does it take to write a 1000 word essay?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>At average typing speed (40 WPM), typing 1000 words takes <strong>25 minutes</strong>. With research, thinking and editing, a realistic estimate is <strong>1.5–2 hours</strong>.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>Is Hindi essay word count same as English?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>Yes. In Hindi, every shabd (word) is counted as one word. <strong>"भारत एक महान देश है" = 5 words.</strong> Wordcnt accurately counts Hindi Unicode text using the same standard.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>What is the UPSC essay word limit?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>UPSC Essay Paper requires essays of <strong>1000–1200 words</strong>, covering approximately 4–5 A4 pages. Writing time is approximately 1.5 hours. Both English and Hindi essays follow the same word count standard.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>Is writing more than the word limit acceptable?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>Generally, <strong>up to 10% over or under</strong> the word limit is acceptable. In school and college exams, strictly follow word limits as exceeding them may result in mark deductions.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>How many words is a 2 page essay?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>A 2-page essay contains approximately <strong>500 words</strong> (double spaced) or <strong>1000 words</strong> (single spaced) using 12pt font on A4 paper.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>500 words essay kitne pages hota hai? (Hindi)</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <p>500 words ≈ approximately <strong>2 A4 pages</strong> (double spacing, 12pt font). Single spacing mein 1 page. Handwritten mein 2–3 pages depending on handwriting size.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── RELATED TOOLS ── -->
+  <section class="section-block" aria-labelledby="related-title">
+    <h2 class="section-title" id="related-title">🔗 Related Tools</h2>
+    <div class="related-tools">
+      <a href="/word-count" class="tool-chip">📝 Word Counter</a>
+      <a href="/upsc-word-limit" class="tool-chip">🏛️ UPSC Answer Word Limit</a>
+      <a href="/hindi-word-count" class="tool-chip">🇮🇳 Hindi Word Counter</a>
+      <a href="/character-counter" class="tool-chip">🔡 Character Counter</a>
+      <a href="/hindi-characters" class="tool-chip">अ Hindi Characters</a>
+    </div>
+  </section>
+
+
+</main>
+
+
+<!-- ════════════════════════════════
+     FOOTER
+════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">Wordcnt<span>.</span></span>
+      <p>Free, fast and privacy-first word counting tools for students, writers and professionals.</p>
+    </div>
+    <div class="footer-links-grid">
+      <div>
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/word-count">Word Counter</a></li>
+          <li><a href="/essay-word-count">Essay Word Count</a></li>
+          <li><a href="/character-counter">Character Counter</a></li>
+          <li><a href="/hindi-word-count">Hindi Word Count</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/upsc-word-limit">UPSC Word Limit</a></li>
+          <li><a href="/how-to-use">How to Use</a></li>
+          <li><a href="/blog">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
   </div>
-
-  <!-- FAQ -->
-  <div class="section">
-    <h2>❓ Frequently Asked Questions</h2>
-
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-      <div class="faq-q">500 words essay kitne pages hota hai? <span class="faq-arrow">▼</span></div>
-      <div class="faq-a">500 words = approximately 2 A4 pages (double spacing, 12pt font). Single spacing mein 1 page. Handwritten mein 2-3 pages depending on handwriting size.</div>
-    </div>
-
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-      <div class="faq-q">1000 words essay likhne mein kitna time lagta hai? <span class="faq-arrow">▼</span></div>
-      <div class="faq-a">Average typing speed (40 WPM) se 1000 words = 25 minutes. Lekin research, thinking aur editing milake 1.5-2 ghante realistic estimate hai.</div>
-    </div>
-
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-      <div class="faq-q">Kya Hindi essay ka word count same hota hai? <span class="faq-arrow">▼</span></div>
-      <div class="faq-a">Haan, Hindi mein bhi har shabd ek word count hota hai. "भारत एक महान देश है" = 5 words. Wordcnt Hindi Unicode ko accurately count karta hai.</div>
-    </div>
-
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-      <div class="faq-q">Word limit se zyada likhna theek hai? <span class="faq-arrow">▼</span></div>
-      <div class="faq-a">Zyada nahi. Word limit ek guideline hai — 10% tak tolerance acceptable hai. School/college exams mein strictly word limit follow karo, otherwise marks cut ho sakte hain.</div>
-    </div>
+  <div class="footer-bottom">
+    <p>© 2026 Wordcnt.com · No AI · No Tracking · Privacy-First</p>
   </div>
-
-  <!-- RELATED -->
-  <div class="section">
-    <h2>🔗 Related Tools</h2>
-    <div class="related-links">
-      <a class="related-card" href="/">Word Counter</a>
-      <a class="related-card" href="/upsc-answer-word-limit.html">UPSC Answer Word Limit</a>
-      <a class="related-card" href="/hi/hindi-word-counter.html">Hindi Word Counter</a>
-      <a class="related-card" href="/character-counter.html">Character Counter</a>
-    </div>
-  </div>
-
-</div>
-
-<footer class="site-footer">
-  <div class="footer-links">
-    <a href="/privacy.html">Privacy</a>
-    <a href="/about-us.html">About</a>
-    <a href="/contact.html">Contact</a>
-  </div>
-  <p class="footer-line">
-    © <span id="year"></span> Wordcnt.com · No AI · No Tracking · Privacy-First
-  </p>
 </footer>
 
+
+<!-- ════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════ -->
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
+  // ── Target Button Selection ──
+  let currentTarget = 300;
 
-let currentTarget = 500;
+  document.querySelectorAll('.target-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.target-btn').forEach(b => {
+        b.classList.remove('selected');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('selected');
+      btn.setAttribute('aria-pressed', 'true');
+      currentTarget = parseInt(btn.dataset.target);
+      updateStats();
+    });
+  });
 
-function setTarget(val, btn) {
-  currentTarget = val;
-  document.querySelectorAll('.target-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  countEssay();
-}
+  // ── Live Counter ──
+  document.getElementById('essayInput').addEventListener('input', updateStats);
 
-function countEssay() {
-  const text = document.getElementById("essayText").value.trim();
-  const words = text === "" ? 0 : text.split(/\s+/).filter(w => w.length > 0).length;
-  const chars = document.getElementById("essayText").value.length;
-  const pages = (words / 250).toFixed(1);
-  const readMins = words > 0 ? Math.ceil(words / 200) : 0;
+  // ── Clear Button ──
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    document.getElementById('essayInput').value = '';
+    updateStats();
+  });
 
-  document.getElementById("wCount").textContent = words;
-  document.getElementById("cCount").textContent = chars;
-  document.getElementById("pCount").textContent = pages;
-  document.getElementById("rTime").textContent = readMins > 0 ? readMins + " min" : "—";
+  function updateStats() {
+    const text = document.getElementById('essayInput').value;
+    const trimmed = text.trim();
 
-  const pct = Math.min((words / currentTarget) * 100, 110);
-  const bar = document.getElementById("progressBar");
+    // Word Count
+    const words = trimmed === '' ? 0 : trimmed.split(/\s+/).filter(w => w.length > 0).length;
 
-  bar.style.width = Math.min(pct, 100) + "%";
-  bar.className = "progress-bar" + (words > currentTarget * 1.1 ? " over" : "");
+    // Character Count (no spaces)
+    const chars = trimmed.replace(/\s/g, '').length;
 
-  document.getElementById("progressText").textContent =
-    words + " / " + currentTarget + " words";
-}
+    // Pages (250 words per page, double spaced)
+    const pages = words === 0 ? '0' : (words / 250).toFixed(1);
+
+    // Sentence Count
+    const sentences = trimmed === '' ? 0 : (trimmed.match(/[।.!?]+/g) || []).length;
+
+    // Paragraph Count
+    const paras = trimmed === '' ? 0 : trimmed.split(/\n\s*\n/).filter(p => p.trim().length > 0).length;
+
+    // Read Time (200 wpm average)
+    const readMin = words === 0 ? '—' : words < 200
+      ? Math.ceil(words / 200 * 60) + ' sec'
+      : Math.ceil(words / 200) + ' min';
+
+    document.getElementById('wordCount').textContent = words;
+    document.getElementById('charCount').textContent = chars;
+    document.getElementById('pageCount').textContent = pages;
+    document.getElementById('sentenceCount').textContent = sentences;
+    document.getElementById('paraCount').textContent = paras;
+    document.getElementById('readTime').textContent = readMin;
+
+    // Progress
+    const pct = Math.min(100, Math.round((words / currentTarget) * 100));
+    document.getElementById('progressLabel').textContent = `Progress: ${words} / ${currentTarget} words`;
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressBarRole').setAttribute('aria-valuenow', pct);
+
+    // Progress Status Message
+    let status = '';
+    if (words === 0) status = 'Start writing your essay…';
+    else if (pct < 25) status = '✍️ Just getting started — keep going!';
+    else if (pct < 50) status = '🔥 Good progress — you are 25% there!';
+    else if (pct < 75) status = '💪 Halfway there — great work!';
+    else if (pct < 90) status = '⚡ Almost done — finish strong!';
+    else if (pct < 100) status = '🎯 So close! A few more words to go!';
+    else status = '🎉 Target reached! Your essay is complete!';
+    document.getElementById('progressStatus').textContent = status;
+
+    // Change progress bar color on completion
+    const bar = document.getElementById('progressBar');
+    if (pct >= 100) {
+      bar.style.background = 'linear-gradient(90deg, #10B981, #43E97B)';
+    } else {
+      bar.style.background = 'linear-gradient(90deg, #6C63FF, #A78BFA)';
+    }
+  }
+
+  // ── FAQ Toggle ──
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', !isOpen);
+  }
+
+  // ── Mobile Nav Toggle ──
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
 </script>
-
+<script src="assets/pages.js" defer></script>
 </body>
 </html>

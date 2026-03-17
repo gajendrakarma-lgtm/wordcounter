@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice to Text Online (Hindi & English) – Free Speech to Text Tool | Wordcnt</title>
+  <meta name="description" content="Free voice to text online tool for Hindi and English speech typing. Convert speech into text instantly in your browser. No login, fast and private voice typing tool." />
+  <meta name="keywords" content="voice to text, accurate speech recognition, Hindi voice typing, free speech to text, offline voice to text" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://wordcnt.com/voice-to-text.html" />
+  <meta property="og:title" content="Free Voice to Text — Most Accurate | Wordcnt" />
+  <meta property="og:description" content="Speak in Hindi or English and get instant accurate text. Works with noise, music, and soft voices. Free. No login." />
+  <meta property="og:type" content="website" />
+  
+  
+  
+  <link rel="stylesheet" href="assets/style.css" />
+
+  <style>
+  /* ════════════════════════════════════════
+     WVTT — scoped, conflict-free styles
+  ════════════════════════════════════════ */
+  .wvtt {
+    --bg:       #f7f8fc;
+    --surf:     #ffffff;
+    --bdr:      #e4e6ef;
+    --bdr-lt:   #f0f1f8;
+    --acc:      #2563eb;
+    --acc-lt:   #eff4ff;
+    --grn:      #16a34a;
+    --grn-lt:   #f0fdf4;
+    --red:      #dc2626;
+    --red-lt:   #fef2f2;
+    --org:      #ea580c;
+    --org-lt:   #fff7ed;
+    --txt:      #111827;
+    --txt2:     #374151;
+    --mut:      #6b7280;
+    --mut-lt:   #9ca3af;
+    --sh:       0 2px 12px rgba(0,0,0,.07);
+    --sh-md:    0 4px 20px rgba(0,0,0,.09);
+    --r:        12px;
+    --rs:       8px;
+    --fh:       'Syne', sans-serif;
+    --fb:       'Inter', system-ui, sans-serif;
+
+    font-family: var(--fb);
+    background: var(--bg);
+    color: var(--txt);
+    font-size: 15px;
+    line-height: 1.55;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+
+  .wvtt *, .wvtt *::before, .wvtt *::after { box-sizing: border-box; }
+
+  /* ── Nav ── */
+  .wvtt .wn {
+    background: #fff;
+    border-bottom: 1px solid var(--bdr);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 0 var(--bdr), 0 2px 6px rgba(0,0,0,.04);
+  }
+
+  .wvtt .wn-in {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.1rem;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .wvtt .wn-logo {
+    font-family: var(--fh);
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--txt);
+    text-decoration: none;
+    letter-spacing: -0.03em;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .wvtt .wn-logo em { color: var(--acc); font-style: normal; }
+
+  .wvtt .wn-links {
+    display: flex;
+    align-items: center;
+    gap: 0.05rem;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .wvtt .wn-links::-webkit-scrollbar { display: none; }
+
+  .wvtt .wn-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--mut);
+    text-decoration: none;
+    padding: 0.3rem 0.55rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: color .14s, background .14s;
+    display: inline-block;
+  }
+
+  .wvtt .wn-links a:hover { color: var(--txt); background: var(--bg); }
+  .wvtt .wn-links a.act { color: var(--acc); background: var(--acc-lt); font-weight: 600; }
+
+  /* ── Page layout ── */
+  .wvtt .pg {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 1.1rem 1.1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  /* ── Page title strip ── */
+  .wvtt .title-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .wvtt .page-title {
+    font-family: var(--fh);
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    font-weight: 800;
+    color: var(--txt);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .wvtt .page-title span { color: var(--acc); }
+
+  .wvtt .title-badges {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .wvtt .tbadge {
+    font-size: 0.66rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .wvtt .tbadge-free { background: #dcfce7; color: #166534; }
+  .wvtt .tbadge-priv { background: #dbeafe; color: #1e40af; }
+  .wvtt .tbadge-99   { background: #fef3c7; color: #92400e; }
+
+  /* ── Model + Lang row ── */
+  .wvtt .top-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .wvtt .panel {
+    background: var(--surf);
+    border: 1.5px solid var(--bdr);
+    border-radius: var(--r);
+    padding: 0.85rem 1rem;
+    box-shadow: var(--sh);
+  }
+
+  .wvtt .panel-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--mut);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-bottom: 0.55rem;
+    display: block;
+  }
+
+  /* Model opts */
+  .wvtt .model-opts {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .wvtt .mopt {
+    flex: 1;
+    border: 1.5px solid var(--bdr);
+    background: var(--bg);
+    border-radius: var(--rs);
+    padding: 0.45rem 0.3rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all .16s;
+    font-family: var(--fb);
+  }
+
+  .wvtt .mopt:hover { border-color: var(--acc); background: var(--acc-lt); }
+
+  .wvtt .mopt.sel {
+    border-color: var(--acc);
+    background: var(--acc-lt);
+    box-shadow: 0 0 0 2px rgba(37,99,235,.12);
+  }
+
+  .wvtt .mn { font-size: 0.78rem; font-weight: 700; color: var(--txt); display: block; }
+  .wvtt .ms { font-size: 0.65rem; color: var(--mut); display: block; }
+
+  .wvtt .mt {
+    font-size: 0.58rem;
+    font-weight: 700;
+    padding: 0.12rem 0.35rem;
+    border-radius: 3px;
+    margin-top: 3px;
+    display: inline-block;
+  }
+
+  .wvtt .mt-f { background: #fef3c7; color: #92400e; }
+  .wvtt .mt-b { background: #dbeafe; color: #1e40af; }
+  .wvtt .mt-g { background: #dcfce7; color: #166534; }
+
+  /* Load button */
+  .wvtt .load-btn {
+    width: 100%;
+    margin-top: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    background: var(--acc);
+    color: #fff;
+    border: none;
+    border-radius: var(--rs);
+    font-family: var(--fb);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    box-shadow: none;
+    margin-bottom: 0;
+  }
+
+  .wvtt .load-btn:hover:not(:disabled) { background: #1d4ed8; transform: translateY(-1px); }
+  .wvtt .load-btn:disabled { background: var(--mut-lt); cursor: not-allowed; transform: none; }
+
+  /* Progress */
+  .wvtt .prog {
+    margin-top: 0.5rem;
+    display: none;
+  }
+
+  .wvtt .prog.show { display: block; }
+
+  .wvtt .prog-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--mut);
+    margin-bottom: 0.3rem;
+  }
+
+  .wvtt .prog-bg {
+    height: 5px;
+    background: var(--bdr);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .wvtt .prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--acc), #60a5fa);
+    border-radius: 100px;
+    width: 0%;
+    transition: width .25s;
+  }
+
+  .wvtt .ready-pill {
+    display: none;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--grn-lt);
+    border: 1px solid rgba(22,163,74,.2);
+    border-radius: var(--rs);
+    padding: 0.42rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--grn);
+    margin-top: 0.5rem;
+  }
+
+  .wvtt .ready-pill.show { display: flex; }
+
+  /* Lang pills */
+  .wvtt .lang-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .wvtt .lp {
+    background: var(--bg);
+    border: 1.5px solid var(--bdr);
+    color: var(--mut);
+    font-family: var(--fb);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.28rem 0.65rem;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all .16s;
+  }
+
+  .wvtt .lp:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-lt); }
+  .wvtt .lp.on { background: var(--acc); border-color: var(--acc); color: #fff; font-weight: 600; }
+
+  /* ── Mic row ── */
+  .wvtt .mic-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    background: var(--surf);
+    border: 1.5px solid var(--bdr);
+    border-radius: var(--r);
+    padding: 0.9rem 1.1rem;
+    box-shadow: var(--sh);
+  }
+
+  /* Rings container */
+  .wvtt .rings-wrap {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+  }
+
+  .wvtt .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid var(--acc);
+    opacity: 0;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .wvtt .ring-1 { width: 90px; height: 90px; }
+  .wvtt .ring-2 { width: 115px; height: 115px; }
+
+  .wvtt .mic-row.rec .ring-1 { animation: wvR 1.6s ease-out infinite 0s; }
+  .wvtt .mic-row.rec .ring-2 { animation: wvR 1.6s ease-out infinite .3s; }
+
+  @keyframes wvR {
+    0%   { opacity: .55; transform: translate(-50%,-50%) scale(.9); }
+    100% { opacity: 0;   transform: translate(-50%,-50%) scale(1.25); }
+  }
+
+  .wvtt .mic-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--surf);
+    border: 2px solid var(--bdr);
+    color: var(--mut);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    box-shadow: var(--sh-md);
+    transition: all .2s cubic-bezier(.34,1.56,.64,1);
+    outline: none;
+    font-family: var(--fb);
+  }
+
+  .wvtt .mic-btn:hover:not(:disabled) { border-color: var(--acc); color: var(--acc); background: var(--acc-lt); transform: translate(-50%,-50%) scale(1.08); }
+  .wvtt .mic-btn:disabled { opacity: .38; cursor: not-allowed; }
+  .wvtt .mic-btn.rec { background: var(--red); border-color: var(--red); color: #fff; transform: translate(-50%,-50%) scale(1.06); }
+  .wvtt .mic-btn.proc { background: var(--org); border-color: var(--org); color: #fff; animation: wvP .7s ease-in-out infinite; }
+
+  @keyframes wvP { 0%,100%{transform:translate(-50%,-50%) scale(1.05)} 50%{transform:translate(-50%,-50%) scale(1.1)} }
+
+  .wvtt .mic-svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .wvtt .mic-lbl { font-size: 0.54rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* Mic info right side */
+  .wvtt .mic-info { flex: 1; }
+
+  .wvtt .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--bg);
+    border: 1px solid var(--bdr);
+    border-radius: 100px;
+    padding: 0.32rem 0.75rem;
+    font-size: 0.73rem;
+    color: var(--mut);
+    font-family: var(--fb);
+    transition: all .18s;
+    margin-bottom: 0.5rem;
+  }
+
+  .wvtt .sdot { width: 6px; height: 6px; border-radius: 50%; background: var(--bdr); flex-shrink: 0; transition: background .18s; }
+  .wvtt .status.live { border-color: rgba(220,38,38,.3); color: var(--red); background: var(--red-lt); }
+  .wvtt .status.live .sdot { background: var(--red); animation: wvB .8s step-end infinite; }
+  .wvtt .status.proc { border-color: rgba(234,88,12,.3); color: var(--org); background: var(--org-lt); }
+  .wvtt .status.proc .sdot { background: var(--org); animation: wvB .5s step-end infinite; }
+  .wvtt .status.ok { border-color: rgba(22,163,74,.25); color: var(--grn); background: var(--grn-lt); }
+  .wvtt .status.ok .sdot { background: var(--grn); }
+
+  @keyframes wvB { 0%,100%{opacity:1} 50%{opacity:.1} }
+
+  /* Volume bars */
+  .wvtt .vol {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 20px;
+    opacity: 0;
+    transition: opacity .25s;
+  }
+
+  .wvtt .vol.show { opacity: 1; }
+
+  .wvtt .vb {
+    width: 3px;
+    background: var(--acc);
+    border-radius: 2px;
+    min-height: 3px;
+    transition: height .07s ease;
+  }
+
+  /* ── Output card ── */
+  .wvtt .out-card {
+    background: var(--surf);
+    border: 1.5px solid var(--bdr);
+    border-radius: var(--r);
+    box-shadow: var(--sh);
+    overflow: hidden;
+  }
+
+  .wvtt .out-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.85rem;
+    border-bottom: 1px solid var(--bdr-lt);
+    background: var(--bg);
+  }
+
+  .wvtt .out-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.73rem;
+    color: var(--mut);
+    font-family: var(--fb);
+  }
+
+  .wvtt .out-meta strong { color: var(--acc); font-weight: 700; }
+  .wvtt .out-meta-d { color: var(--bdr); }
+
+  .wvtt .undo-btn {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    border: 1px solid var(--bdr);
+    background: var(--surf);
+    color: var(--mut);
+    font-size: 0.78rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .14s;
+    font-family: var(--fb);
+  }
+
+  .wvtt .undo-btn:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-lt); }
+
+  .wvtt .out-ta {
+    width: 100%;
+    min-height: 160px;
+    background: transparent;
+    border: none;
+    resize: vertical;
+    padding: 0.85rem;
+    font-family: var(--fb);
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: var(--txt);
+    outline: none;
+    display: block;
+  }
+
+  .wvtt .out-ta::placeholder { color: var(--mut-lt); font-style: italic; }
+
+  .wvtt .interim {
+    padding: 0.38rem 0.85rem;
+    min-height: 28px;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--org);
+    opacity: .7;
+    border-top: 1px dashed var(--bdr-lt);
+    background: #fffbf5;
+    font-family: var(--fb);
+  }
+
+  .wvtt .interim:empty { display: none; }
+
+  /* ── Action buttons ── */
+  .wvtt .acts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .wvtt .ab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.3rem;
+    border-radius: var(--rs);
+    font-family: var(--fb);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .16s;
+    line-height: 1;
+  }
+
+  .wvtt .ab-cp { border: 1.5px solid rgba(124,58,237,.25); color: #7c3aed; background: #f5f3ff; }
+  .wvtt .ab-cp:hover { background: #ede9fe; border-color: #7c3aed; transform: translateY(-1px); }
+  .wvtt .ab-dl { border: 1.5px solid rgba(37,99,235,.25); color: var(--acc); background: var(--acc-lt); }
+  .wvtt .ab-dl:hover { background: #dbeafe; border-color: var(--acc); transform: translateY(-1px); }
+  .wvtt .ab-wc { border: 1.5px solid rgba(22,163,74,.25); color: var(--grn); background: var(--grn-lt); }
+  .wvtt .ab-wc:hover { background: #dcfce7; border-color: var(--grn); transform: translateY(-1px); }
+  .wvtt .ab-cl { border: 1.5px solid rgba(220,38,38,.25); color: var(--red); background: var(--red-lt); }
+  .wvtt .ab-cl:hover { background: #fee2e2; border-color: var(--red); transform: translateY(-1px); }
+
+  /* ── Toast ── */
+  .wvtt-toast {
+    position: fixed;
+    bottom: 1.25rem; left: 50%;
+    transform: translateX(-50%) translateY(70px);
+    background: #1a1f2e; color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.22);
+    z-index: 9999; pointer-events: none; opacity: 0;
+    transition: transform .28s cubic-bezier(.34,1.56,.64,1), opacity .28s;
+    white-space: nowrap;
+  }
+
+  .wvtt-toast.on { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ── Button resets (override site CSS) ── */
+  .wvtt button {
+    all: revert !important;
+    box-sizing: border-box !important;
+    font-family: var(--fb) !important;
+    cursor: pointer !important;
+    transition: all .16s !important;
+  }
+
+  .wvtt .load-btn {
+    width: 100% !important; padding: 0.55rem .75rem !important;
+    background: var(--acc) !important; color: #fff !important;
+    border: none !important; border-radius: var(--rs) !important;
+    font-size: 0.8rem !important; font-weight: 700 !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    gap: 0.4rem !important; box-shadow: none !important; margin: 0.6rem 0 0 !important;
+  }
+
+  .wvtt .load-btn:hover:not(:disabled) { background: #1d4ed8 !important; transform: translateY(-1px) !important; }
+  .wvtt .load-btn:disabled { background: var(--mut-lt) !important; cursor: not-allowed !important; transform: none !important; }
+
+  .wvtt .mopt {
+    all: revert !important; box-sizing: border-box !important;
+    flex: 1 !important; border: 1.5px solid var(--bdr) !important;
+    background: var(--bg) !important; border-radius: var(--rs) !important;
+    padding: 0.45rem 0.3rem !important; cursor: pointer !important;
+    text-align: center !important; transition: all .16s !important;
+    font-family: var(--fb) !important; box-shadow: none !important; margin: 0 !important;
+  }
+
+  .wvtt .mopt:hover { border-color: var(--acc) !important; background: var(--acc-lt) !important; }
+  .wvtt .mopt.sel { border-color: var(--acc) !important; background: var(--acc-lt) !important; }
+
+  .wvtt .lp {
+    all: revert !important; box-sizing: border-box !important;
+    background: var(--bg) !important; border: 1.5px solid var(--bdr) !important;
+    color: var(--mut) !important; font-size: 0.72rem !important; font-weight: 500 !important;
+    padding: 0.28rem 0.65rem !important; border-radius: 100px !important;
+    cursor: pointer !important; transition: all .16s !important;
+    box-shadow: none !important; margin: 0 !important; width: auto !important;
+  }
+
+  .wvtt .lp:hover { border-color: var(--acc) !important; color: var(--acc) !important; background: var(--acc-lt) !important; }
+  .wvtt .lp.on { background: var(--acc) !important; border-color: var(--acc) !important; color: #fff !important; font-weight: 600 !important; }
+
+  .wvtt .mic-btn {
+    all: revert !important; box-sizing: border-box !important;
+    position: absolute !important; top: 50% !important; left: 50% !important;
+    transform: translate(-50%,-50%) !important;
+    width: 64px !important; height: 64px !important; border-radius: 50% !important;
+    background: var(--surf) !important; border: 2px solid var(--bdr) !important;
+    color: var(--mut) !important; cursor: pointer !important;
+    display: flex !important; flex-direction: column !important;
+    align-items: center !important; justify-content: center !important;
+    gap: 3px !important; box-shadow: var(--sh-md) !important;
+    transition: all .2s cubic-bezier(.34,1.56,.64,1) !important;
+    outline: none !important; padding: 0 !important; margin: 0 !important;
+    font-family: var(--fb) !important;
+  }
+
+  .wvtt .mic-btn:hover:not(:disabled) { border-color: var(--acc) !important; color: var(--acc) !important; background: var(--acc-lt) !important; transform: translate(-50%,-50%) scale(1.08) !important; }
+  .wvtt .mic-btn:disabled { opacity: .38 !important; cursor: not-allowed !important; }
+  .wvtt .mic-btn.rec { background: var(--red) !important; border-color: var(--red) !important; color: #fff !important; transform: translate(-50%,-50%) scale(1.06) !important; }
+  .wvtt .mic-btn.proc { background: var(--org) !important; border-color: var(--org) !important; color: #fff !important; animation: wvP .7s ease-in-out infinite !important; }
+
+  .wvtt .undo-btn {
+    all: revert !important; box-sizing: border-box !important;
+    width: 26px !important; height: 26px !important; border-radius: 6px !important;
+    border: 1px solid var(--bdr) !important; background: var(--surf) !important;
+    color: var(--mut) !important; font-size: 0.78rem !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    padding: 0 !important; margin: 0 !important; box-shadow: none !important; cursor: pointer !important;
+  }
+
+  .wvtt .undo-btn:hover { border-color: var(--acc) !important; color: var(--acc) !important; background: var(--acc-lt) !important; }
+
+  .wvtt .ab {
+    all: revert !important; box-sizing: border-box !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    gap: 0.35rem !important; padding: 0.55rem 0.3rem !important;
+    border-radius: var(--rs) !important; font-size: 0.75rem !important; font-weight: 600 !important;
+    cursor: pointer !important; transition: all .16s !important; line-height: 1 !important;
+    width: 100% !important; margin: 0 !important; box-shadow: none !important;
+  }
+
+  .wvtt .ab-cp { border: 1.5px solid rgba(124,58,237,.25) !important; color: #7c3aed !important; background: #f5f3ff !important; }
+  .wvtt .ab-cp:hover { background: #ede9fe !important; border-color: #7c3aed !important; transform: translateY(-1px) !important; }
+  .wvtt .ab-dl { border: 1.5px solid rgba(37,99,235,.25) !important; color: var(--acc) !important; background: var(--acc-lt) !important; }
+  .wvtt .ab-dl:hover { background: #dbeafe !important; transform: translateY(-1px) !important; }
+  .wvtt .ab-wc { border: 1.5px solid rgba(22,163,74,.25) !important; color: var(--grn) !important; background: var(--grn-lt) !important; }
+  .wvtt .ab-wc:hover { background: #dcfce7 !important; transform: translateY(-1px) !important; }
+  .wvtt .ab-cl { border: 1.5px solid rgba(220,38,38,.25) !important; color: var(--red) !important; background: var(--red-lt) !important; }
+  .wvtt .ab-cl:hover { background: #fee2e2 !important; transform: translateY(-1px) !important; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .wvtt .top-row { grid-template-columns: 1fr; }
+    .wvtt .acts { grid-template-columns: 1fr 1fr; }
+    .wvtt .title-strip { flex-direction: column; align-items: flex-start; }
+  }
+  </style>
+</head>
+<body>
+
+<div class="wvtt">
+
+  <!-- NAV -->
+  <nav class="wn">
+    <div class="wn-in">
+      <a href="https://wordcnt.com/" class="wn-logo">Wordcnt<em>.</em></a>
+      <div class="wn-links">
+        <a href="https://wordcnt.com/">Word Counter</a>
+        <a href="https://wordcnt.com/hi/hindi-word-counter.html">Hindi Word Count</a>
+        <a href="https://wordcnt.com/hi/hindi-character-counter.html">Hindi Characters</a>
+        <a href="https://wordcnt.com/character-counter.html">Character Counter</a>
+        <a href="https://wordcnt.com/essay-word-count.html">Essay Word Count</a>
+        <a href="https://wordcnt.com/upsc-answer-word-limit.html">UPSC Word Limit</a>
+        <a href="https://wordcnt.com/voice-to-text.html" class="act">🎤 Voice to Text</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE -->
+  <main class="pg">
+
+    <!-- Title -->
+    <div class="title-strip">
+      <h1 class="page-title">Voice to Text Online <span>Tool</span></h1>
+      <div class="title-badges">
+        <span class="tbadge tbadge-free">Free</span>
+        <span class="tbadge tbadge-priv">No Login</span>
+        <span class="tbadge tbadge-99">99 Languages</span>
+      </div>
+    </div>
+
+    <!-- Model + Language row -->
+    <div class="top-row">
+
+      <!-- Model panel -->
+      <div class="panel">
+        <span class="panel-label">Accuracy Model</span>
+        <div class="model-opts">
+          <button class="mopt sel" data-model="Xenova/whisper-tiny" data-size="75MB" onclick="selModel(this)">
+            <span class="mn">Tiny</span>
+            <span class="ms">75 MB</span>
+            <span class="mt mt-f">Fast</span>
+          </button>
+          <button class="mopt" data-model="Xenova/whisper-base" data-size="150MB" onclick="selModel(this)">
+            <span class="mn">Base</span>
+            <span class="ms">150 MB</span>
+            <span class="mt mt-b">Good</span>
+          </button>
+          <button class="mopt" data-model="Xenova/whisper-small" data-size="500MB" onclick="selModel(this)">
+            <span class="mn">Small</span>
+            <span class="ms">500 MB</span>
+            <span class="mt mt-g">Best ✓</span>
+          </button>
+        </div>
+        <button class="load-btn" id="loadBtn" onclick="loadModel()">⬇ Load Model (Once)</button>
+
+<div class="ready-pill" id="readyPill">✅ Ready — click mic and speak</div>
+</div>
+        
+        </div>
+        <div class="ready-pill" id="readyPill">✅ Ready — click mic and speak</div>
+      </div>
+
+      <!-- Language panel -->
+      <div class="panel">
+        <span class="panel-label">Language</span>
+        <div class="lang-pills">
+          <button class="lp on" data-lang="hi"   onclick="selLang(this)">🇮🇳 Hindi</button>
+          <button class="lp"    data-lang="en"   onclick="selLang(this)">English</button>
+          <button class="lp"    data-lang="mr"   onclick="selLang(this)">मराठी</button>
+          <button class="lp"    data-lang="gu"   onclick="selLang(this)">ગુજ.</button>
+          <button class="lp"    data-lang="bn"   onclick="selLang(this)">বাংলা</button>
+          <button class="lp"    data-lang="ta"   onclick="selLang(this)">தமிழ்</button>
+          <button class="lp"    data-lang="te"   onclick="selLang(this)">తెలు.</button>
+          <button class="lp"    data-lang="pa"   onclick="selLang(this)">ਪੰਜਾਬੀ</button>
+          <button class="lp"    data-lang="ur"   onclick="selLang(this)">اردو</button>
+          <button class="lp"    data-lang="null" onclick="selLang(this)">🌐 Auto</button>
+        </div>
+      </div>
+
+    </div>
+
+    
+<!-- Mic row -->
+    <div class="mic-row" id="micRow">
+      <div class="rings-wrap">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <button class="mic-btn" id="micBtn" disabled onclick="toggleRec()">
+          <svg class="mic-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/>
+            <path d="M5 10C5 14.418 8.134 18 12 18C15.866 18 19 14.418 19 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="8"  y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="mic-lbl" id="micLbl">Load First</span>
+        </button>
+      </div>
+
+     <div class="mic-info">
+  <div class="status" id="status">
+    <span class="sdot" id="sdot"></span>
+    <span id="sTxt">Load model first, then speak</span>
+  </div>
+</div>
+</div>
+
+    <!-- Output -->
+    <div class="out-card">
+      <div class="out-top">
+        <div class="out-meta">
+          <strong id="wc">0</strong><span> words</span>
+          <span class="out-meta-d">·</span>
+          <strong id="cc">0</strong><span> chars</span>
+          <span class="out-meta-d">·</span>
+          <span id="rt">0 min read</span>
+        </div>
+        <button class="undo-btn" onclick="doUndo()" title="Undo">↩</button>
+      </div>
+      <textarea id="outTa" class="out-ta"
+        placeholder="Your speech will appear here...&#10;&#10;1. Choose model above and click Load&#10;2. Select your language&#10;3. Click the mic and start speaking"
+        spellcheck="true"></textarea>
+      <div id="interim" class="interim"></div>
+    </div>
+
+    <!-- Actions -->
+    <div class="acts">
+      <button class="ab ab-cp" onclick="doCopy()">📋 Copy</button>
+      <button class="ab ab-dl" onclick="doDL()">⬇ Download</button>
+      <button class="ab ab-wc" onclick="doWC()">🔢 Word Count</button>
+      <button class="ab ab-cl" onclick="doClear()">🗑 Clear</button>
+    </div>
+
+  
+<section class="seo-block" style="max-width:780px;margin:40px auto;font-family:Inter,system-ui,sans-serif;line-height:1.7">
+<h2>Voice to Text Online – Free Speech Recognition Tool</h2>
+<p>Voice to text technology allows users to convert spoken words into written text using advanced speech recognition systems. Instead of typing manually on a keyboard, users can simply speak into their microphone and the system automatically converts the speech into readable text. This technology is widely used in productivity tools, mobile devices, note‑taking apps, and accessibility solutions.</p>
+<p>The Wordcnt voice‑to‑text tool provides a simple and fast method to perform speech recognition directly in the browser. The tool works without login, without installing software, and without sending audio recordings to external servers. All processing happens locally in the browser which improves privacy and speed.</p>
+
+<h2>How Voice Recognition Works</h2>
+<p>Speech recognition systems analyze sound waves captured from a microphone. The audio signal is converted into digital data and then processed by an artificial intelligence model trained on thousands of hours of speech. The model detects patterns in pronunciation, phonetics, and language structure to convert the speech into text.</p>
+<p>Modern speech recognition models are capable of understanding multiple languages including Hindi, English and many regional languages. They can also adapt to different accents, speech speeds and speaking styles.</p>
+
+<h2>Hindi Voice Typing Online</h2>
+<p>Typing Hindi characters on a traditional keyboard can sometimes be slow and complicated. Voice typing makes the process easier by allowing users to simply speak in Hindi and instantly generate Hindi text. This is especially useful for students, teachers, bloggers and journalists who create content in Hindi.</p>
+<p>Using this tool you can select Hindi language and start speaking naturally. The system recognizes Hindi words and converts them into written Hindi text. This eliminates the need for complex Hindi typing layouts.</p>
+
+<h2>Benefits of Voice Typing</h2>
+<ul>
+<li>Faster than traditional typing</li>
+<li>Useful for mobile users</li>
+<li>Reduces typing fatigue</li>
+<li>Helps write long documents quickly</li>
+<li>Ideal for notes, lectures and interviews</li>
+</ul>
+
+<h2>Tips for Better Speech Recognition</h2>
+<p>For the best results speak clearly and at a steady pace. Avoid background noise and use a good microphone if possible. Speaking naturally with short pauses between sentences can improve transcription accuracy.</p>
+
+<h2>Who Can Use This Tool</h2>
+<p>This tool is helpful for bloggers, students, researchers, journalists, writers and professionals who need to create large amounts of text quickly. It can also assist people who prefer speaking instead of typing.</p>
+
+<h2>Conclusion</h2>
+<p>Voice‑to‑text technology is transforming the way people create written content. By converting speech into text instantly it makes writing faster and more convenient. The Wordcnt voice typing tool allows anyone to speak naturally and generate text instantly without installing software.</p>
+</section>
+
+
+<section style="max-width:780px;margin:30px auto;font-family:Inter,system-ui,sans-serif;line-height:1.7">
+<h2>How to Use the Voice to Text Tool</h2>
+<ol>
+<li>Click the <strong>Load Model</strong> button to load the speech recognition model.</li>
+<li>Select your preferred language such as Hindi or English.</li>
+<li>Click the microphone icon to start recording.</li>
+<li>Speak clearly into your microphone.</li>
+<li>Your speech will automatically appear as text in the editor.</li>
+</ol>
+
+<p>
+After converting speech to text you can copy the text, download it as a file, or analyze it using our 
+<a href="https://wordcnt.com/">Word Counter</a> or 
+<a href="https://wordcnt.com/character-counter.html">Character Counter</a> tools.
+</p>
+</section>
+
+</main>
+</div>
+
+<div class="wvtt-toast" id="toast"></div>
+
+<script type="module">
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js';
+
+env.allowLocalModels = false;
+env.useBrowserCache  = true;
+
+/* ── State ── */
+
+const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+if(isMobile){
+  selMid = "Xenova/whisper-tiny";
+}
+
+let pipe       = null;
+let isRec      = false;
+let selMid     = 'Xenova/whisper-tiny';
+let selLang    = 'hi';
+let finalTxt   = '';
+let undoStk    = [];
+let toastTmr   = null;
+let mRecorder  = null;
+let chunks     = [];
+let micStream  = null;
+let analyser=null; let volTmr=null;
+let audioCtx = new AudioContext({sampleRate:16000});
+
+/* ── DOM ── */
+const loadBtn  = document.getElementById('loadBtn');
+const micBtn   = document.getElementById('micBtn');
+const micLbl   = document.getElementById('micLbl');
+const micRow   = document.getElementById('micRow');
+const statusEl = document.getElementById('status');
+const sTxt     = document.getElementById('sTxt');
+const outTa    = document.getElementById('outTa');
+const interim  = document.getElementById('interim');
+const wcEl     = document.getElementById('wc');
+const ccEl     = document.getElementById('cc');
+const rtEl     = document.getElementById('rt');
+const vol      = document.getElementById('vol');
+const prog     = document.getElementById('prog');
+const progFill = document.getElementById('progFill');
+const progTxt  = document.getElementById('progTxt');
+const progPct  = document.getElementById('progPct');
+const readyPill= document.getElementById('readyPill');
+const toastEl  = document.getElementById('toast');
+
+/* ── Exposed globals ── */
+window.selModel = selModel;
+window.selLang  = setLang;
+window.loadModel= loadModel;
+window.toggleRec= toggleRec;
+window.doUndo   = doUndo;
+window.doCopy   = doCopy;
+window.doDL     = doDL;
+window.doWC     = doWC;
+window.doClear  = doClear;
+
+function selModel(el) {
+  document.querySelectorAll('.mopt').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  selMid = el.dataset.model;
+
+  if (el.dataset.size === "500MB") {
+    alert("This model is about 500MB download. Recommended for desktop with fast internet.");
+  }
+
+  loadBtn.textContent = "⬇ Load Model (" + el.dataset.size + ")";
+}
+
+function setLang(el) {
+  document.querySelectorAll('.lp').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  selLang = el.dataset.lang;
+}
+
+async function loadModel() {
+  loadBtn.disabled = true;
+  loadBtn.textContent = '⏳ Loading...';
+  prog.classList.add('show');
+  setSt('proc', 'Downloading model...');
+
+  try {
+    pipe = await pipeline('automatic-speech-recognition', selMid, {
+      progress_callback: (p) => {
+        if (p.status === 'downloading') {
+          const pct = p.total ? Math.round((p.loaded / p.total) * 100) : 0;
+          progFill.style.width = pct + '%';
+          progPct.textContent  = pct + '%';
+          progTxt.textContent  = 'Downloading: ' + (p.file || 'model files');
+        }
+        if (p.status === 'loading') {
+          progFill.style.width = '92%';
+          progTxt.textContent  = 'Loading into memory...';
+        }
+      }
+    });
+
+    progFill.style.width = '100%';
+    progPct.textContent  = '100%';
+    readyPill.classList.add('show');
+    loadBtn.textContent  = '✅ Loaded';
+    micBtn.disabled      = false;
+    micLbl.textContent   = 'Start';
+    setSt('ok', 'Ready — click mic and speak');
+    showToast('✅ Model ready!');
+
+  } catch(e) {
+    loadBtn.disabled    = false;
+    loadBtn.textContent = '❌ Failed — Retry';
+    setSt('', 'Load failed. Check internet and retry.');
+    showToast('❌ ' + e.message);
+  }
+}
+
+async function toggleRec() {
+  if(!pipe){
+    alert("Please load the model first");
+    return;
+  }
+  if (!pipe) return;
+  if (isRec) stopRec(); else startRec();
+}
+
+async function startRec() {
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, sampleRate: 16000 }
+    });
+
+    /* Volume analyser */
+    const ctx  = new AudioContext();
+    const src  = ctx.createMediaStreamSource(micStream);
+    analyser   = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    src.connect(analyser);
+    
+
+    mRecorder = new MediaRecorder(micStream);
+    chunks    = [];
+
+    mRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    mRecorder.onstop = processChunk;
+
+    mRecorder.start();
+    isRec = true;
+
+    micBtn.classList.add('rec');
+    micLbl.textContent = 'Stop';
+    micRow.classList.add('rec');
+    setSt('live', 'Recording... speak now');
+
+    /* Chunk every 6 seconds for continuous flow */
+    window._ri = setInterval(() => {
+      if (isRec && mRecorder.state === 'recording') {
+        mRecorder.stop();
+        setTimeout(() => { if (isRec) { chunks = []; mRecorder.start(); } }, 120);
+      }
+    }, 6000);
+
+  } catch(e) {
+    showToast('❌ Allow microphone access');
+    setSt('', 'Microphone permission denied');
+  }
+}
+
+function stopRec() {
+  isRec = false;
+  clearInterval(window._ri);
+  if (mRecorder && mRecorder.state === 'recording') mRecorder.stop();
+  if (micStream) micStream.getTracks().forEach(t => t.stop());
+  
+  micBtn.classList.remove('rec');
+  micLbl.textContent = 'Start';
+  micRow.classList.remove('rec');
+  setSt('ok', 'Done — text is ready');
+}
+
+async function processChunk() {
+  if (!chunks.length) return;
+  const blob = new Blob(chunks, { type: 'audio/webm' });
+  interim.textContent = '⏳ Processing...';
+  micBtn.classList.add('proc');
+
+  try {
+    const ab  = await blob.arrayBuffer();
+    const ctx = audioCtx;
+    const dec = await ctx.decodeAudioData(ab);
+    const f32 = dec.getChannelData(0);
+
+    const opts = { task: 'transcribe', chunk_length_s: 30, stride_length_s: 5, return_timestamps: false };
+    if (selLang !== 'null') opts.language = selLang;
+
+    const res = await pipe(f32, opts);
+    const txt = res.text ? res.text.trim() : '';
+
+    if (txt) {
+      undoStk.push(finalTxt);
+      if (undoStk.length > 60) undoStk.shift();
+      finalTxt += (finalTxt && !finalTxt.endsWith(' ') ? ' ' : '') + txt;
+      outTa.value = finalTxt;
+      
+
+
+"@type":"Question",
+"name":"Does the tool support Hindi voice typing?",
+"acceptedAnswer":{"@type":"Answer","text":"Yes. The tool supports Hindi and many other languages for speech recognition."}
+},
+{
+"@type":"Question",
+"name":"Do I need to install software?",
+"acceptedAnswer":{"@type":"Answer","text":"No installation is required. The voice recognition model runs directly in the browser."}
+},
+{
+"@type":"Question",
+"name":"Can I upload audio files for transcription?",
+"acceptedAnswer":{"@type":"Answer","text":"The tool converts live microphone speech into text directly in your browser."}
+}
+]
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"FAQPage",
+"mainEntity":[
+{
+"@type":"Question",
+"name":"Is this voice to text tool free?",
+"acceptedAnswer":{"@type":"Answer","text":"Yes. The Wordcnt voice to text tool is completely free and works directly in your browser."}
+},
+{
+"@type":"Question",
+"name":"Does the tool support Hindi voice typing?",
+"acceptedAnswer":{"@type":"Answer","text":"Yes. The tool supports Hindi voice typing and many other languages."}
+},
+{
+"@type":"Question",
+"name":"Do I need to install software?",
+"acceptedAnswer":{"@type":"Answer","text":"No. Everything runs directly in your browser."}
+},
+{
+"@type":"Question",
+"name":"Is my voice data private?",
+"acceptedAnswer":{"@type":"Answer","text":"Yes. Speech processing happens locally in your browser so audio is not sent to external servers."}
+}
+]
+}
+</script>
+
+</body>
+</html>

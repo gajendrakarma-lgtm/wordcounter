@@ -25,10 +25,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // Init page-specific features based on elements present
-  if (document.getElementById("mainText"))  initCharCounter();
-  if (document.getElementById("upscText"))  initUpsc();
-  if (document.getElementById("msgBody"))   initContact();
+  // ── Init page-specific features based on elements present ──
+  if (document.getElementById("mainText"))   initCharCounter();
+  if (document.getElementById("upscText"))   initUpsc();
+  if (document.getElementById("msgBody"))    initContact();
+  if (document.getElementById("sscText"))    initSsc();
+  if (document.getElementById("essayInput")) initEssay();   // ← NEW
 
 });
 
@@ -168,7 +170,6 @@ var _SUBJECTS = {
 
 function initContact() {
 
-  // Character counter for textarea
   var msgArea  = document.getElementById("msgBody");
   var charHint = document.getElementById("charHint");
   if (msgArea && charHint) {
@@ -179,7 +180,6 @@ function initContact() {
     });
   }
 
-  // Copy email button
   var copyBtn = document.getElementById("copyEmailBtn");
   var toast   = document.getElementById("copyToast");
   if (copyBtn) {
@@ -192,7 +192,6 @@ function initContact() {
       });
     });
   }
-
 }
 
 function openEmail() {
@@ -221,49 +220,426 @@ function openEmail() {
     + "?subject=" + encodeURIComponent(subject)
     + "&body="    + encodeURIComponent(fullBody);
 }
-/* ================================================
+
+
+/* ------------------------------------------------
    SSC PAGE
+   File: ssc-answer-word-limit.html
+------------------------------------------------ */
+
+function initSsc() {
+  // textarea already has oninput="sscCountWords()" so nothing extra needed
+}
+
+function sscCountWords() {
+  var text    = document.getElementById("sscText").value;
+  var trimmed = text.trim();
+  var words   = trimmed === "" ? 0 : trimmed.split(/\s+/).filter(function (w) {
+    return w.length > 0;
+  }).length;
+  var chars = text.length;
+  var mins  = words > 0 ? Math.ceil(words / 200) : 0;
+
+  document.getElementById("wCount").textContent = words;
+  document.getElementById("cCount").textContent = chars;
+  document.getElementById("rTime").textContent  = mins > 0 ? mins + " min" : "\u2014";
+
+  sscCheckStatus();
+}
+
+function sscCheckStatus() {
+  var words  = parseInt(document.getElementById("wCount").textContent) || 0;
+  var target = parseInt(document.getElementById("targetSelect").value);
+  var box    = document.getElementById("statusBox");
+  if (!box) return;
+
+  if (words === 0) {
+    box.style.display = "none";
+    return;
+  }
+
+  box.style.display = "block";
+  box.className     = "ssc-word-status";
+
+  if (words < target * 0.85) {
+    box.classList.add("ssc-status-under");
+    box.textContent = "\u26A0\uFE0F " + (target - words) + " words aur likhne hain";
+  } else if (words <= target * 1.1) {
+    box.classList.add("ssc-status-ok");
+    box.textContent = "\u2705 Perfect! " + words + " words \u2014 target ke andar hai";
+  } else {
+    box.classList.add("ssc-status-over");
+    box.textContent = "\u274C " + (words - target) + " words zyada ho gaye";
+  }
+}
+
+function toggleSscFaq(el) {
+  el.classList.toggle("open");
+}
+
+
+/* ================================================
+   ESSAY WORD COUNT PAGE
+   File: essay-word-count.html
    ================================================ */
-if (document.getElementById('sscText')) {
 
-  function sscCountWords() {
-    var text = document.getElementById('sscText').value;
-    var trimmed = text.trim();
-    var words = trimmed === '' ? 0 : trimmed.split(/\s+/).filter(function(w) { return w.length > 0; }).length;
-    var chars = text.length;
-    var mins = words > 0 ? Math.ceil(words / 200) : 0;
+/* -- State -- */
+var _essayTarget = 300;
 
-    document.getElementById('wCount').textContent = words;
-    document.getElementById('cCount').textContent = chars;
-    document.getElementById('rTime').textContent = mins > 0 ? mins + ' min' : '—';
+/* -- Draft Keys -- */
+var _DRAFT_KEY   = "wordcnt_essay_draft";
+var _TARGET_KEY  = "wordcnt_essay_target";
 
-    sscCheckStatus();
+/* ----------
+   INIT
+---------- */
+function initEssay() {
+  _essayLoadDraft();
+  _essayInitTargetBtns();
+  _essayInitClearBtn();
+  _essayInitMobileNav();
+  _essayInitCopyStats();
+  _essayInitAutoResize();
+  _essayInitPaste();
+  _essayInitDraftSaving();
+  _essayUpdateStats();
+
+  var input = document.getElementById("essayInput");
+  if (input) {
+    input.addEventListener("input", _essayUpdateStats);
+  }
+}
+
+/* ----------
+   TARGET BUTTONS
+---------- */
+function _essayInitTargetBtns() {
+  var buttons = document.querySelectorAll(".target-btn");
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      buttons.forEach(function (b) {
+        b.classList.remove("selected");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("selected");
+      btn.setAttribute("aria-pressed", "true");
+      _essayTarget = parseInt(btn.dataset.target);
+      _essayUpdateStats();
+    });
+  });
+}
+
+/* ----------
+   CALCULATIONS
+---------- */
+function _essayCountWords(text) {
+  var trimmed = text.trim();
+  if (trimmed === "") return 0;
+  return trimmed.split(/\s+/).filter(function (w) {
+    return w.length > 0;
+  }).length;
+}
+
+function _essayCountChars(text) {
+  return text.replace(/\s/g, "").length;
+}
+
+function _essayCountSentences(text) {
+  var trimmed = text.trim();
+  if (trimmed === "") return 0;
+  var matches = trimmed.match(/[।.!?]+/g);
+  return matches ? matches.length : 0;
+}
+
+function _essayCountParas(text) {
+  var trimmed = text.trim();
+  if (trimmed === "") return 0;
+  return trimmed.split(/\n\s*\n/).filter(function (p) {
+    return p.trim().length > 0;
+  }).length;
+}
+
+function _essayCalcPages(words) {
+  if (words === 0) return "0";
+  return (words / 250).toFixed(1);
+}
+
+function _essayCalcReadTime(words) {
+  if (words === 0) return "\u2014";
+  if (words < 200) return Math.ceil((words / 200) * 60) + " sec";
+  return Math.ceil(words / 200) + " min";
+}
+
+/* ----------
+   UPDATE ALL STATS
+---------- */
+function _essayUpdateStats() {
+  var input = document.getElementById("essayInput");
+  if (!input) return;
+
+  var text      = input.value;
+  var words     = _essayCountWords(text);
+  var chars     = _essayCountChars(text);
+  var pages     = _essayCalcPages(words);
+  var sentences = _essayCountSentences(text);
+  var paras     = _essayCountParas(text);
+  var readTime  = _essayCalcReadTime(words);
+
+  _essaySet("wordCount",     words);
+  _essaySet("charCount",     chars);
+  _essaySet("pageCount",     pages);
+  _essaySet("sentenceCount", sentences);
+  _essaySet("paraCount",     paras);
+  _essaySet("readTime",      readTime);
+
+  _essayUpdateProgress(words);
+}
+
+function _essaySet(id, val) {
+  var el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+/* ----------
+   PROGRESS BAR
+---------- */
+function _essayUpdateProgress(words) {
+  var pct = Math.min(100, Math.round((words / _essayTarget) * 100));
+
+  _essaySet("progressLabel", "Progress: " + words + " / " + _essayTarget + " words");
+  _essaySet("progressPct",   pct + "%");
+
+  var bar  = document.getElementById("progressBar");
+  var role = document.getElementById("progressBarRole");
+
+  if (bar) {
+    bar.style.width      = pct + "%";
+    bar.style.background = pct >= 100
+      ? "linear-gradient(90deg, #10B981, #43E97B)"
+      : "linear-gradient(90deg, #6C63FF, #A78BFA)";
   }
 
-  function sscCheckStatus() {
-    var words = parseInt(document.getElementById('wCount').textContent) || 0;
-    var target = parseInt(document.getElementById('targetSelect').value);
-    var box = document.getElementById('statusBox');
+  if (role) role.setAttribute("aria-valuenow", pct);
 
-    if (words === 0) { box.style.display = 'none'; return; }
+  _essaySet("progressStatus", _essayGetStatus(pct));
+}
 
-    box.style.display = 'block';
-    box.className = 'ssc-word-status';
+function _essayGetStatus(pct) {
+  if (pct === 0)   return "Start writing your essay\u2026";
+  if (pct < 25)    return "\u270D\uFE0F Just getting started \u2014 keep going!";
+  if (pct < 50)    return "\uD83D\uDD25 Good progress \u2014 keep it up!";
+  if (pct < 75)    return "\uD83D\uDCAA Halfway there \u2014 great work!";
+  if (pct < 90)    return "\u26A1 Almost done \u2014 finish strong!";
+  if (pct < 100)   return "\uD83C\uDFAF So close! A few more words to go!";
+  return                  "\uD83C\uDF89 Target reached! Essay complete!";
+}
 
-    if (words < target * 0.85) {
-      box.classList.add('ssc-status-under');
-      box.textContent = '⚠️ ' + (target - words) + ' words aur likhne hain';
-    } else if (words <= target * 1.1) {
-      box.classList.add('ssc-status-ok');
-      box.textContent = '✅ Perfect! ' + words + ' words — target ke andar hai';
-    } else {
-      box.classList.add('ssc-status-over');
-      box.textContent = '❌ ' + (words - target) + ' words zyada ho gaye';
+/* ----------
+   CLEAR BUTTON
+---------- */
+function _essayInitClearBtn() {
+  var btn = document.getElementById("clearBtn");
+  if (!btn) return;
+
+  btn.addEventListener("click", function () {
+    var input = document.getElementById("essayInput");
+    if (!input || input.value.trim() === "") return;
+
+    var words = _essayCountWords(input.value);
+    if (words > 50) {
+      if (!window.confirm("Clear " + words + " words?")) return;
     }
-  }
 
-  function toggleSscFaq(el) {
-    el.classList.toggle('open');
-  }
+    input.value = "";
+    input.focus();
+    _essayUpdateStats();
+    _essayShowToast("\uD83D\uDDD1\uFE0F Essay cleared");
+  });
+}
 
+/* ----------
+   MOBILE NAV
+---------- */
+function _essayInitMobileNav() {
+  var toggle = document.getElementById("navToggle");
+  var links  = document.getElementById("navLinks");
+  if (!toggle || !links) return;
+
+  toggle.addEventListener("click", function () {
+    var isOpen = links.classList.contains("open");
+    links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", !isOpen);
+    toggle.textContent = isOpen ? "\u2630" : "\u2715";
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!toggle.contains(e.target) && !links.contains(e.target)) {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "\u2630";
+    }
+  });
+}
+
+/* ----------
+   COPY STATS BUTTON
+---------- */
+function _essayInitCopyStats() {
+  var statsRow = document.querySelector(".stats-row");
+  if (!statsRow) return;
+
+  // Avoid duplicate button on re-init
+  if (document.querySelector(".copy-stats-btn")) return;
+
+  var btn = document.createElement("button");
+  btn.className   = "copy-stats-btn";
+  btn.textContent = "\uD83D\uDCCB Copy Stats";
+  btn.setAttribute("aria-label", "Copy essay statistics");
+  statsRow.after(btn);
+
+  btn.addEventListener("click", function () {
+    var text =
+      "Essay Statistics \u2014 Wordcnt.com\n" +
+      "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n" +
+      "Words:      " + (document.getElementById("wordCount")     || {}).textContent + "\n" +
+      "Characters: " + (document.getElementById("charCount")     || {}).textContent + "\n" +
+      "Pages (A4): " + (document.getElementById("pageCount")     || {}).textContent + "\n" +
+      "Sentences:  " + (document.getElementById("sentenceCount") || {}).textContent + "\n" +
+      "Paragraphs: " + (document.getElementById("paraCount")     || {}).textContent + "\n" +
+      "Read Time:  " + (document.getElementById("readTime")      || {}).textContent + "\n" +
+      "Target:     " + _essayTarget + " words\n" +
+      "Progress:   " + ((document.getElementById("progressPct")  || {}).textContent || "0%");
+
+    navigator.clipboard.writeText(text).then(function () {
+      btn.textContent = "\u2705 Copied!";
+      setTimeout(function () { btn.textContent = "\uD83D\uDCCB Copy Stats"; }, 2000);
+    }).catch(function () {
+      btn.textContent = "\u274C Failed";
+      setTimeout(function () { btn.textContent = "\uD83D\uDCCB Copy Stats"; }, 2000);
+    });
+  });
+}
+
+/* ----------
+   AUTO RESIZE TEXTAREA
+---------- */
+function _essayInitAutoResize() {
+  var input = document.getElementById("essayInput");
+  if (!input) return;
+
+  input.addEventListener("input", function () {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 500) + "px";
+  });
+}
+
+/* ----------
+   PASTE DETECTION
+---------- */
+function _essayInitPaste() {
+  var input = document.getElementById("essayInput");
+  if (!input) return;
+
+  input.addEventListener("paste", function () {
+    setTimeout(function () {
+      var words = _essayCountWords(input.value);
+      if (words > 0) {
+        _essayShowToast("\u2705 " + words + " words pasted!");
+      }
+      _essayUpdateStats();
+    }, 50);
+  });
+}
+
+/* ----------
+   LOCAL STORAGE — DRAFT SAVE
+---------- */
+function _essayInitDraftSaving() {
+  var input   = document.getElementById("essayInput");
+  if (!input) return;
+
+  var timer;
+  input.addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      try {
+        localStorage.setItem(_DRAFT_KEY,  input.value);
+        localStorage.setItem(_TARGET_KEY, _essayTarget);
+      } catch (e) { /* localStorage unavailable */ }
+    }, 3000);
+  });
+}
+
+function _essayLoadDraft() {
+  try {
+    var savedText   = localStorage.getItem(_DRAFT_KEY);
+    var savedTarget = localStorage.getItem(_TARGET_KEY);
+
+    if (savedTarget) {
+      _essayTarget = parseInt(savedTarget);
+      document.querySelectorAll(".target-btn").forEach(function (btn) {
+        btn.classList.remove("selected");
+        btn.setAttribute("aria-pressed", "false");
+        if (parseInt(btn.dataset.target) === _essayTarget) {
+          btn.classList.add("selected");
+          btn.setAttribute("aria-pressed", "true");
+        }
+      });
+    }
+
+    if (savedText && savedText.trim() !== "") {
+      var input = document.getElementById("essayInput");
+      if (input) {
+        input.value = savedText;
+        _essayUpdateStats();
+        _essayShowToast("\uD83D\uDCC4 Draft restored from last session");
+      }
+    }
+  } catch (e) { /* localStorage unavailable */ }
+}
+
+/* ----------
+   TOAST NOTIFICATION
+---------- */
+function _essayShowToast(message) {
+  var existing = document.querySelector(".essay-toast");
+  if (existing) existing.remove();
+
+  var toast = document.createElement("div");
+  toast.className   = "essay-toast";
+  toast.textContent = message;
+  toast.setAttribute("role",     "alert");
+  toast.setAttribute("aria-live", "polite");
+  document.body.appendChild(toast);
+
+  requestAnimationFrame(function () {
+    toast.classList.add("essay-toast--show");
+  });
+
+  setTimeout(function () {
+    toast.classList.remove("essay-toast--show");
+    setTimeout(function () { toast.remove(); }, 400);
+  }, 3000);
+}
+
+/* ----------
+   FAQ TOGGLE (Essay page)
+   Called via onclick="toggleEssayFaq(this)"
+---------- */
+function toggleEssayFaq(btn) {
+  var item   = btn.parentElement;
+  var isOpen = item.classList.contains("open");
+
+  // Close all others
+  document.querySelectorAll(".faq-item.open").forEach(function (openItem) {
+    openItem.classList.remove("open");
+    var q = openItem.querySelector(".faq-q");
+    if (q) q.setAttribute("aria-expanded", "false");
+  });
+
+  // Toggle current
+  if (!isOpen) {
+    item.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+  }
 }

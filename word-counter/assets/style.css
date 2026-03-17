@@ -128,15 +128,6 @@ body{
 }
 
 
-  font-size:16px;
-  line-height:1.75;
-  resize:vertical; 
-  background:#fff;
-  box-shadow:inset 0 1px 6px rgba(0,0,0,.06);
-    margin-top:6px;
-    font-family: inherit;
-
-}
 
 .action-row{
   display:flex;
@@ -152,9 +143,6 @@ body{
   margin-top:2px;
   font-size:14px;
   color:#6b7280;
-}
-button{
-  margin:4px 6px;
 }
 
 textarea:focus{
@@ -205,10 +193,6 @@ button:active{
       box-shadow: 0 6px 12px rgb(96 96 96 / 8%);
 }
 
-.stat-card strong{
-  font-size:26px;
-  color:#4f46e5;
-}
 
 .stat-card span{
   font-size:13px;
@@ -438,12 +422,6 @@ button.secondary{
   }
 }
 
-#textInput{
-  height:260px;
-  max-height:260px;
-  overflow-y:auto;
-  resize:none;
-}
 .lang-detect{
   font-size:14px;
   color:#666;
@@ -597,18 +575,6 @@ footer{
 /* ===== KEYWORD COPY BUTTON FEEL ===== */
 /* ===== COPY BUTTONS ===== */
 
-.action-row button,
-.keywords-actions button{
-  background:#4f46e5;
-  color:#fff;
-  border:none;
-  padding:8px 14px;
-  border-radius:10px;
-  font-size:13px;
-  font-weight:600;
-  cursor:pointer;
-  transition:all .15s ease;
-}
 
 /* hover */
 .action-row button:hover,
@@ -815,10 +781,7 @@ button.ghost{
 .hindi-page .intro{
   margin-top:24px;
 }
-.actions{
-  margin-top:18px;
-  margin-bottom:18px;
-}
+
 .seo-content{
   margin-top:26px;
 }
@@ -1084,13 +1047,6 @@ textarea::placeholder{
   border:1px solid #dfe6ff;
 }
 
-.site-footer{
-  margin-top:40px;
-  padding:40px 0 30px;
-  text-align:center;
-  border-top:1px solid #eef0f6;
-  background:#fff;
-}
 
 .footer-links{
   display:flex;
@@ -1099,6 +1055,53 @@ textarea::placeholder{
   margin-bottom:12px;
 }
 
+textarea{
+  width:100%;
+  min-height:220px;
+  padding:16px;
+  border-radius:14px;
+  border:1.5px solid #e5e7eb;
+  font-size:16px;
+  line-height:1.7;
+  background:#fafafa;
+  transition:.2s;
+}
+
+textarea:focus{
+  background:#fff;
+  border-color:#4f46e5;
+  box-shadow:0 0 0 3px rgba(79,70,229,.12);
+}
+
+.stat-card{
+  background:#fff;
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+  border:1px solid #eef0f6;
+  transition:.2s;
+}
+
+.stat-card strong{
+  font-size:26px;
+  color:#4f46e5;
+}
+
+
+button{
+  padding:10px 18px;
+  border:none;
+  border-radius:10px;
+  background:#4f46e5;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button.ghost{
+  background:#eef2ff;
+  color:#4f46e5;
+}
 .footer-links a{
   text-decoration:none;
   color:#6b7280;
@@ -1554,9 +1557,6 @@ html{
 
 }
 
-textarea{
-height:220px;
-}
 /* ── Dropdown Nav ── */
 .nav-dropdown {
   position: relative;
@@ -3148,13 +3148,6 @@ margin-bottom:10px;
   border:1px solid #eef0f6;
 }
 
-textarea{
-  width:100%;
-  min-height:200px;
-  border-radius:14px;
-  padding:14px;
-  border:1px solid #e5e7eb;
-}
 
 .essay-cards{
   display:grid;

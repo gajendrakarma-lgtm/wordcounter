@@ -222,10 +222,6 @@ function openEmail() {
 }
 
 
-/* ------------------------------------------------
-   SSC PAGE
-   File: ssc-answer-word-limit.html
------------------------------------------------- */
 
 function initSsc() {
   // textarea already has oninput="sscCountWords()" so nothing extra needed

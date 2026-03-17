@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>All Tools – Wordcnt Writing Tools</title>
+<meta name="description" content="Explore all free writing tools by Wordcnt. Word counter, voice to text, character counter and more.">
+<link rel="canonical" href="https://wordcnt.com/tools.html">
+
+<style>
+body{
+  font-family: system-ui, sans-serif;
+  margin:0;
+  background:#f5f7fb;
+  color:#111;
+}
+
+/* HEADER */
+.header{
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+  padding:12px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  font-weight:800;
+  font-size:18px;
+}
+.logo span{color:#2563eb}
+
+/* HERO */
+.hero{
+  max-width:900px;
+  margin:20px auto;
+  padding:20px;
+}
+.hero h1{
+  font-size:26px;
+  margin-bottom:6px;
+}
+.hero p{
+  color:#555;
+  font-size:14px;
+}
+
+/* GRID */
+.grid{
+  max-width:900px;
+  margin:10px auto 30px;
+  padding:0 15px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+
+.card{
+  background:#fff;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  padding:16px;
+  text-decoration:none;
+  color:#111;
+  transition:.2s;
+}
+.card:hover{
+  border-color:#2563eb;
+  transform:translateY(-3px);
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+}
+
+.card h3{
+  font-size:16px;
+  margin-bottom:6px;
+}
+.card p{
+  font-size:13px;
+  color:#555;
+}
+
+.icon{
+  font-size:22px;
+  margin-bottom:6px;
+}
+
+.card{
+  position:relative;
+  overflow:hidden;
+}
+
+.card::after{
+  content:"→";
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  opacity:0;
+  transition:.2s;
+  font-size:18px;
+  color:#2563eb;
+}
+
+.card:hover::after{
+  opacity:1;
+  right:10px;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  padding:20px;
+  font-size:13px;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">Wordcnt<span>.</span></div>
+  <div style="font-size:13px;color:#555;">All Tools</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+<h1>All Writing Tools in One Place</h1>
+  <p>Free tools to help you write faster, count words, and convert voice to text.</p>
+</div>
+
+<!-- TOOLS GRID -->
+<div class="grid">
+
+<a href="/" class="card">
+  <div class="icon">📝</div>
+  <h3>Word Counter</h3>
+  <p>Count words, characters, sentences instantly.</p>
+</a>
+
+  <a href="/voice-to-text.html" class="card">
+    <h3>Voice to Text</h3>
+    <p>Convert speech to text in Hindi & English.</p>
+  </a>
+
+  <a href="/character-counter.html" class="card">
+    <h3>Character Counter</h3>
+    <p>Check character count easily.</p>
+  </a>
+
+  <a href="/essay-word-count.html" class="card">
+    <h3>Essay Word Count</h3>
+    <p>Track essay word limits.</p>
+  </a>
+
+  <a href="/upsc-answer-word-limit.html" class="card">
+    <h3>UPSC Word Limit</h3>
+    <p>Practice UPSC answers.</p>
+  </a>
+
+  <a href="/hi/hindi-word-counter.html" class="card">
+    <h3>Hindi Word Counter</h3>
+    <p>हिंदी टेक्स्ट के लिए शब्द गिनें।</p>
+  </a>
+
+  <a href="/hi/hindi-character-counter.html" class="card">
+    <h3>Hindi Character Counter</h3>
+    <p>हिंदी अक्षर गिनने का टूल।</p>
+  </a>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  © <script>document.write(new Date().getFullYear())</script> Wordcnt.com · Free Writing Tools
+</div>
+
+</body>
+</html>

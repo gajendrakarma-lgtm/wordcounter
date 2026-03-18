@@ -6,7 +6,7 @@
 <meta name="description" content="Free online character counter. Count characters with and without spaces, for Twitter, Instagram, WhatsApp, SMS. Works for Hindi & English text instantly.">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://wordcnt.com/character-counter.html">
+<link rel="canonical" href="https://wordcnt.com/character-counter">
 <link rel="alternate" hreflang="en" href="https://wordcnt.com/character-counter.html">
 <meta property="og:title" content="Free Character Counter — Hindi & English | Wordcnt">
 <meta property="og:description" content="Count characters free. Twitter, Instagram, SMS limits. Works for Hindi and English. No login needed.">
@@ -47,8 +47,15 @@
     }
   ]
 }
-</script>
 
+<script>
+if (location.hostname.endsWith("pages.dev")) {
+  const meta = document.createElement("meta");
+  meta.name = "robots";
+  meta.content = "noindex, nofollow";
+  document.head.appendChild(meta);
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">

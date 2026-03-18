@@ -3,13 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <title>Contact | Wordcnt</title>
+<script>
+if (location.hostname.endsWith("pages.dev")) {
+  const meta = document.createElement("meta");
+  meta.name = "robots";
+  meta.content = "noindex, nofollow";
+  document.head.appendChild(meta);
+}
+</script>
 
 <meta name="description" content="Contact Wordcnt for feedback, suggestions, or support. Privacy-first, browser-only word counter.">
 <meta name="author" content="Wordcnt">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="canonical" href="https://wordcnt.com/contact.html">
+<link rel="canonical" href="https://wordcnt.com/contact">
 
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" type="image/png" href="/favicon-512.png">

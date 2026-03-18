@@ -120,13 +120,18 @@
       setStatus('err', 'Error: ' + e.error);
     };
 
-    recognition.onend = function () {
-      if (isRecording) {
-        try { recognition.lang = selectedLang; recognition.start(); } catch (e) {}
-      } else {
-        resetMicUI();
-      }
-    };
+   recognition.onend = function () {
+  if (isRecording) {
+    setTimeout(function () {
+      try {
+        recognition.lang = selectedLang;
+        recognition.start();
+      } catch (e) {}
+    }, 300);
+  } else {
+    resetMicUI();
+  }
+};
   }
 
   /* ── Mic Button ──────────────────────────────────────────── */
@@ -171,7 +176,7 @@
   /* ── Counts ──────────────────────────────────────────────── */
   function updateCounts() {
     var txt   = output.value.trim();
-    var wc    = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+    var wc = txt ? (txt.match(/\S+/g) || []).length : 0;
     var cc    = output.value.length;
     var mins  = wc > 0 ? Math.ceil(wc / 200) : 0;
     if (words)   words.textContent   = wc;
@@ -230,7 +235,7 @@
     wcBtn.addEventListener('click', function () {
       if (!output.value.trim()) { showToast('⚠️ Kuch text nahi hai'); return; }
       try { sessionStorage.setItem('wc_paste', output.value); } catch (e) {}
-      window.open('https://wordcnt.com/', '_blank');
+      window.open('/', '_blank');
       showToast('🔢 Wordcnt.com open hua!');
     });
   }
@@ -267,21 +272,7 @@
     toastTimer = setTimeout(function () { toast.classList.remove('vtt-toast-show'); }, dur || 2400);
   }
 
-  /* ── FAQ Schema (SEO) ────────────────────────────────────── */
-  var faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "Kya ye tool bilkul free hai?", "acceptedAnswer": { "@type": "Answer", "text": "Haan. Wordcnt ka Voice to Text tool poori tarah free hai. Koi subscription, koi hidden charge nahi." }},
-      { "@type": "Question", "name": "Kya mere voice data safe hai?", "acceptedAnswer": { "@type": "Answer", "text": "100% safe. Ye tool browser ke andar hi kaam karta hai. Koi bhi data hamare ya kisi server pe nahi jaata." }},
-      { "@type": "Question", "name": "Kaun se browser mein kaam karta hai?", "acceptedAnswer": { "@type": "Answer", "text": "Google Chrome mein best results milte hain. Edge mein bhi kaam karta hai. Firefox aur Safari support nahi karte." }},
-      { "@type": "Question", "name": "Hindi voice typing accurate hai?", "acceptedAnswer": { "@type": "Answer", "text": "Haan. Google ka Speech API Hindi ke liye bahut accurate hai. Clearly bolne pe 90%+ accuracy milti hai." }}
-    ]
-  };
-  var s = document.createElement('script');
-  s.type = 'application/ld+json';
-  s.textContent = JSON.stringify(faqSchema);
-  document.head.appendChild(s);
+
 
   /* ── Init ────────────────────────────────────────────────── */
   updateCounts();

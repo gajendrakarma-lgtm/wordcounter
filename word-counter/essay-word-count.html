@@ -4,38 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <!-- ═══ SEO TITLE & META ═══ -->
-  <title>Essay Word Count Checker — Free Online Tool (Hindi & English) | Wordcnt</title>
-  <meta name="description" content="Free essay word count checker for 300, 500, 1000 & 2000 words. Works for Hindi and English essays. Live counter with progress tracker. Used by students & UPSC aspirants."/>
-  <meta name="keywords" content="essay word count, word count essay, essay word counter, check essay word count, 500 word essay pages, hindi essay word count, upsc essay word limit, nibandh word count"/>
-  <meta name="author" content="Wordcnt"/>
-  <meta name="robots" content="index, follow"/>
-  <meta name="language" content="English"/>
+ <title>Essay Word Count Checker</title>
 
-  <meta name="theme-color" content="#2563eb">
-  <!-- ═══ CANONICAL ═══ -->
-<link rel="canonical" href="https://wordcnt.com/essay-word-count.html">
-<link rel="alternate" hreflang="en" href="https://wordcnt.com/essay-word-count.html">
-<link rel="alternate" hreflang="hi" href="https://wordcnt.com/hi/essay-word-count.html">
-<link rel="stylesheet" href="essaypage.css">
-  <!-- ═══ OPEN GRAPH (Social Sharing) ═══ -->
-  <meta property="og:type" content="website"/>
-  <meta property="og:title" content="Essay Word Count Checker — Free Online Tool"/>
-  <meta property="og:description" content="Check your essay word count instantly. Supports Hindi & English. Free forever."/>
-  <meta property="og:url" content="https://wordcnt.com/essay-word-count.html"/>
-  <meta property="og:site_name" content="Wordcnt"/>
-  <meta property="og:image" content="https://wordcnt.com/og-essay-word-count.png"/>
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-<meta name="googlebot" content="index, follow, max-image-preview:large">
-  <!-- ═══ TWITTER CARD ═══ -->
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Essay Word Count Checker — Free Online Tool"/>
-  <meta name="twitter:description" content="Check your essay word count instantly. Hindi & English support. Free forever."/>
-  <meta name="twitter:image" content="https://wordcnt.com/og-essay-word-count.png"/>
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32.png" type="image/png">
+  <link rel="icon" href="/favicon-16.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <!-- ═══ CSS LINK ═══ -->
-  <link rel="stylesheet" href="assets/style.css">
+  <!-- Open Graph (OG) -->
+  <meta property="og:title" content="Essay Word Count Checker - Free Tool">
+  <meta property="og:description" content="Instantly check word count for essays (300-2000 words). Supports Hindi & English.">
+  <meta property="og:image" content="https://wordcnt.com/og-image.jpg">
+  <meta property="og:url" content="https://wordcnt.com/essay-word-count">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Essay Word Count Checker – Free Tool">
+  <meta name="twitter:description" content="Check essay word count instantly with live progress tracker.">
+  <meta name="twitter:image" content="https://wordcnt.com/og-image.jpg">
+
+  <link rel="stylesheet" href="style.css">
 <script>
 if (location.hostname.endsWith("pages.dev")) {
   const meta = document.createElement("meta");
@@ -154,25 +144,34 @@ if (location.hostname.endsWith("pages.dev")) {
 </head>
 <body>
 
-<!-- ════════════════════════════════
-     NAVBAR
-════════════════════════════════ -->
-<header class="topbar">
-  <div class="topbar-inner">
+<header class="navbar">
+  <div class="nav-inner">
+
     <div class="brand">
       <a href="/" class="logo">Wordcnt<span>.</span></a>
       <div class="tagline">Smart Word Counter</div>
     </div>
-    <nav class="top-nav">
-      <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
-      <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
+
+    <nav class="nav-links">
+      <a href="/hindi-word-count.html">Hindi Word Count</a>
+      <a href="/hindi-characters.html">Hindi Characters</a>
       <a href="/character-counter.html">Character Counter</a>
       <a href="/essay-word-count.html">Essay Word Count</a>
-      <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
+      <a href="/upsc-word-limit.html">UPSC Word Limit</a>
+      <a href="/text-to-speech.html">Text to Speech</a>
       <a href="/how-to-use.html">How to Use</a>
     </nav>
+
+    <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+
   </div>
 </header>
+
+<script>
+function toggleMenu() {
+  document.querySelector('.nav-links').classList.toggle('open');
+}
+</script>
 
 <!-- ════════════════════════════════
      BREADCRUMB
@@ -658,24 +657,29 @@ if (location.hostname.endsWith("pages.dev")) {
 
 </main>
 
+<footer class="footer">
+  <div class="container">
 
-<footer class="site-footer">
-  <div class="footer-links">
-    <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
-    <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
-    <a href="/character-counter.html">Character Counter</a>
-    <a href="/essay-word-count.html">Essay Word Count</a>
-    <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
-    <a href="/hindi-nibandh-word-count.html">Hindi Nibandh</a>
-    <a href="/how-to-use.html">How to Use</a>
-    <a href="/about-us.html">About</a>
-    <a href="/privacy.html">Privacy</a>
-    <a href="/contact.html">Contact</a>
+    <!-- LINKS -->
+    <div class="footer-links">
+      <a href="/hindi-word-count.html">Hindi Word Count</a>
+      <a href="/hindi-characters.html">Hindi Characters</a>
+      <a href="/character-counter.html">Character Counter</a>
+      <a href="/essay-word-count.html">Essay Word Count</a>
+      <a href="/upsc-word-limit.html">UPSC Word Limit</a>
+      <a href="/text-to-speech.html">Text to Speech</a>
+      <a href="/how-to-use.html">How to Use</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+    </div>
+
+    <!-- COPYRIGHT -->
+    <p class="footer-copy">
+      © 2026 Wordcnt.com — No AI - No Tracking - Privacy First
+    </p>
+
   </div>
-
-  <p class="footer-line">
-    © <span id="year"></span> Wordcnt.com · No AI · No Tracking · Privacy-First
-  </p>
 </footer>
 
 <script>

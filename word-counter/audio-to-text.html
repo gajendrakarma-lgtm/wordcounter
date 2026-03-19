@@ -466,7 +466,7 @@
   <!-- HERO -->
   <section class="hero">
     <h1>Audio to Text — <em>Free AI Transcription</em></h1>
-    <p>Upload any audio file and get accurate text in seconds. iPhone voice memos, WhatsApp audio, meetings, lectures — sab kuch.</p>
+    <p>Upload any audio file and get accurate text in seconds. iPhone voice memos, WhatsApp audio, meetings, lectures — everything supported.</p>
     <div class="hero-badges">
       <span class="hb green">✓ 100% Free</span>
       <span class="hb purple">🌐 30+ Languages</span>
@@ -567,7 +567,7 @@
 
     <!-- Size warning -->
     <div class="size-warn" id="sizeWarn" role="alert">
-      ⚠️ &nbsp;File 20 MB se badi hai — please ek chhoti file select karein
+      ⚠️ &nbsp;File is larger than 20 MB — please upload a smaller file
     </div>
 
     <!-- Progress -->
@@ -597,7 +597,9 @@
         <span class="result-stats" id="resStats"></span>
       </div>
       <textarea id="uploadTa"
-        placeholder="Audio upload karein aur Transcribe button dabayein…&#10;&#10;Text yahan aayega — edit bhi kar sakte hain."
+        placeholder="Upload an audio file and click Transcribe...
+
+Your text will appear here — you can edit it."
         spellcheck="true"
         aria-label="Transcription output"
         aria-live="polite"
@@ -619,12 +621,41 @@
   <article class="seo-sec">
 
     <h2>// How to Use — Audio to Text</h2>
-    <div class="how-grid">
-      <div class="how-step"><span class="sn">1</span><div class="st"><strong>Language Choose Karein</strong>Auto detect ya apni language manually select karein.</div></div>
-      <div class="how-step"><span class="sn">2</span><div class="st"><strong>File Upload Karein</strong>Drop karein ya browse se select karein — 13+ formats.</div></div>
-      <div class="how-step"><span class="sn">3</span><div class="st"><strong>Transcribe Dabayein</strong>AI seconds mein text generate karta hai.</div></div>
-      <div class="how-step"><span class="sn">4</span><div class="st"><strong>Copy ya Download</strong>TXT ya DOC mein save karein.</div></div>
+<div class="how-grid">
+
+  <div class="how-step">
+    <span class="sn">1</span>
+    <div class="st">
+      <strong>Choose Language</strong>
+      Select Auto Detect or manually choose your language.
     </div>
+  </div>
+
+  <div class="how-step">
+    <span class="sn">2</span>
+    <div class="st">
+      <strong>Upload Audio File</strong>
+      Drag & drop or browse to upload — supports 13+ formats.
+    </div>
+  </div>
+
+  <div class="how-step">
+    <span class="sn">3</span>
+    <div class="st">
+      <strong>Click Transcribe</strong>
+      AI converts your audio into accurate text within seconds.
+    </div>
+  </div>
+
+  <div class="how-step">
+    <span class="sn">4</span>
+    <div class="st">
+      <strong>Copy or Download</strong>
+      Copy the text or download it as TXT or DOC file.
+    </div>
+  </div>
+
+</div>
 
     <h2>// Supported Audio Formats</h2>
     <div class="fmt-grid">
@@ -648,15 +679,13 @@
     <p>Perfect for transcribing meetings, lectures, interviews, podcasts, YouTube videos saved as MP3, voice notes, and more. Supports Hindi, English, and 30+ languages with automatic language detection.</p>
 
     <h3>// iPhone Voice Memo to Text</h3>
-    <p>iPhone voice memos CAF ya M4A format mein save hoti hain. Dono formats fully supported hain. Voice Memos app se file share karein aur yahan upload karein — seconds mein text milega.</p>
+    <p>iPhone voice memos are saved in CAF or M4A format. Both formats are fully supported. Simply share the file from the Voice Memos app and upload it here.</p>
 
-    <h3>// WhatsApp Audio to Text</h3>
-    <p>WhatsApp audio messages OGG format mein hote hain. File ko phone se download karein aur yahan upload karein — Hindi, English, ya koi bhi language mein accurate transcript milega.</p>
-
+<p>WhatsApp audio messages are usually in OGG format. Download the file and upload it here to get an accurate transcription in any supported language.</p>
     <h2>// FAQ</h2>
     <div class="faq-list">
       <details class="faq-item">
-        <summary class="faq-q">Kya audio file transcription free hai?</summary>
+        <summary class="faq-q">Is audio transcription free?</summary>
         <div class="faq-a">Haan, bilkul free hai. Koi login, subscription, ya hidden charges nahi hain.</div>
       </details>
       <details class="faq-item">
@@ -810,7 +839,7 @@ const WORKER_URL = "https://wispy-smoke-3bb6.gajendra-karma.workers.dev";
     resStats.innerHTML = '';
     dlCopyBtn.disabled = dlTxtBtn.disabled = dlDocxBtn.disabled = true;
     progWrap.classList.add('show');
-    setStep(0, 8, 'File prepare ho rahi hai…');
+    setStep(0, 8, 'Preparing file…');
 
     const lang = document.getElementById('ulangSel').value;
     const task = document.getElementById('taskSel').value;
@@ -833,10 +862,10 @@ const WORKER_URL = "https://wispy-smoke-3bb6.gajendra-karma.workers.dev";
           }
         };
 
-        xhr.upload.onload = () => {
-          setStep(1, 55, 'AI audio analyze kar raha hai…');
-          setTimeout(() => setStep(2, 78, 'Transcribing speech to text…'), 600);
-        };
+   xhr.upload.onload = () => {
+  setStep(1, 55, 'Analyzing audio…');
+  setTimeout(() => setStep(2, 78, 'Transcribing speech to text…'), 600);
+};
 
         xhr.onload = () => {
           if (xhr.status >= 200 && xhr.status < 300) {
@@ -862,7 +891,7 @@ const WORKER_URL = "https://wispy-smoke-3bb6.gajendra-karma.workers.dev";
 
     } catch(err) {
       resetProg();
-      uploadTa.value = '⚠ Error: ' + err.message + '\n\nKripya dobara try karein.';
+      uploadTa.value = '⚠ Error: ' + err.message + '\n\nPlease try again.';
       showToast('⚠ ' + err.message);
     } finally {
       isBusy = false;
@@ -884,14 +913,14 @@ const WORKER_URL = "https://wispy-smoke-3bb6.gajendra-karma.workers.dev";
     const v = uploadTa.value.trim();
     if (!v) return;
     if (navigator.clipboard) navigator.clipboard.writeText(v).then(() => showToast('✓ Copy ho gaya!'));
-    else { uploadTa.select(); document.execCommand('copy'); showToast('✓ Copy ho gaya!'); }
+    else { uploadTa.select(); document.execCommand('copy'); showToast('✓ Copied to clipboard!');
   };
 
   window.dlTxt = function () {
     const v = uploadTa.value.trim();
     if (!v) return;
     dlBlob(v, 'transcript-' + Date.now() + '.txt', 'text/plain;charset=utf-8');
-    showToast('⬇ TXT download ho raha hai…');
+    showToast('⬇ Downloading TXT file…');
   };
 
   window.dlDocx = function () {
@@ -903,7 +932,7 @@ const WORKER_URL = "https://wispy-smoke-3bb6.gajendra-karma.workers.dev";
         l.replace(/\\/g,'\\\\').replace(/\{/g,'\\{').replace(/\}/g,'\\}') + '\\par\n'
       ).join('') + '}';
     dlBlob(rtf, 'transcript-' + Date.now() + '.rtf', 'application/rtf');
-    showToast('⬇ Document download ho raha hai…');
+    showToast('⬇ Downloading document…');
   };
 
   let toastTimer;

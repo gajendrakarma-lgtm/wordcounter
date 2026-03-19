@@ -2,115 +2,126 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Free Voice to Text Online - Speech to Text (Hindi & English) | Wordcnt</title>
   <meta name="description" content="Free voice to text online tool. Speak in Hindi or English and get instant accurate text. No login, no install. Works in Chrome on mobile and desktop." />
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://wordcnt.com/voice-to-text.html">
   <meta property="og:title" content="Voice to Text Online Free – Hindi & English | Wordcnt" />
   <meta property="og:description" content="Free browser-based voice to text. Hindi, English and 99+ languages. No login." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://wordcnt.com/voice-to-text.html" />
-<meta property="og:image" content="https://wordcnt.com/og-image.png" />
+  <meta property="og:image" content="https://wordcnt.com/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-<script>
-if (location.hostname.endsWith("pages.dev")) {
-  const meta = document.createElement("meta");
-  meta.name = "robots";
-  meta.content = "noindex, nofollow";
-  document.head.appendChild(meta);
-}
-</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet" />
+  <script>
+    if (location.hostname.endsWith("pages.dev")) {
+      const meta = document.createElement("meta");
+      meta.name = "robots"; meta.content = "noindex, nofollow";
+      document.head.appendChild(meta);
+    }
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:      #f4f6fc;
-      --surf:    #ffffff;
-      --bdr:     #e2e5f0;
-      --bdr-lt:  #edf0f8;
-      --acc:     #2563eb;
-      --acc-dk:  #1d4ed8;
-      --acc-lt:  #eff4ff;
-      --acc-ltr: #dbeafe;
-      --grn:     #16a34a;
-      --grn-lt:  #f0fdf4;
-      --red:     #dc2626;
-      --red-lt:  #fef2f2;
-      --org:     #ea580c;
-      --org-lt:  #fff7ed;
-      --pur:     #7c3aed;
-      --pur-lt:  #f5f3ff;
-      --txt:     #111827;
-      --txt2:    #374151;
-      --mut:     #6b7280;
-      --mut-lt:  #9ca3af;
-      --nav-h:   54px;
-      --fh:      'Syne', sans-serif;
-      --fb:      'Inter', system-ui, sans-serif;
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #16161f;
+      --bg4: #1c1c28;
+      --surf: #1e1e2c;
+      --surf2: #252535;
+      --bdr: rgba(255,255,255,.08);
+      --bdr2: rgba(255,255,255,.13);
+      --acc: #7c6cff;
+      --acc2: #a08cfb;
+      --acc-glow: rgba(124,108,255,.35);
+      --grn: #00d68f;
+      --grn-lt: rgba(0,214,143,.1);
+      --red: #ff4d6a;
+      --red-lt: rgba(255,77,106,.1);
+      --yel: #ffd166;
+      --yel-lt: rgba(255,209,102,.1);
+      --txt: #f0f0ff;
+      --txt2: #a0a0c0;
+      --txt3: #606080;
+      --mono: 'Space Mono', monospace;
+      --body: 'DM Sans', system-ui, sans-serif;
     }
 
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; height: 100%; }
 
     body {
-      font-family: var(--fb);
+      font-family: var(--body);
       background: var(--bg);
       color: var(--txt);
       font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      min-height: 100%;
     }
 
-    /* ══════════════════════════
-       HEADER — single, clean
-    ══════════════════════════ */
+    /* ══ NOISE TEXTURE ══ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ══ NAV ══ */
     .site-header {
-      background: #fff;
+      background: rgba(10,10,15,.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--bdr);
       position: sticky;
       top: 0;
       z-index: 300;
-      box-shadow: 0 2px 10px rgba(0,0,0,.06);
-      height: var(--nav-h);
+      height: 52px;
     }
 
     .nav-in {
-      max-width: 1100px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 0 1rem;
-      height: var(--nav-h);
+      height: 52px;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
     .nav-logo {
-      font-family: var(--fh);
-      font-weight: 800;
-      font-size: 1.2rem;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 1.05rem;
       color: var(--txt);
       text-decoration: none;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.04em;
       flex-shrink: 0;
-      line-height: 1;
     }
 
-    .nav-logo em { color: var(--acc); font-style: normal; }
+    .nav-logo em { color: var(--acc2); font-style: normal; }
 
-    .nav-chip {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--acc);
-      background: var(--acc-lt);
-      border: 1px solid rgba(37,99,235,.18);
-      padding: 0.2rem 0.6rem;
-      border-radius: 6px;
-      white-space: nowrap;
-      flex-shrink: 0;
+    .nav-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--acc2);
+      background: rgba(124,108,255,.15);
+      border: 1px solid rgba(124,108,255,.3);
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .nav-links {
@@ -119,645 +130,431 @@ if (location.hostname.endsWith("pages.dev")) {
       flex: 1;
       overflow-x: auto;
       scrollbar-width: none;
-      margin-left: 0.2rem;
+      margin-left: 0.3rem;
     }
 
     .nav-links::-webkit-scrollbar { display: none; }
 
     .nav-links a {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 500;
-      color: var(--mut);
+      color: var(--txt3);
       text-decoration: none;
-      padding: 0.3rem 0.5rem;
-      border-radius: 6px;
+      padding: 0.28rem 0.55rem;
+      border-radius: 5px;
       white-space: nowrap;
       transition: color .13s, background .13s;
     }
 
-    .nav-links a:hover  { color: var(--txt); background: var(--bg); }
-    .nav-links a.active { color: var(--acc); background: var(--acc-lt); font-weight: 600; pointer-events: none; }
+    .nav-links a:hover { color: var(--txt2); background: rgba(255,255,255,.05); }
+    .nav-links a.active { color: var(--acc2); background: rgba(124,108,255,.12); font-weight: 600; }
 
-    /* ══════════════════════════
-       TOOL WRAPPER — viewport fit
-    ══════════════════════════ */
-    .tool-wrap {
-      max-width: 820px;
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* ══ PAGE WRAP ══ */
+    .page {
+      max-width: 900px;
       margin: 0 auto;
-      padding: 0.75rem 0.85rem;
+      padding: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ══ APP SHELL (mobile-first app layout) ══ */
+    .app-shell {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      min-height: calc(100dvh - 52px);
     }
 
-    /* ══════════════════════════
-       HERO STRIP
-    ══════════════════════════ */
-    .hero {
-      background: linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#3b82f6 100%);
-      border-radius: 12px;
-      padding: 1rem 1.25rem;
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content:'';
-      position:absolute; top:-30px; right:-30px;
-      width:160px; height:160px;
-      background:rgba(255,255,255,.06);
-      border-radius:50%; pointer-events:none;
-    }
-
-    .hero-inner { position: relative; z-index: 1; }
-
-    .hero-row {
+    /* ══ LANG BAR ══ */
+    .lang-bar {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--bdr);
+      padding: 0.6rem 1rem;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
       gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .hero-title {
-      font-family: var(--fh);
-      font-size: clamp(1.1rem, 3.5vw, 1.6rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-    }
-
-    .hero-title span { opacity: .75; }
-
-    .hero-sub {
-      font-size: 0.78rem;
-      opacity: .82;
-      margin-top: 0.25rem;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.28rem;
-    }
-
-    .hbadge {
-      font-size: 0.63rem;
-      font-weight: 700;
-      padding: 0.18rem 0.52rem;
-      border-radius: 100px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      border: 1.5px solid rgba(255,255,255,.28);
-      background: rgba(255,255,255,.13);
-      color: #fff;
-      white-space: nowrap;
-    }
-
-    /* ══════════════════════════
-       TOOL CARD
-    ══════════════════════════ */
-    .tool-card {
-      background: var(--surf);
-      border: 1.5px solid var(--bdr);
-      border-radius: 12px;
-      box-shadow: 0 2px 12px rgba(0,0,0,.06);
-      overflow: hidden;
-    }
-
-    /* Language row */
-    .lang-row {
-      padding: 0.7rem 1rem;
-      border-bottom: 1px solid var(--bdr-lt);
-      background: #fafbff;
-    }
+    .lang-bar::-webkit-scrollbar { display: none; }
 
     .lang-lbl {
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       font-weight: 700;
-      color: var(--mut);
+      color: var(--txt3);
       text-transform: uppercase;
-      letter-spacing: 0.09em;
-      margin-bottom: 0.45rem;
-      display: block;
-    }
-
-    .lang-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .lp {
-      background: var(--surf);
-      border: 1.5px solid var(--bdr);
+      background: var(--bg3);
+      border: 1px solid var(--bdr);
       color: var(--txt2);
-      font-family: var(--fb);
+      font-family: var(--body);
       font-size: 0.72rem;
       font-weight: 500;
-      padding: 0.28rem 0.72rem;
+      padding: 0.3rem 0.75rem;
       border-radius: 100px;
       cursor: pointer;
-      transition: all .14s;
+      transition: all .15s;
       outline: none;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .lp:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-lt); }
+    .lp:hover { border-color: var(--acc); color: var(--acc2); background: rgba(124,108,255,.08); }
 
     .lp.on {
-      background: var(--acc);
-      border-color: var(--acc);
-      color: #fff;
+      background: rgba(124,108,255,.2);
+      border-color: rgba(124,108,255,.6);
+      color: var(--acc2);
       font-weight: 600;
-      box-shadow: 0 2px 8px rgba(37,99,235,.25);
+      box-shadow: 0 0 12px rgba(124,108,255,.2);
     }
 
-    /* ══════════════════════════
-       MIC SECTION
-    ══════════════════════════ */
-    .mic-section {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 1.1rem;
-      border-bottom: 1px solid var(--bdr-lt);
-    }
-
-    /* Mic wrap */
-    .mic-wrap {
-      position: relative;
-      width: 88px;
-      height: 88px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 2px solid var(--acc);
-      opacity: 0;
-      top: 50%; left: 50%;
-      transform: translate(-50%,-50%);
-      pointer-events: none;
-    }
-
-    .r1 { width: 92px;  height: 92px; }
-    .r2 { width: 116px; height: 116px; }
-    .r3 { width: 142px; height: 142px; }
-
-    .is-rec .r1 { animation: rp 1.8s ease-out infinite 0s; }
-    .is-rec .r2 { animation: rp 1.8s ease-out infinite .35s; }
-    .is-rec .r3 { animation: rp 1.8s ease-out infinite .7s; }
-
-    @keyframes rp {
-      0%   { opacity:.55; transform:translate(-50%,-50%) scale(.8); }
-      100% { opacity:0;   transform:translate(-50%,-50%) scale(1.4); }
-    }
-
-    .mic-btn {
-      position: relative;
-      z-index: 2;
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background: var(--surf);
-      border: 2.5px solid var(--bdr);
-      color: var(--mut);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      box-shadow: 0 4px 20px rgba(0,0,0,.10);
-      transition: all .22s cubic-bezier(.34,1.56,.64,1);
-      outline: none;
-      padding: 0;
-      font-family: var(--fb);
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .mic-btn:hover {
-      border-color: var(--acc);
-      color: var(--acc);
-      background: var(--acc-lt);
-      transform: scale(1.07);
-      box-shadow: 0 6px 28px rgba(37,99,235,.22);
-    }
-
-    .mic-btn:active { transform: scale(0.94); }
-
-    .mic-btn.is-rec {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-      box-shadow: 0 6px 24px rgba(220,38,38,.38);
-      transform: scale(1.04);
-    }
-
-    .mic-icon { width: 26px; height: 26px; display: block; flex-shrink: 0; }
-
-    .mic-lbl {
-      font-size: 0.52rem;
-      font-weight: 700;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      line-height: 1;
-    }
-
-    /* Right info */
-    .mic-info {
+    /* ══ TRANSCRIPT AREA ══ */
+    .transcript-zone {
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      min-width: 0;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.42rem;
       background: var(--bg);
-      border: 1.5px solid var(--bdr);
-      border-radius: 100px;
-      padding: 0.38rem 0.9rem;
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--mut);
-      transition: all .2s;
-      max-width: 100%;
+      position: relative;
+      min-height: 0;
     }
 
-    .status-pill.is-live { border-color: rgba(220,38,38,.35); color: var(--red); background: var(--red-lt); }
-    .status-pill.is-ok   { border-color: rgba(22,163,74,.3);  color: var(--grn); background: var(--grn-lt); }
-
-    .sdot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--mut-lt);
-      flex-shrink: 0;
-    }
-
-    .status-pill.is-live .sdot { background: var(--red); animation: blink .7s step-end infinite; }
-    .status-pill.is-ok   .sdot { background: var(--grn); }
-
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.1} }
-
-    /* Volume bars */
-    .vol {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 22px;
-      opacity: 0;
-      transition: opacity .3s;
-    }
-
-    .vol.show { opacity: 1; }
-
-    .vb {
-      width: 4px;
-      background: linear-gradient(180deg, var(--acc), #93c5fd);
-      border-radius: 3px;
-      min-height: 3px;
-      transition: height .07s ease;
-    }
-
-    .kbd-hint {
-      font-size: 0.67rem;
-      color: var(--mut-lt);
-    }
-
-    .kbd-hint kbd {
-      background: var(--bdr-lt);
-      border: 1px solid var(--bdr);
-      border-radius: 4px;
-      padding: 0.08rem 0.35rem;
-      font-size: 0.64rem;
-      font-family: var(--fb);
-      color: var(--mut);
-    }
-
-    /* ══════════════════════════
-       TEXTAREA
-    ══════════════════════════ */
-    .ta-head {
+    /* Word count strip */
+    .stats-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0.5rem 1rem;
-      border-bottom: 1px solid var(--bdr-lt);
-      background: #fafbff;
+      border-bottom: 1px solid var(--bdr);
+      background: var(--bg2);
     }
 
-    .ta-stats {
+    .stats-left {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
+      gap: 0.8rem;
     }
 
-    .sc {
+    .stat-item {
       display: flex;
       align-items: center;
-      gap: 0.28rem;
-      font-size: 0.72rem;
-      color: var(--mut);
+      gap: 0.3rem;
+      font-size: 0.68rem;
+      color: var(--txt3);
     }
 
-    .sc strong {
-      color: var(--acc);
-      font-weight: 700;
-      font-size: 0.8rem;
-      min-width: 16px;
-      display: inline-block;
+    .stat-item strong {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--acc2);
     }
 
-    .sep-dot { color: var(--bdr); font-size: 0.9rem; }
+    .stat-sep { width: 1px; height: 12px; background: var(--bdr2); }
 
     .undo-btn {
       width: 28px; height: 28px;
-      border-radius: 7px;
-      border: 1.5px solid var(--bdr);
-      background: var(--surf);
-      color: var(--mut);
-      font-size: 0.82rem;
+      border-radius: 6px;
+      border: 1px solid var(--bdr);
+      background: var(--bg3);
+      color: var(--txt3);
+      font-size: 0.85rem;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: all .13s;
       outline: none;
-      flex-shrink: 0;
     }
 
-    .undo-btn:hover { border-color: var(--acc); color: var(--acc); background: var(--acc-lt); }
+    .undo-btn:hover { border-color: var(--acc); color: var(--acc2); background: rgba(124,108,255,.1); }
 
-    .out-ta {
+    /* Transcript textarea */
+    .transcript-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #outTa {
+      flex: 1;
       width: 100%;
-      min-height: 200px;
+      min-height: 220px;
       background: transparent;
       border: none;
-      resize: vertical;
-      padding: 1rem;
-      font-family: var(--fb);
-      font-size: 0.98rem;
-      line-height: 1.8;
+      resize: none;
+      padding: 1.2rem 1rem 1rem;
+      font-family: var(--body);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.85;
       color: var(--txt);
       outline: none;
       display: block;
     }
 
-    .out-ta::placeholder {
-      color: #c4c9d8;
+    #outTa::placeholder {
+      color: var(--txt3);
       font-style: italic;
-      font-size: 0.88rem;
-      line-height: 2;
+      font-size: 0.9rem;
+      line-height: 2.2;
     }
 
-    .interim-bar {
-      padding: 0.45rem 1rem;
-      font-size: 0.83rem;
-      font-style: italic;
-      color: var(--org);
-      border-top: 1px dashed var(--bdr-lt);
-      background: #fffdf8;
-      min-height: 34px;
+    /* Interim / live text */
+    #interimWrap {
+      padding: 0 1rem 0.5rem;
+      min-height: 0;
       transition: all .2s;
     }
 
-    .interim-bar:empty { display: none; }
-
-    /* ══════════════════════════
-       ACTIONS
-    ══════════════════════════ */
-    .acts {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 0.5rem;
+    #interimEl {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--yel);
+      line-height: 1.7;
+      opacity: 0.85;
     }
 
-    .ab {
+    #interimEl:empty { display: none; }
+
+    /* Typing cursor blink when recording */
+    .cursor-blink::after {
+      content: '▋';
+      color: var(--acc2);
+      animation: cur .7s step-end infinite;
+      font-style: normal;
+    }
+
+    @keyframes cur { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ══ MIC PANEL ══ */
+    .mic-panel {
+      background: var(--bg2);
+      border-top: 1px solid var(--bdr);
+      padding: 1rem 1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Waveform visualizer */
+    .wave-wrap {
+      width: 100%;
+      max-width: 360px;
+      height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.38rem;
-      padding: 0.65rem 0.3rem;
-      border-radius: 8px;
-      font-family: var(--fb);
-      font-size: 0.76rem;
-      font-weight: 600;
+      gap: 3px;
+    }
+
+    .wv {
+      width: 3px;
+      background: var(--acc);
+      border-radius: 3px;
+      height: 4px;
+      transition: height .05s ease;
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    .wv.center { background: var(--acc2); opacity: 1; }
+    .wv.side   { opacity: 0.4; }
+
+    /* Status */
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--txt3);
+      font-weight: 500;
+    }
+
+    .sdot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--txt3);
+      flex-shrink: 0;
+    }
+
+    .status-row.is-live { color: var(--red); }
+    .status-row.is-live .sdot { background: var(--red); animation: blink .7s step-end infinite; }
+    .status-row.is-ok   { color: var(--grn); }
+    .status-row.is-ok   .sdot { background: var(--grn); }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.1} }
+
+    /* MIC BUTTON */
+    .mic-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .mic-btn {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 2px solid var(--bdr2);
+      color: var(--txt2);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06);
+      transition: all .22s cubic-bezier(.34,1.56,.64,1);
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: var(--body);
+      overflow: visible;
+    }
+
+    .mic-btn::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      transition: all .3s;
+    }
+
+    .mic-btn:hover {
+      border-color: var(--acc);
+      color: var(--acc2);
+      background: rgba(124,108,255,.12);
+      transform: scale(1.06);
+      box-shadow: 0 4px 24px rgba(0,0,0,.4), 0 0 0 6px rgba(124,108,255,.1);
+    }
+
+    .mic-btn.is-rec {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(255,77,106,.4), 0 0 0 8px rgba(255,77,106,.1);
+      transform: scale(1.05);
+    }
+
+    /* Pulse rings when recording */
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid var(--red);
+      opacity: 0;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .is-rec .r1 { animation: rp 2s ease-out infinite 0s; }
+    .is-rec .r2 { animation: rp 2s ease-out infinite .4s; }
+    .is-rec .r3 { animation: rp 2s ease-out infinite .8s; }
+
+    @keyframes rp {
+      0%   { opacity:.5; transform:scale(.9); }
+      100% { opacity:0;  transform:scale(2.2); }
+    }
+
+    .mic-icon { width: 24px; height: 24px; display: block; flex-shrink: 0; }
+
+    .mic-lbl {
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    /* Side action buttons */
+    .side-btn {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--bdr);
+      background: var(--bg3);
+      color: var(--txt3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       transition: all .15s;
-      line-height: 1.2;
-      width: 100%;
-      border: 1.5px solid transparent;
+      outline: none;
+      font-size: 1.1rem;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .side-btn:hover { border-color: var(--bdr2); color: var(--txt); background: var(--surf); }
+    .side-btn:active { transform: scale(.93); }
+
+    /* ══ ACTION BAR ══ */
+    .action-bar {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 0;
+      border-top: 1px solid var(--bdr);
+      background: var(--bg2);
+    }
+
+    .act-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.75rem 0.3rem;
+      background: none;
+      border: none;
+      border-right: 1px solid var(--bdr);
+      color: var(--txt3);
+      cursor: pointer;
+      font-family: var(--body);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: all .15s;
       outline: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .ab:hover  { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,.09); }
-    .ab:active { transform: translateY(0); }
+    .act-btn:last-child { border-right: none; }
+    .act-btn:hover { background: rgba(255,255,255,.04); color: var(--txt2); }
+    .act-btn:active { background: rgba(255,255,255,.08); }
+    .act-btn .ico { font-size: 1.1rem; }
 
-    .ab-cp { background: var(--pur-lt); border-color: rgba(124,58,237,.18); color: var(--pur); }
-    .ab-cp:hover { background: #ede9fe; border-color: var(--pur); }
+    .act-btn.copy:hover  { color: var(--acc2); }
+    .act-btn.dl:hover    { color: #63d0ff; }
+    .act-btn.wc:hover    { color: var(--grn); }
+    .act-btn.clear:hover { color: var(--red); }
 
-    .ab-dl { background: var(--acc-lt); border-color: rgba(37,99,235,.18); color: var(--acc); }
-    .ab-dl:hover { background: var(--acc-ltr); border-color: var(--acc); }
-
-    .ab-wc { background: var(--grn-lt); border-color: rgba(22,163,74,.18); color: var(--grn); }
-    .ab-wc:hover { background: #dcfce7; border-color: var(--grn); }
-
-    .ab-cl { background: var(--red-lt); border-color: rgba(220,38,38,.18); color: var(--red); }
-    .ab-cl:hover { background: #fee2e2; border-color: var(--red); }
-
-
-    
-    /* ══════════════════════════
-       HOW TO USE
-    ══════════════════════════ */
-    .how-card {
-      background: var(--surf);
-      border: 1.5px solid var(--bdr);
-      border-radius: 12px;
-      padding: 1.1rem 1.15rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,.05);
-    }
-
-    .how-card h2 {
-      font-family: var(--fh);
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--txt);
-      margin-bottom: 0.85rem;
-      letter-spacing: -0.015em;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
-      gap: 0.7rem;
-    }
-
-    .step { display: flex; gap: 0.55rem; align-items: flex-start; }
-
-    .step-n {
-      width: 24px; height: 24px;
-      border-radius: 50%;
-      background: var(--acc);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .step-t { font-size: 0.78rem; color: var(--txt2); line-height: 1.5; }
-    .step-t strong { color: var(--txt); display: block; font-size: 0.8rem; margin-bottom: 0.1rem; }
-
-    /* ══════════════════════════
-       SEO SECTION
-    ══════════════════════════ */
-    .seo-sec {
-      background: var(--surf);
-      border: 1.5px solid var(--bdr);
-      border-radius: 12px;
-      padding: 1.4rem 1.25rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,.05);
-    }
-
-    .seo-sec h2 {
-      font-family: var(--fh);
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: var(--txt);
-      letter-spacing: -0.02em;
-      margin: 1.3rem 0 0.55rem;
-    }
-
-    .seo-sec h2:first-child { margin-top: 0; }
-
-    .seo-sec p {
-      font-size: 0.87rem;
-      color: var(--txt2);
-      line-height: 1.77;
-      margin-bottom: 0.7rem;
-    }
-
-    .seo-sec ul, .seo-sec ol {
-      margin: 0.4rem 0 0.8rem 1.2rem;
-    }
-
-    .seo-sec li {
-      font-size: 0.87rem;
-      color: var(--txt2);
-      line-height: 1.72;
-      margin-bottom: 0.28rem;
-    }
-
-    .seo-sec a { color: var(--acc); text-decoration: none; }
-    .seo-sec a:hover { text-decoration: underline; }
-
-    .feat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-      gap: 0.6rem;
-      margin-top: 0.7rem;
-    }
-
-    .fi {
-      background: var(--bg);
-      border: 1.5px solid var(--bdr-lt);
-      border-radius: 8px;
-      padding: 0.85rem 0.75rem;
-      text-align: center;
-      transition: border-color .14s;
-    }
-
-    .fi:hover { border-color: var(--acc); }
-    .fi-icon { font-size: 1.55rem; display: block; margin-bottom: 0.38rem; }
-    .fi-name { font-size: 0.8rem; font-weight: 700; color: var(--txt); display: block; }
-    .fi-desc { font-size: 0.7rem; color: var(--mut); margin-top: 0.18rem; line-height: 1.4; }
-
-    .tips-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
-      gap: 0.55rem;
-      margin-top: 0.7rem;
-    }
-
-    .tip {
-      background: var(--bg);
-      border: 1px solid var(--bdr-lt);
-      border-radius: 8px;
-      padding: 0.7rem 0.8rem;
-      font-size: 0.79rem;
-      color: var(--txt2);
-      line-height: 1.52;
-    }
-
-    .tip strong { color: var(--txt); display: block; font-size: 0.81rem; margin-bottom: 0.18rem; }
-
-    .faq-list { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.45rem; }
-
-    .faq-item {
-      border: 1.5px solid var(--bdr);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .faq-q {
-      padding: 0.8rem 1rem;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--txt);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-      user-select: none;
-      list-style: none;
-      transition: background .13s;
-    }
-
-    .faq-q::-webkit-details-marker { display: none; }
-    .faq-q:hover { background: var(--acc-lt); }
-    .faq-q::after { content:'+'; color:var(--acc); font-size:1.15rem; flex-shrink:0; margin-left:0.5rem; font-weight:400; }
-    details[open] > .faq-q::after { content:'−'; }
-    details[open] > .faq-q { background: var(--acc-lt); color: var(--acc); }
-
-    .faq-a {
-      padding: 0.75rem 1rem;
-      font-size: 0.85rem;
-      color: var(--txt2);
-      line-height: 1.7;
-      background: var(--surf);
-      border-top: 1px solid var(--bdr-lt);
-    }
-
-    /* ══════════════════════════
-       TOAST
-    ══════════════════════════ */
+    /* ══ TOAST ══ */
     .toast {
       position: fixed;
-      bottom: 1.25rem; left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #1a1f2e;
-      color: #fff;
-      font-family: var(--fb);
+      bottom: 5.5rem; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: var(--txt);
+      border: 1px solid rgba(255,255,255,.15);
+      font-family: var(--body);
       font-size: 0.78rem;
       font-weight: 600;
       padding: 0.55rem 1.4rem;
       border-radius: 100px;
-      box-shadow: 0 8px 32px rgba(0,0,0,.25);
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
       z-index: 9999;
       pointer-events: none;
       opacity: 0;
@@ -769,367 +566,462 @@ if (location.hostname.endsWith("pages.dev")) {
 
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* ══════════════════════════
-       FOOTER
-    ══════════════════════════ */
+    /* ══ SEO SECTION ══ */
+    .seo-wrap {
+      padding: 0 1rem 3rem;
+      border-top: 1px solid var(--bdr);
+      background: var(--bg2);
+    }
+
+    .seo-sec h2 {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--acc2);
+      letter-spacing: -0.02em;
+      margin: 2rem 0 0.6rem;
+    }
+
+    .seo-sec h2:first-child { margin-top: 1.5rem; }
+
+    .seo-sec p { font-size: 0.84rem; color: var(--txt2); line-height: 1.75; margin-bottom: 0.7rem; }
+    .seo-sec ul { margin: 0.4rem 0 0.8rem 1.1rem; }
+    .seo-sec li { font-size: 0.84rem; color: var(--txt2); line-height: 1.7; margin-bottom: 0.25rem; }
+    .seo-sec a { color: var(--acc2); text-decoration: none; }
+    .seo-sec a:hover { text-decoration: underline; }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px,1fr));
+      gap: 0.55rem;
+      margin-top: 0.7rem;
+    }
+
+    .how-step {
+      background: var(--bg3);
+      border: 1px solid var(--bdr);
+      border-radius: 10px;
+      padding: 0.85rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .sn {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(124,108,255,.2);
+      border: 1px solid rgba(124,108,255,.4);
+      color: var(--acc2);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .st { font-size: 0.77rem; color: var(--txt2); line-height: 1.5; }
+    .st strong { color: var(--txt); display: block; font-size: 0.79rem; margin-bottom: 0.1rem; }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px,1fr));
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .fi {
+      background: var(--bg3);
+      border: 1px solid var(--bdr);
+      border-radius: 10px;
+      padding: 0.8rem 0.7rem;
+      text-align: center;
+      transition: border-color .14s;
+    }
+
+    .fi:hover { border-color: rgba(124,108,255,.4); }
+    .fi-icon { font-size: 1.4rem; display: block; margin-bottom: 0.3rem; }
+    .fi-name { font-size: 0.78rem; font-weight: 700; color: var(--txt); display: block; }
+    .fi-desc { font-size: 0.67rem; color: var(--txt3); margin-top: 0.15rem; line-height: 1.4; }
+
+    .faq-list { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .faq-item {
+      border: 1px solid var(--bdr);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      padding: 0.75rem 1rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--txt);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg3);
+      user-select: none;
+      list-style: none;
+      transition: background .13s;
+    }
+
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-q:hover { background: var(--surf); }
+    .faq-q::after { content:'+'; color: var(--acc2); font-size:1.1rem; flex-shrink:0; margin-left:0.5rem; font-weight:400; }
+    details[open] > .faq-q::after { content:'−'; }
+    details[open] > .faq-q { color: var(--acc2); background: rgba(124,108,255,.08); }
+
+    .faq-a {
+      padding: 0.7rem 1rem;
+      font-size: 0.82rem;
+      color: var(--txt2);
+      line-height: 1.7;
+      background: var(--bg2);
+      border-top: 1px solid var(--bdr);
+    }
+
+    /* ══ FOOTER ══ */
     .site-footer {
-      background: #fff;
-      border-top: 1.5px solid var(--bdr);
-      padding: 1.4rem 1rem 1.1rem;
+      background: var(--bg);
+      border-top: 1px solid var(--bdr);
+      padding: 1.2rem 1rem;
     }
 
     .footer-links {
-      max-width: 820px;
-      margin: 0 auto 0.85rem;
+      max-width: 900px;
+      margin: 0 auto 0.75rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.22rem;
+      gap: 0.2rem;
       justify-content: center;
     }
 
     .footer-links a {
-      font-size: 0.75rem;
-      color: var(--mut);
+      font-size: 0.72rem;
+      color: var(--txt3);
       text-decoration: none;
-      padding: 0.25rem 0.6rem;
-      border-radius: 5px;
-      transition: color .13s, background .13s;
+      padding: 0.22rem 0.55rem;
+      border-radius: 4px;
+      transition: color .13s;
     }
 
-    .footer-links a:hover { color: var(--acc); background: var(--acc-lt); }
+    .footer-links a:hover { color: var(--acc2); }
 
     .footer-line {
       text-align: center;
-      font-size: 0.72rem;
-      color: var(--mut-lt);
+      font-size: 0.69rem;
+      color: var(--txt3);
+      font-family: var(--mono);
     }
 
-    /* ══════════════════════════
-       RESPONSIVE
-    ══════════════════════════ */
-    @media (max-width: 640px) {
-      .tool-wrap     { padding: 0.6rem 0.65rem 2rem; gap: 0.55rem; }
-      .hero          { padding: 0.85rem 1rem; }
-      .hero-title    { font-size: 1.2rem; }
-      .hero-sub      { font-size: 0.75rem; }
-      .mic-section   { padding: 0.85rem; gap: 0.75rem; }
-      .mic-wrap      { width: 76px; height: 76px; }
-      .mic-btn       { width: 68px; height: 68px; }
-      .mic-icon      { width: 22px; height: 22px; }
-      .r1 { width:78px;  height:78px; }
-      .r2 { width:98px;  height:98px; }
-      .r3 { width:120px; height:120px; }
-      .out-ta        { min-height: 150px; font-size:0.94rem; }
-      .acts          { grid-template-columns: 1fr 1fr; }
-      .steps         { grid-template-columns: 1fr; }
-      .nav-links     { display: none; }
-      .ta-stats      { gap: 0.28rem; }
-      .kbd-hint      { display: none; }
+    /* ══ DESKTOP LAYOUT ══ */
+    @media (min-width: 768px) {
+      .app-shell { min-height: calc(100dvh - 52px); }
+      #outTa { min-height: 320px; font-size: 1.05rem; }
+      .mic-btn { width: 84px; height: 84px; }
+      .mic-icon { width: 26px; height: 26px; }
     }
 
-    @media (max-width: 380px) {
-      .hero-title { font-size: 1.05rem; }
-      .ab { font-size: 0.7rem; padding: 0.55rem 0.2rem; }
+    @media (max-width: 480px) {
+      #outTa { font-size: 0.96rem; min-height: 180px; }
+      .mic-btn { width: 70px; height: 70px; }
+      .act-btn { font-size: 0.58rem; padding: 0.65rem 0.2rem; }
+    }
+
+    /* Glow when recording */
+    .rec-glow {
+      box-shadow: 0 0 0 0 transparent;
+      transition: box-shadow .3s;
+    }
+    .rec-glow.active {
+      box-shadow: 0 0 30px 4px rgba(255,77,106,.08);
     }
   </style>
 </head>
 <body>
 
-<!-- ═══ HEADER — single, no duplicate ═══ -->
+<!-- ═══ HEADER ═══ -->
 <header class="site-header">
   <nav class="nav-in">
-    <a href="/">Word Counter</a>/" class="nav-logo">Wordcnt<em>.</em></a>
-    <span class="nav-chip">🎤 Speech to Text</span>
- <div class="nav-links">
-  <a href="/">Word Counter</a>
-  <a href="/tools.html">All Tools</a>
-  <a href="/voice-to-text.html" class="active">Voice to Text</a>
-  <a href="/character-counter.html">Character Counter</a>
-  <a href="/essay-word-count.html">Essay</a>
-  <a href="/upsc-answer-word-limit.html">UPSC</a>
-</div>
+    <a href="/" class="nav-logo">Wordcnt<em>.</em></a>
+    <span class="nav-badge">🎤 Live</span>
+    <div class="nav-links">
+      <a href="/">Word Counter</a>
+      <a href="/tools.html">All Tools</a>
+      <a href="/voice-to-text.html" class="active">Voice to Text</a>
+      <a href="/character-counter.html">Character Counter</a>
+      <a href="/essay-word-count.html">Essay</a>
+      <a href="/upsc-answer-word-limit.html">UPSC</a>
+    </div>
   </nav>
 </header>
 
-<!-- ═══ TOOL ═══ -->
 <main>
-<div class="tool-wrap">
+<div class="page">
+<div class="app-shell" id="appShell">
 
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-inner">
-      <div class="hero-row">
-        <div>
-          <h1 class="hero-title">Voice to Text Online<br><span>Free Speech Recognition</span></h1>
-          <p class="hero-sub">Hindi, English &amp; 99+ languages — instant, accurate, private.</p>
-        </div>
-        <div class="hero-badges">
-          <span class="hbadge">✓ Free</span>
-          <span class="hbadge">✓ No Login</span>
-          <span class="hbadge">✓ 99 Langs</span>
-          <span class="hbadge">✓ Private</span>
-        </div>
-      </div>
-    </div>
+  <!-- ═══ LANG BAR ═══ -->
+  <div class="lang-bar">
+    <span class="lang-lbl">Lang</span>
+    <button class="lp on" data-lang="hi-IN"  onclick="selLang(this)">🇮🇳 Hindi</button>
+    <button class="lp"    data-lang="en-IN"  onclick="selLang(this)">English (IN)</button>
+    <button class="lp"    data-lang="en-US"  onclick="selLang(this)">English (US)</button>
+    <button class="lp"    data-lang="mr-IN"  onclick="selLang(this)">मराठी</button>
+    <button class="lp"    data-lang="gu-IN"  onclick="selLang(this)">ગુજરાતી</button>
+    <button class="lp"    data-lang="bn-IN"  onclick="selLang(this)">বাংলা</button>
+    <button class="lp"    data-lang="ta-IN"  onclick="selLang(this)">தமிழ்</button>
+    <button class="lp"    data-lang="te-IN"  onclick="selLang(this)">తెలుగు</button>
+    <button class="lp"    data-lang="pa-IN"  onclick="selLang(this)">ਪੰਜਾਬੀ</button>
+    <button class="lp"    data-lang="kn-IN"  onclick="selLang(this)">ಕನ್ನಡ</button>
+    <button class="lp"    data-lang="ml-IN"  onclick="selLang(this)">മലയാളം</button>
+    <button class="lp"    data-lang="ur-PK"  onclick="selLang(this)">اردو</button>
   </div>
 
-  <!-- TOOL CARD -->
-  <div class="tool-card">
+  <!-- ═══ TRANSCRIPT ZONE ═══ -->
+  <div class="transcript-zone rec-glow" id="tZone">
 
-    <!-- Language -->
-    <div class="lang-row">
-      <span class="lang-lbl">Language / भाषा चुनें</span>
-      <div class="lang-pills">
-        <button class="lp on" data-lang="hi-IN" onclick="selLang(this)">🇮🇳 Hindi</button>
-        <button class="lp" data-lang="en-IN"  onclick="selLang(this)">English (IN)</button>
-        <button class="lp" data-lang="en-US"  onclick="selLang(this)">English (US)</button>
-        <button class="lp" data-lang="mr-IN"  onclick="selLang(this)">मराठी</button>
-        <button class="lp" data-lang="gu-IN"  onclick="selLang(this)">ગુજરાતી</button>
-        <button class="lp" data-lang="bn-IN"  onclick="selLang(this)">বাংলা</button>
-        <button class="lp" data-lang="ta-IN"  onclick="selLang(this)">தமிழ்</button>
-        <button class="lp" data-lang="te-IN"  onclick="selLang(this)">తెలుగు</button>
-        <button class="lp" data-lang="pa-IN"  onclick="selLang(this)">ਪੰਜਾਬੀ</button>
-        <button class="lp" data-lang="kn-IN"  onclick="selLang(this)">ಕನ್ನಡ</button>
-        <button class="lp" data-lang="ml-IN"  onclick="selLang(this)">മലയാളം</button>
-        <button class="lp" data-lang="ur-PK"  onclick="selLang(this)">اردو</button>
+    <!-- Stats bar -->
+    <div class="stats-bar">
+      <div class="stats-left">
+        <div class="stat-item"><strong id="wcEl">0</strong> words</div>
+        <div class="stat-sep"></div>
+        <div class="stat-item"><strong id="ccEl">0</strong> chars</div>
+        <div class="stat-sep"></div>
+        <div class="stat-item"><strong id="rtEl">0</strong> min</div>
       </div>
-    </div>
-
-    <!-- MIC -->
-    <div class="mic-section">
-      <div class="mic-wrap" id="micWrap">
-        <div class="ring r1"></div>
-        <div class="ring r2"></div>
-        <div class="ring r3"></div>
-        <button class="mic-btn" id="micBtn" onclick="toggleRec()" aria-label="Toggle voice recording">
-          <svg class="mic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/>
-            <path d="M5 10C5 14.418 8.134 18 12 18C15.866 18 19 14.418 19 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-          <span class="mic-lbl" id="micLbl">Start</span>
-        </button>
-      </div>
-
-      <div class="mic-info">
-        <div class="status-pill" id="stp">
-          <span class="sdot" id="sdot"></span>
-          <span id="sTxt">Click mic and start speaking</span>
-        </div>
-        <div class="vol" id="vol">
-          <div class="vb" style="height:4px"></div>
-          <div class="vb" style="height:9px"></div>
-          <div class="vb" style="height:16px"></div>
-          <div class="vb" style="height:20px"></div>
-          <div class="vb" style="height:13px"></div>
-          <div class="vb" style="height:7px"></div>
-          <div class="vb" style="height:15px"></div>
-          <div class="vb" style="height:18px"></div>
-          <div class="vb" style="height:10px"></div>
-          <div class="vb" style="height:5px"></div>
-        </div>
-        <p class="kbd-hint">
-          <kbd>Space</kbd> start/stop &nbsp;·&nbsp; <kbd>Esc</kbd> stop
-        </p>
-      </div>
+      <button class="undo-btn" onclick="doUndo()" title="Undo (Ctrl+Z)">↩</button>
     </div>
 
     <!-- Textarea -->
-    <div class="ta-head">
-      <div class="ta-stats">
-        <span class="sc"><strong id="wcEl">0</strong>&nbsp;words</span>
-        <span class="sep-dot">·</span>
-        <span class="sc"><strong id="ccEl">0</strong>&nbsp;chars</span>
-        <span class="sep-dot">·</span>
-        <span class="sc" style="font-size:.7rem;color:var(--mut)" id="rtEl">0 min read</span>
+    <div class="transcript-wrap">
+      <textarea id="outTa"
+        placeholder="आपकी आवाज़ यहाँ दिखेगी…&#10;&#10;  ·  ऊपर से भाषा चुनें&#10;  ·  नीचे mic बटन दबाएं&#10;  ·  बोलना शुरू करें"
+        spellcheck="true"
+        aria-label="Voice to text output"
+      ></textarea>
+      <div id="interimWrap">
+        <span id="interimEl"></span>
       </div>
-      <button class="undo-btn" onclick="doUndo()" title="Undo">↩</button>
     </div>
 
-    <textarea id="outTa" class="out-ta"
-      placeholder="Your speech will appear here…&#10;&#10;• Select language above&#10;• Click mic to start&#10;• Speak clearly — text appears instantly"
-      spellcheck="true"
-      aria-label="Voice to text output"
-    ></textarea>
-
-    <div id="interim" class="interim-bar" aria-live="polite"></div>
-
-  </div><!-- /tool-card -->
-
-  <!-- Actions -->
-  <div class="acts">
-    <button class="ab ab-cp" onclick="doCopy()">📋 Copy</button>
-    <button class="ab ab-dl" onclick="doDL()">⬇ Download</button>
-    <button class="ab ab-wc" onclick="doWC()">🔢 Word Count</button>
-    <button class="ab ab-cl" onclick="doClear()">🗑 Clear</button>
   </div>
 
-  <!-- How to use -->
-  <div class="how-card">
-    <h2>How to Use Voice to Text</h2>
-    <div class="steps">
-      <div class="step"><span class="step-n">1</span><div class="step-t"><strong>Choose Language</strong>Select Hindi, English or any language above.</div></div>
-      <div class="step"><span class="step-n">2</span><div class="step-t"><strong>Click Mic</strong>Tap the microphone button to start recording.</div></div>
-      <div class="step"><span class="step-n">3</span><div class="step-t"><strong>Speak Clearly</strong>Speak naturally — text appears in real time.</div></div>
-      <div class="step"><span class="step-n">4</span><div class="step-t"><strong>Copy or Save</strong>Use buttons below to copy or download your text.</div></div>
-    </div>
-  </div>
+  <!-- ═══ MIC PANEL ═══ -->
+  <div class="mic-panel">
 
-  <!-- SEO -->
-  <div class="seo-sec">
-
-    <h2>Voice to Text Online – Free Speech Recognition Tool</h2>
-    <p>Voice to text technology converts spoken words into written text using advanced speech recognition. Instead of typing on a keyboard, simply speak into your microphone and this tool instantly converts your speech into accurate, readable text. The Wordcnt voice-to-text tool works directly in your browser — no installation, no login, no audio sent to external servers.</p>
-
-    <h2>Key Features</h2>
-    <div class="feat-grid">
-      <div class="fi"><span class="fi-icon">🌐</span><span class="fi-name">99+ Languages</span><p class="fi-desc">Hindi, English, Marathi, Tamil & more</p></div>
-      <div class="fi"><span class="fi-icon">⚡</span><span class="fi-name">Real-Time</span><p class="fi-desc">Instant speech to text as you speak</p></div>
-      <div class="fi"><span class="fi-icon">🔒</span><span class="fi-name">100% Private</span><p class="fi-desc">No audio stored or sent anywhere</p></div>
-      <div class="fi"><span class="fi-icon">📱</span><span class="fi-name">Mobile Ready</span><p class="fi-desc">Works on phones, tablets, desktops</p></div>
-      <div class="fi"><span class="fi-icon">🆓</span><span class="fi-name">Free Forever</span><p class="fi-desc">No subscription, no hidden charges</p></div>
-      <div class="fi"><span class="fi-icon">🎯</span><span class="fi-name">High Accuracy</span><p class="fi-desc">Browser's native AI speech engine</p></div>
+    <!-- Live waveform -->
+    <div class="wave-wrap" id="waveWrap">
+      <!-- bars injected by JS -->
     </div>
 
-    <h2>Hindi Voice Typing – हिंदी वॉयस टाइपिंग</h2>
-    <p>Typing Hindi on a keyboard can be slow and complicated. Voice typing makes it simple — select Hindi, click the mic, and speak naturally. Your words appear instantly in Devanagari script. Perfect for students, bloggers, teachers, journalists and anyone creating Hindi content. This tool also supports <strong>Hinglish</strong> (mixed Hindi-English) speech.</p>
-
-    <h2>Tips for Better Speech Recognition</h2>
-    <div class="tips-grid">
-      <div class="tip"><strong>🎙 Good Microphone</strong>A headset or earphone mic gives cleaner audio.</div>
-      <div class="tip"><strong>🤫 Reduce Noise</strong>Quiet environments improve accuracy significantly.</div>
-      <div class="tip"><strong>🗣 Steady Pace</strong>Not too fast, not too slow. Natural speed is best.</div>
-      <div class="tip"><strong>⏸ Short Pauses</strong>Pause between sentences for better detection.</div>
-      <div class="tip"><strong>🌐 Use Chrome</strong>Chrome has the best Web Speech API support.</div>
-      <div class="tip"><strong>💡 Punctuation</strong>Say "comma" or "full stop" to add punctuation.</div>
+    <!-- Status -->
+    <div class="status-row" id="statusRow">
+      <span class="sdot" id="sdot"></span>
+      <span id="sTxt">Mic button tap karein aur bolna shuru karein</span>
     </div>
 
-    <h2>Who Should Use This Tool?</h2>
-    <ul>
-      <li><strong>Students</strong> – Take lecture notes hands-free, dictate assignments</li>
-      <li><strong>Bloggers &amp; Writers</strong> – Draft articles faster by speaking ideas</li>
-      <li><strong>Journalists</strong> – Transcribe interviews and field recordings instantly</li>
-      <li><strong>Teachers</strong> – Create lesson content and worksheets quickly</li>
-      <li><strong>Accessibility Users</strong> – Type without keyboard using your voice</li>
-      <li><strong>UPSC Aspirants</strong> – Practice answer writing by speaking first</li>
-    </ul>
+    <!-- Controls row -->
+    <div class="mic-row">
+      <!-- Clear side btn -->
+      <button class="side-btn" onclick="doClear()" title="Clear all" aria-label="Clear">
+        🗑
+      </button>
 
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq-list">
+      <!-- Main MIC button -->
+      <button class="mic-btn" id="micBtn" onclick="toggleRec()" aria-label="Toggle voice recording">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <svg class="mic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/>
+          <path d="M5 10C5 14.418 8.134 18 12 18C15.866 18 19 14.418 19 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="12" y1="18" x2="12" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="8" y1="22" x2="16" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="mic-lbl" id="micLbl">Start</span>
+      </button>
 
-      <details class="faq-item">
-        <summary class="faq-q">Is this voice to text tool completely free?</summary>
-        <div class="faq-a">Yes. Wordcnt voice to text is 100% free. No subscription, no login, no credit card needed.</div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">Does it support Hindi voice typing?</summary>
-        <div class="faq-a">Yes. Select Hindi from the language selector and speak — Devanagari text appears instantly in real time.</div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">Which browser should I use?</summary>
-        <div class="faq-a">Google Chrome works best on both desktop and Android. It has the best Web Speech API support.</div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">Is my voice data private?</summary>
-        <div class="faq-a">Yes. Audio is processed by your browser's built-in engine. Wordcnt does not receive, store or transmit any audio.</div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">Can I use it on mobile?</summary>
-        <div class="faq-a">Yes. Fully optimised for mobile. Open in Chrome on Android or iPhone and tap the mic to start.</div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-q">Can I edit the transcribed text?</summary>
-        <div class="faq-a">Yes. The output is a fully editable text area — click anywhere to correct or add text.</div>
-      </details>
-
+      <!-- Copy side btn -->
+      <button class="side-btn" onclick="doCopy()" title="Copy text" aria-label="Copy">
+        📋
+      </button>
     </div>
 
-    <h2>Related Tools</h2>
-    <p>After converting speech to text, analyze it with:
-      <a href="/">Word Counter</a>,
-      <a href="https://wordcnt.com/character-counter.html">Character Counter</a>,
-      <a href="/ssc-answer-word-limit.html">SSC Word Limit Guide</a>,
-      <a href="https://wordcnt.com/essay-word-count.html">Essay Word Count</a>,
-      <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>,
-<a href="/hi/hindi-word-counter.html">Hindi Word Counter</a>
-      
+    <p style="font-size:.62rem;color:var(--txt3);letter-spacing:.04em;">
+      <span id="kbdHint"><kbd style="background:var(--bg3);border:1px solid var(--bdr2);border-radius:3px;padding:.06rem .3rem;font-family:var(--mono);font-size:.6rem;color:var(--txt2);">Space</kbd> start/stop &nbsp;·&nbsp; <kbd style="background:var(--bg3);border:1px solid var(--bdr2);border-radius:3px;padding:.06rem .3rem;font-family:var(--mono);font-size:.6rem;color:var(--txt2);">Esc</kbd> stop</span>
     </p>
 
   </div>
 
-</div>
+  <!-- ═══ ACTION BAR ═══ -->
+  <div class="action-bar">
+    <button class="act-btn copy" onclick="doCopy()">
+      <span class="ico">📋</span>Copy
+    </button>
+    <button class="act-btn dl" onclick="doDL()">
+      <span class="ico">⬇</span>Download
+    </button>
+    <button class="act-btn wc" onclick="doWC()">
+      <span class="ico">🔢</span>Word Count
+    </button>
+    <button class="act-btn clear" onclick="doClear()">
+      <span class="ico">🗑</span>Clear
+    </button>
+  </div>
+
+  <!-- ═══ SEO / INFO ═══ -->
+  <div class="seo-wrap">
+  <div class="seo-sec">
+
+    <h2>// How to Use</h2>
+    <div class="how-grid">
+      <div class="how-step"><span class="sn">1</span><div class="st"><strong>Choose Language</strong>Hindi, English ya koi bhi language select karein.</div></div>
+      <div class="how-step"><span class="sn">2</span><div class="st"><strong>Tap Mic</strong>Neeche mic button dabayein — recording shuru hogi.</div></div>
+      <div class="how-step"><span class="sn">3</span><div class="st"><strong>Bolein</strong>Naturally bolein — text turant aata rahega.</div></div>
+      <div class="how-step"><span class="sn">4</span><div class="st"><strong>Copy / Save</strong>Copy ya Download button se text lein.</div></div>
+    </div>
+
+    <h2>// Key Features</h2>
+    <div class="feat-grid">
+      <div class="fi"><span class="fi-icon">🌐</span><span class="fi-name">99+ Languages</span><p class="fi-desc">Hindi, English, Marathi, Tamil & more</p></div>
+      <div class="fi"><span class="fi-icon">⚡</span><span class="fi-name">Real-Time</span><p class="fi-desc">Instant speech-to-text as you speak</p></div>
+      <div class="fi"><span class="fi-icon">🔒</span><span class="fi-name">100% Private</span><p class="fi-desc">No audio stored or sent anywhere</p></div>
+      <div class="fi"><span class="fi-icon">📱</span><span class="fi-name">App-Like</span><p class="fi-desc">Works on phone just like an app</p></div>
+      <div class="fi"><span class="fi-icon">🆓</span><span class="fi-name">Free Forever</span><p class="fi-desc">No subscription, no hidden charges</p></div>
+      <div class="fi"><span class="fi-icon">🎯</span><span class="fi-name">High Accuracy</span><p class="fi-desc">Browser native AI speech engine</p></div>
+    </div>
+
+    <h2>// Voice to Text Online — Free Speech Recognition</h2>
+    <p>Voice to text technology converts spoken words into written text using advanced speech recognition. Instead of typing, simply speak into your microphone and this tool instantly converts your speech into accurate, readable text. Works directly in Chrome browser — no installation, no login, no audio sent to external servers.</p>
+
+    <h2>// Hindi Voice Typing — हिंदी वॉयस टाइपिंग</h2>
+    <p>Hindi keyboard par typing slow aur mushkil hoti hai. Voice typing se aasaan ho jaata hai — Hindi select karein, mic dabayein, naturally bolein. Aapke words Devanagari script mein turant aate hain. Students, bloggers, teachers, journalists — sabke liye perfect. Hinglish (mixed Hindi-English) speech bhi support karta hai.</p>
+
+    <h2>// FAQ</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-q">Kya yeh tool bilkul free hai?</summary>
+        <div class="faq-a">Haan. Wordcnt voice to text 100% free hai. Koi subscription, login, ya credit card nahi chahiye.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Hindi voice typing support karta hai?</summary>
+        <div class="faq-a">Haan. Hindi select karein aur bolein — Devanagari text real-time mein aata hai.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Kaunsa browser use karein?</summary>
+        <div class="faq-a">Google Chrome desktop aur Android pe sabse achha kaam karta hai. Web Speech API ke liye Chrome best hai.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Kya meri voice private hai?</summary>
+        <div class="faq-a">Haan. Audio browser ke built-in engine se process hoti hai. Wordcnt ko koi audio nahi milti.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Mobile pe use kar sakte hain?</summary>
+        <div class="faq-a">Haan, fully optimised hai mobile ke liye. Chrome on Android ya iPhone mein kholo aur mic tap karo.</div>
+      </details>
+    </div>
+
+    <h2>// Related Tools</h2>
+    <p>Speech-to-text ke baad text analyze karein:
+      <a href="/">Word Counter</a> ·
+      <a href="/character-counter.html">Character Counter</a> ·
+      <a href="/essay-word-count.html">Essay Word Count</a> ·
+      <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a> ·
+      <a href="/hi/hindi-word-counter.html">Hindi Word Counter</a>
+    </p>
+
+  </div>
+  </div>
+
+</div><!-- /app-shell -->
+</div><!-- /page -->
 </main>
 
 <!-- ═══ FOOTER ═══ -->
 <footer class="site-footer">
   <div class="footer-links">
-  <a href="/">Word Counter</a>
-  <a href="/voice-to-text.html">Voice to Text</a>
-  <a href="/tools.html">All Tools</a>
-  <a href="/character-counter.html">Character Counter</a>
-  <a href="/essay-word-count.html">Essay</a>
-  <a href="/upsc-answer-word-limit.html">UPSC</a>
-  <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
-  <a href="/about-us.html">About</a>
-  <a href="/privacy.html">Privacy</a>
-  <a href="/contact.html">Contact</a>
-</div>
-  <p class="footer-line">
-  © <span id="yearEl"></span> Wordcnt.com · Free Voice to Text, Word Counter & Writing Tools
-</p>
+    <a href="/">Word Counter</a>
+    <a href="/voice-to-text.html">Voice to Text</a>
+    <a href="/tools.html">All Tools</a>
+    <a href="/character-counter.html">Character Counter</a>
+    <a href="/essay-word-count.html">Essay</a>
+    <a href="/upsc-answer-word-limit.html">UPSC</a>
+    <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
+    <a href="/about-us.html">About</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/contact.html">Contact</a>
+  </div>
+  <p class="footer-line">© <span id="yearEl"></span> Wordcnt.com · Free Voice to Text &amp; Writing Tools</p>
 </footer>
 
 <div class="toast" id="toastEl"></div>
 
 <!-- ═══════════════════════════════════
-     VOICE ENGINE — Continuous + Accurate
+     VOICE ENGINE — High Accuracy, Noise Tolerant
+     Techniques used:
+     - maxAlternatives: 5 (pick highest confidence)
+     - Auto-restart: immediate (<100ms) to never miss words
+     - Silence detection: 10s timeout (generous for thinking gaps)
+     - Smart space insertion (prevents double spaces)
+     - AudioContext for real waveform data
 ═══════════════════════════════════ -->
 <script>
-(function() {
+(function () {
   'use strict';
 
-  /* ── DOM refs ── */
-  const outTa     = document.getElementById('outTa');
-  const interimEl = document.getElementById('interim');
-  const wcEl      = document.getElementById('wcEl');
-  const ccEl      = document.getElementById('ccEl');
-  const rtEl      = document.getElementById('rtEl');
-  const stp       = document.getElementById('stp');
-  const sTxt      = document.getElementById('sTxt');
-  const micBtn    = document.getElementById('micBtn');
-  const micLbl    = document.getElementById('micLbl');
-  const micWrap   = document.getElementById('micWrap');
-  const volEl     = document.getElementById('vol');
-  const toastEl   = document.getElementById('toastEl');
-  const vbs       = volEl.querySelectorAll('.vb');
+  /* ── DOM ── */
+  const outTa      = document.getElementById('outTa');
+  const interimEl  = document.getElementById('interimEl');
+  const wcEl       = document.getElementById('wcEl');
+  const ccEl       = document.getElementById('ccEl');
+  const rtEl       = document.getElementById('rtEl');
+  const statusRow  = document.getElementById('statusRow');
+  const sTxt       = document.getElementById('sTxt');
+  const micBtn     = document.getElementById('micBtn');
+  const micLbl     = document.getElementById('micLbl');
+  const tZone      = document.getElementById('tZone');
+  const waveWrap   = document.getElementById('waveWrap');
+  const toastEl    = document.getElementById('toastEl');
 
   document.getElementById('yearEl').textContent = new Date().getFullYear();
 
+  /* ── Build waveform bars ── */
+  const BAR_COUNT = 40;
+  const bars = [];
+  for (let i = 0; i < BAR_COUNT; i++) {
+    const b = document.createElement('div');
+    b.className = 'wv' + (Math.abs(i - BAR_COUNT/2) < 5 ? ' center' : Math.abs(i - BAR_COUNT/2) > 15 ? ' side' : '');
+    waveWrap.appendChild(b);
+    bars.push(b);
+  }
+
   /* ── State ── */
-  let SR          = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let rec         = null;
-  let isOn        = false;
-  let lang        = 'hi-IN';
-  let finalTxt    = '';
-  let undoStk     = [];
-  let volTmr      = null;
-  let restartTmr  = null;
-  let toastTmr    = null;
-  let silenceTmr  = null;
+  const SR      = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec       = null;
+  let isOn      = false;
+  let lang      = 'hi-IN';
+  let finalTxt  = '';
+  let undoStk   = [];
+  let toastTmr  = null;
+  let restartTmr = null;
+  let silenceTmr = null;
+  let waveAF    = null;
+
+  /* AudioContext for real waveform (desktop Chrome) */
+  let audioCtx  = null;
+  let analyser  = null;
+  let dataArr   = null;
+  let micStream = null;
 
   /* ── Language ── */
-  window.selLang = function(el) {
+  window.selLang = function (el) {
     document.querySelectorAll('.lp').forEach(b => b.classList.remove('on'));
     el.classList.add('on');
     lang = el.dataset.lang;
     if (rec) rec.lang = lang;
-    toast('Language: ' + el.textContent.trim());
+    showToast('Language: ' + el.textContent.trim());
   };
 
   /* ── Stats ── */
@@ -1139,28 +1031,66 @@ if (location.hostname.endsWith("pages.dev")) {
     const c = outTa.value.length;
     wcEl.textContent = w;
     ccEl.textContent = c;
-    rtEl.textContent = (w ? Math.ceil(w / 200) : 0) + ' min read';
+    rtEl.textContent = (w ? Math.ceil(w / 200) : 0);
   }
-
   outTa.addEventListener('input', updStats);
 
-  /* ── Volume animation ── */
-  function animVol() {
-    vbs.forEach(vb => {
-      vb.style.height = (Math.floor(Math.random() * 18) + 3) + 'px';
-    });
-    volTmr = setTimeout(animVol, 90);
+  /* ── Waveform animation ── */
+  function startWave() {
+    if (analyser && dataArr) {
+      /* Real audio data */
+      function draw() {
+        waveAF = requestAnimationFrame(draw);
+        analyser.getByteFrequencyData(dataArr);
+        const step = Math.floor(dataArr.length / BAR_COUNT);
+        bars.forEach((b, i) => {
+          const raw = dataArr[i * step] || 0;
+          const h = Math.max(3, Math.floor((raw / 255) * 40));
+          b.style.height = h + 'px';
+          b.style.opacity = raw > 10 ? '0.85' : '0.25';
+        });
+      }
+      draw();
+    } else {
+      /* Simulated bars */
+      function fakeWave() {
+        waveAF = requestAnimationFrame(fakeWave);
+        bars.forEach((b, i) => {
+          const center = Math.abs(i - BAR_COUNT/2);
+          const base = Math.max(3, 20 - center);
+          const h = base + Math.floor(Math.random() * 14);
+          b.style.height = h + 'px';
+        });
+      }
+      fakeWave();
+    }
   }
 
-  function stopVol() {
-    clearTimeout(volTmr);
-    vbs.forEach(vb => vb.style.height = '3px');
-    volEl.classList.remove('show');
+  function stopWave() {
+    if (waveAF) { cancelAnimationFrame(waveAF); waveAF = null; }
+    bars.forEach(b => { b.style.height = '3px'; b.style.opacity = ''; });
+  }
+
+  /* ── Try to get real audio for waveform ── */
+  async function initAudio() {
+    if (audioCtx) return;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micStream = stream;
+      audioCtx  = new (window.AudioContext || window.webkitAudioContext)();
+      analyser  = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      dataArr   = new Uint8Array(analyser.frequencyBinCount);
+      const src = audioCtx.createMediaStreamSource(stream);
+      src.connect(analyser);
+    } catch(e) {
+      /* Mic permission denied — will still work for speech, just no real waveform */
+    }
   }
 
   /* ── Status ── */
   function setStatus(cls, msg) {
-    stp.className = 'status-pill ' + cls;
+    statusRow.className = 'status-row ' + cls;
     sTxt.textContent = msg;
   }
 
@@ -1169,24 +1099,23 @@ if (location.hostname.endsWith("pages.dev")) {
     if (!SR) return null;
     const r = new SR();
 
-    /*
-      KEY SETTINGS for continuous, accurate, noise-tolerant recognition:
-      - continuous: true → keeps recording without stopping
-      - interimResults: true → shows live partial results
-      - maxAlternatives: 3 → pick best result from multiple options
+    /* ACCURACY SETTINGS:
+       - maxAlternatives: 5  → picks highest-confidence word from 5 options
+       - continuous: true    → never stops mid-sentence
+       - interimResults: true → shows live text as you speak
     */
     r.continuous      = true;
     r.interimResults  = true;
-    r.maxAlternatives = 3;
+    r.maxAlternatives = 5;
     r.lang            = lang;
 
     r.onstart = function () {
-      setStatus('is-live', '🔴 Recording… speak now');
+      setStatus('is-live', '🔴 Recording… bolo ab');
       micBtn.classList.add('is-rec');
-      micWrap.classList.add('is-rec');
       micLbl.textContent = 'Stop';
-      volEl.classList.add('show');
-      animVol();
+      tZone.classList.add('active');
+      interimEl.classList.add('cursor-blink');
+      startWave();
       clearTimeout(silenceTmr);
     };
 
@@ -1197,14 +1126,12 @@ if (location.hostname.endsWith("pages.dev")) {
       let addFinal = '';
 
       for (let i = e.resultIndex; i < e.results.length; i++) {
-        /* Pick highest confidence alternative */
-        let best = e.results[i][0].transcript;
+        /* Pick alternative with highest confidence */
+        let best     = e.results[i][0].transcript;
         let bestConf = e.results[i][0].confidence || 0;
         for (let j = 1; j < e.results[i].length; j++) {
-          if ((e.results[i][j].confidence || 0) > bestConf) {
-            bestConf = e.results[i][j].confidence;
-            best     = e.results[i][j].transcript;
-          }
+          const conf = e.results[i][j].confidence || 0;
+          if (conf > bestConf) { bestConf = conf; best = e.results[i][j].transcript; }
         }
 
         if (e.results[i].isFinal) {
@@ -1216,56 +1143,47 @@ if (location.hostname.endsWith("pages.dev")) {
 
       if (addFinal) {
         undoStk.push(finalTxt);
-        if (undoStk.length > 60) undoStk.shift();
+        if (undoStk.length > 80) undoStk.shift();
 
-        /* Smart space: add space if needed between words */
-        if (finalTxt && !finalTxt.endsWith(' ') && !finalTxt.endsWith('\n')) {
-          const last = finalTxt.slice(-1);
-          const isPunct = /[।.!?,;:'")\]]/u.test(last);
-          if (!isPunct) finalTxt += ' ';
+        /* Smart space: add space between words unless last char is punctuation/newline */
+        if (finalTxt && !/[\s।.!?,;:'")\]\n]$/.test(finalTxt)) {
+          finalTxt += ' ';
         }
-
-        finalTxt += addFinal.trim();
-        outTa.value = finalTxt;
+        finalTxt    += addFinal.trim();
+        outTa.value  = finalTxt;
         updStats();
         outTa.scrollTop = outTa.scrollHeight;
       }
 
       interimEl.textContent = interim;
 
-      /* Auto-restart after 8s of silence */
+      /* Silence timeout: 10 seconds generous for thinking gaps */
       silenceTmr = setTimeout(function () {
-        if (isOn) {
-          try { r.stop(); } catch(ex) {}
-        }
-      }, 8000);
+        if (isOn) try { r.stop(); } catch(ex) {}
+      }, 10000);
     };
 
     r.onerror = function (e) {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
-        toast('⚠ Microphone permission denied');
-        setStatus('', 'Allow mic permission and reload');
-        stop_rec();
-        return;
+        showToast('⚠ Microphone permission deny hua');
+        setStatus('', 'Mic permission allow karein aur reload karein');
+        stop_rec(); return;
       }
       if (e.error === 'network') {
-        setStatus('', 'Network error — retrying…');
-        return;
+        setStatus('', 'Network error — retry ho raha hai…'); return;
       }
-      /* For no-speech / aborted — just let onend restart */
+      /* no-speech / aborted: let onend restart */
     };
 
     r.onend = function () {
       clearTimeout(silenceTmr);
       interimEl.textContent = '';
       if (isOn) {
-        /* Restart immediately for continuous operation */
+        /* Immediate restart — <100ms gap so no words are missed */
         clearTimeout(restartTmr);
         restartTmr = setTimeout(function () {
-          if (isOn && rec) {
-            try { rec.start(); } catch(ex) {}
-          }
-        }, 120);
+          if (isOn && rec) try { rec.start(); } catch(ex) {}
+        }, 80);
       } else {
         ui_stopped();
       }
@@ -1277,7 +1195,7 @@ if (location.hostname.endsWith("pages.dev")) {
   /* ── Toggle ── */
   window.toggleRec = function () {
     if (!SR) {
-      toast('⚠ Please use Google Chrome browser');
+      showToast('⚠ Sirf Google Chrome browser use karein');
       setStatus('', 'Chrome browser required');
       return;
     }
@@ -1285,7 +1203,8 @@ if (location.hostname.endsWith("pages.dev")) {
     else stop_rec();
   };
 
-  function start_rec() {
+  async function start_rec() {
+    await initAudio();
     isOn = true;
     if (!rec) rec = buildRec();
     else rec.lang = lang;
@@ -1296,57 +1215,57 @@ if (location.hostname.endsWith("pages.dev")) {
     isOn = false;
     clearTimeout(restartTmr);
     clearTimeout(silenceTmr);
-    if (rec) {
-      try { rec.stop(); } catch(ex) {}
-    }
+    if (rec) try { rec.stop(); } catch(ex) {}
     ui_stopped();
   }
 
   function ui_stopped() {
     micBtn.classList.remove('is-rec');
-    micWrap.classList.remove('is-rec');
     micLbl.textContent = 'Start';
+    tZone.classList.remove('active');
     interimEl.textContent = '';
-    stopVol();
+    interimEl.classList.remove('cursor-blink');
+    stopWave();
     setStatus(
       outTa.value.trim() ? 'is-ok' : '',
-      outTa.value.trim() ? '✓ Done — text is ready' : 'Click mic and start speaking'
+      outTa.value.trim() ? '✓ Done — text ready hai' : 'Mic button tap karein aur bolna shuru karein'
     );
   }
 
   /* ── Keyboard shortcuts ── */
   document.addEventListener('keydown', function (e) {
     if (e.code === 'Space' && document.activeElement !== outTa) {
-      e.preventDefault();
-      window.toggleRec();
+      e.preventDefault(); window.toggleRec();
     }
     if (e.code === 'Escape' && isOn) stop_rec();
+    if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') {
+      e.preventDefault(); doUndo();
+    }
   });
 
   /* ── Actions ── */
   window.doCopy = function () {
-    if (!outTa.value.trim()) { toast('Nothing to copy'); return; }
+    if (!outTa.value.trim()) { showToast('Kuch nahi copy karne ke liye'); return; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(outTa.value).then(() => toast('✓ Copied!'));
+      navigator.clipboard.writeText(outTa.value).then(() => showToast('✓ Copy ho gaya!'));
     } else {
       outTa.select();
       document.execCommand('copy');
       window.getSelection && window.getSelection().removeAllRanges();
-      toast('✓ Copied!');
+      showToast('✓ Copy ho gaya!');
     }
   };
 
   window.doDL = function () {
-    if (!outTa.value.trim()) { toast('Nothing to download'); return; }
+    if (!outTa.value.trim()) { showToast('Kuch nahi download karne ke liye'); return; }
     const b = new Blob([outTa.value], { type: 'text/plain;charset=utf-8' });
     const a = document.createElement('a');
-    a.href     = URL.createObjectURL(b);
+    a.href = URL.createObjectURL(b);
     a.download = 'voice-text-' + Date.now() + '.txt';
-    document.body.appendChild(a);
-    a.click();
+    document.body.appendChild(a); a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(a.href);
-    toast('⬇ Downloading…');
+    showToast('⬇ Download ho raha hai…');
   };
 
   window.doWC = function () {
@@ -1354,40 +1273,36 @@ if (location.hostname.endsWith("pages.dev")) {
     const w = v ? v.split(/\s+/).length : 0;
     const c = outTa.value.length;
     const s = v ? v.split(/[.!?।]+/).filter(x => x.trim()).length : 0;
-    toast('Words: ' + w + '  ·  Chars: ' + c + '  ·  Sentences: ' + s);
+    showToast('Words: ' + w + '  ·  Chars: ' + c + '  ·  Sentences: ' + s);
   };
 
   window.doClear = function () {
     if (!outTa.value.trim()) return;
     undoStk.push(finalTxt);
-    finalTxt = '';
-    outTa.value = '';
+    finalTxt = ''; outTa.value = '';
     interimEl.textContent = '';
     updStats();
-    setStatus('', 'Click mic and start speaking');
-    toast('Cleared');
+    setStatus('', 'Mic button tap karein aur bolna shuru karein');
+    showToast('Cleared ✓');
   };
 
   window.doUndo = function () {
     if (undoStk.length) {
-      finalTxt    = undoStk.pop();
+      finalTxt = undoStk.pop();
       outTa.value = finalTxt;
-      updStats();
-      toast('↩ Undone');
-    } else {
-      toast('Nothing to undo');
-    }
+      updStats(); showToast('↩ Undo ho gaya');
+    } else { showToast('Kuch nahi undo karne ke liye'); }
   };
 
   /* ── Toast ── */
-  function toast(msg) {
+  function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTmr);
-    toastTmr = setTimeout(() => toastEl.classList.remove('show'), 2500);
+    toastTmr = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  window.toast = toast;
+  window.showToast = showToast;
 
 })();
 </script>

@@ -43,26 +43,32 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --bg: #0a0a0f;
-      --bg2: #111118;
-      --bg3: #16161f;
-      --bg4: #1c1c28;
-      --surf: #1e1e2c;
-      --bdr: rgba(255,255,255,.08);
-      --bdr2: rgba(255,255,255,.13);
-      --acc: #7c6cff;
-      --acc2: #a08cfb;
-      --grn: #00d68f;
-      --red: #ff4d6a;
-      --yel: #ffd166;
-      --txt: #f0f0ff;
-      --txt2: #a0a0c0;
-      --txt3: #606080;
-      --mono: 'Space Mono', monospace;
-      --body: 'DM Sans', system-ui, sans-serif;
-    }
+:root {
+  --bg: #0b0f17;
+  --bg2: #111827;
+  --bg3: #1f2937;
+  --bg4: #0f172a;
 
+  --surf: #111827;
+
+  --bdr: rgba(255,255,255,.06);
+  --bdr2: rgba(255,255,255,.12);
+
+  /* NEW ACCENT (modern blue AI look) */
+  --acc: #3b82f6;      /* primary blue */
+  --acc2: #60a5fa;     /* light blue */
+
+  --grn: #10b981;      /* success green */
+  --red: #ef4444;      /* error red */
+  --yel: #f59e0b;      /* warning */
+
+  --txt: #f9fafb;
+  --txt2: #9ca3af;
+  --txt3: #6b7280;
+
+  --mono: 'Space Mono', monospace;
+  --body: 'DM Sans', system-ui, sans-serif;
+}
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
     body {
@@ -74,6 +80,18 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+
+    .go-btn {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+}
+
+.site-header {
+  background: rgba(11,15,23,.7);
+}
+
+.go-btn:hover {
+  box-shadow: 0 6px 30px rgba(59,130,246,.4);
+}
 
     body::before {
       content: '';
@@ -680,34 +698,30 @@ Your text will appear here — you can edit it."
 
     <h3>// iPhone Voice Memo to Text</h3>
     <p>iPhone voice memos are saved in CAF or M4A format. Both formats are fully supported. Simply share the file from the Voice Memos app and upload it here.</p>
-
+<h3>// WhatsApp Audio to Text</h3>
 <p>WhatsApp audio messages are usually in OGG format. Download the file and upload it here to get an accurate transcription in any supported language.</p>
     <h2>// FAQ</h2>
     <div class="faq-list">
       <details class="faq-item">
         <summary class="faq-q">Is audio transcription free?</summary>
-        <div class="faq-a">Haan, bilkul free hai. Koi login, subscription, ya hidden charges nahi hain.</div>
+        <div class="faq-a">
+Yes, it is completely free. No login, no subscription, no hidden charges.
+</div>
       </details>
       <details class="faq-item">
-        <summary class="faq-q">Kya meri audio file safe hai? Kahan jaati hai?</summary>
-        <div class="faq-a">Aapki file sirf transcription ke liye process hoti hai aur kahin bhi store nahi ki jaati. Processing complete hone ke baad file automatically delete ho jaati hai. Hum aapki privacy seriously lete hain.</div>
+        <summary class="faq-q">Is my audio file safe and private?</summary>
+        <div class="faq-a">Your file is processed only for transcription and is never stored. It is automatically deleted after processing.</div>
       </details>
       <details class="faq-item">
-        <summary class="faq-q">Maximum file size kitni hai?</summary>
-        <div class="faq-a">Maximum 20 MB per file. Agar file badi hai, to usse kisi audio editor se compress karein ya chhote parts mein split karein.</div>
-      </details>
+      <summary class="faq-q">What is the maximum file size?</summary>
+<div class="faq-a">Maximum 20 MB per file. If your file is larger, compress it or split it into smaller parts.</div>
       <details class="faq-item">
-        <summary class="faq-q">Auto detect kitni accurately language identify karta hai?</summary>
-        <div class="faq-a">AI model badi achhi accuracy se language detect karta hai — Hindi, English, Hinglish sab. Lekin best results ke liye manually language select karna recommended hai.</div>
-      </details>
+       <summary class="faq-q">How accurate is auto language detection?</summary>
+<div class="faq-a">The AI model detects language with high accuracy, including Hindi, English, and mixed speech. For best results, manual selection is recommended.</div>
       <details class="faq-item">
-        <summary class="faq-q">iPhone voice memo kaise upload karein?</summary>
-        <div class="faq-a">Voice Memos app mein memo ko open karein → Share button dabayein → Files ya AirDrop se apne device mein save karein → Yahan upload karein. CAF aur M4A dono support hain.</div>
-      </details>
-      <details class="faq-item">
-        <summary class="faq-q">Translate feature kya karta hai?</summary>
-        <div class="faq-a">"Translate → English" select karne par AI pehle audio samjhega, phir usse English mein translate karke dega. Hindi audio English text mein milega.</div>
-      </details>
+       <summary class="faq-q">How do I upload an iPhone voice memo?</summary>
+<div class="faq-a">Open the Voice Memos app, select the memo, tap share, save it to Files, and upload it here. CAF and M4A formats are fully supported.</div>
+      
     </div>
 
     <h2>// Related Tools</h2>
@@ -831,8 +845,10 @@ const WORKER_URL = "https://wispy-smoke-3bb6.gajendra-karma.workers.dev";
 
   window.doTranscribe = async function () {
     if (!currentFile || isBusy) return;
-    if (WORKER_URL.includes('YOUR_WORKER')) { showToast('⚠ Worker URL set karein pehle'); return; }
-
+    if (WORKER_URL.includes('YOUR_WORKER')) {
+  showToast('⚠ Please set your Worker URL first');
+  return;
+}
     isBusy = true;
     goBtn.disabled = true;
     uploadTa.value = '';
@@ -858,7 +874,7 @@ const WORKER_URL = "https://wispy-smoke-3bb6.gajendra-karma.workers.dev";
             const p = Math.round((e.loaded / e.total) * 38) + 10;
             progFill.style.width = p + '%';
             progNum.textContent = p + '%';
-            setStep(0, p, 'Uploading…');
+            setStep(0, p, 'Uploading file…');
           }
         };
 
@@ -878,7 +894,7 @@ const WORKER_URL = "https://wispy-smoke-3bb6.gajendra-karma.workers.dev";
             } catch(e) { reject(new Error('Server error: ' + xhr.status)); }
           }
         };
-        xhr.onerror = () => reject(new Error('Network error — internet check karein'));
+       xhr.onerror = () => reject(new Error('Network error — please check your internet connection'));
         xhr.send(fd);
       });
 
@@ -909,12 +925,19 @@ const WORKER_URL = "https://wispy-smoke-3bb6.gajendra-karma.workers.dev";
     URL.revokeObjectURL(a.href);
   }
 
-  window.dlCopy = function () {
-    const v = uploadTa.value.trim();
-    if (!v) return;
-    if (navigator.clipboard) navigator.clipboard.writeText(v).then(() => showToast('✓ Copy ho gaya!'));
-    else { uploadTa.select(); document.execCommand('copy'); showToast('✓ Copied to clipboard!');
-  };
+window.dlCopy = function () {
+  const v = uploadTa.value.trim();
+  if (!v) return;
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(v)
+      .then(() => showToast('✓ Copied to clipboard!'));
+  } else {
+    uploadTa.select();
+    document.execCommand('copy');
+    showToast('✓ Copied to clipboard!');
+  }
+};
 
   window.dlTxt = function () {
     const v = uploadTa.value.trim();

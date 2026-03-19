@@ -42,16 +42,26 @@
 </script>
 
 <script type="application/ld+json">
-{
+
+  {
  "@context": "https://schema.org",
  "@type": "BreadcrumbList",
- "itemListElement": [{
-   "@type": "ListItem",
-   "position": 1,
-   "name": "Home",
-   "item": "https://wordcnt.com/"
- }]
+ "itemListElement": [
+{
+  "@type": "ListItem",
+  "position": 1,
+  "name": "Home",
+  "item": "https://wordcnt.com/"
+},
+{
+  "@type": "ListItem",
+  "position": 2,
+  "name": "Word Counter",
+  "item": "https://wordcnt.com/"
 }
+]
+}
+
 </script>
 <!-- FAQ SCHEMA -->
 <script type="application/ld+json">
@@ -104,7 +114,7 @@
 <title>Free Word Counter (Hindi & English) - Character Count, Pages & Reading Time</title>
 <meta name="description" content="Free Hindi & English Word Counter. Count words, characters, pages, reading time and speaking time instantly. 100% browser-based, private and accurate. No login required.">
 
-
+<meta name="robots" content="index, follow">
   
  <meta name="author" content="Wordcnt">
 
@@ -251,7 +261,7 @@ Also try our <a href="/voice-to-text.html">voice to text tool</a> for faster wri
 
 <textarea
   id="textInput"
-  placeholder="✍️ Type or paste your English or Hindi text here…"
+  placeholder="✍️ Type or paste text to count words instantly (Hindi & English)"
   autocomplete="off"
   spellcheck="false"
   oninput="countText()"></textarea>
@@ -455,7 +465,7 @@ Word Target
 
 
   <section class="home-seo">
-<h2>Free Online Word Counter for Hindi and English</h2>
+<h2>Best Hindi & English Word Counter Tool Online</h2>
 <p>
 Wordcnt is a free online word counter that works with Hindi, English, and mixed text.
 It counts words, characters, pages, reading time, and speaking time instantly in your browser.

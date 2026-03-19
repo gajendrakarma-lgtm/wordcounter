@@ -4,21 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Free Voice to Text Online - Speech to Text (Hindi & English) | Wordcnt</title>
-  <meta name="description" content="Free voice to text online tool. Speak in Hindi or English and get instant accurate text. No login, no install. Works in Chrome on mobile and desktop." />
+  <meta name="description" content="Free voice to text online tool. Speak in Hindi or English and get instant accurate text. Upload audio files for AI transcription. No login, no install. Works in Chrome on mobile and desktop." />
+  <meta name="keywords" content="voice to text, speech to text, hindi voice typing, audio to text, free voice transcription, online speech recognition, hindi speech to text, audio transcription online" />
+  <meta name="author" content="Wordcnt" />
   <meta name="theme-color" content="#0a0a0f">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://wordcnt.com/voice-to-text.html">
+
+  <!-- Open Graph -->
   <meta property="og:title" content="Voice to Text Online Free – Hindi & English | Wordcnt" />
-  <meta property="og:description" content="Free browser-based voice to text. Hindi, English and 99+ languages. No login." />
+  <meta property="og:description" content="Free browser-based voice to text. Hindi, English and 99+ languages. Upload audio files too. No login." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://wordcnt.com/voice-to-text.html" />
   <meta property="og:image" content="https://wordcnt.com/og-image.png" />
+  <meta property="og:site_name" content="Wordcnt" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Voice to Text Online Free – Hindi & English | Wordcnt" />
+  <meta name="twitter:description" content="Free browser-based voice to text. 99+ languages. Upload audio files. No login." />
+  <meta name="twitter:image" content="https://wordcnt.com/og-image.png" />
+
+  <!-- Hreflang -->
+  <link rel="alternate" hreflang="en" href="https://wordcnt.com/voice-to-text.html" />
+  <link rel="alternate" hreflang="hi" href="https://wordcnt.com/hi/voice-to-text.html" />
+  <link rel="alternate" hreflang="x-default" href="https://wordcnt.com/voice-to-text.html" />
+
+  <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <!-- Noindex on staging -->
   <script>
     if (location.hostname.endsWith("pages.dev")) {
       const meta = document.createElement("meta");
@@ -26,6 +47,7 @@
       document.head.appendChild(meta);
     }
   </script>
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -67,7 +89,6 @@
       min-height: 100%;
     }
 
-    /* ══ NOISE TEXTURE ══ */
     body::before {
       content: '';
       position: fixed;
@@ -109,7 +130,6 @@
       letter-spacing: -0.04em;
       flex-shrink: 0;
     }
-
     .nav-logo em { color: var(--acc2); font-style: normal; }
 
     .nav-badge {
@@ -132,9 +152,7 @@
       scrollbar-width: none;
       margin-left: 0.3rem;
     }
-
     .nav-links::-webkit-scrollbar { display: none; }
-
     .nav-links a {
       font-size: 0.72rem;
       font-weight: 500;
@@ -145,7 +163,6 @@
       white-space: nowrap;
       transition: color .13s, background .13s;
     }
-
     .nav-links a:hover { color: var(--txt2); background: rgba(255,255,255,.05); }
     .nav-links a.active { color: var(--acc2); background: rgba(124,108,255,.12); font-weight: 600; }
 
@@ -160,7 +177,7 @@
       z-index: 1;
     }
 
-    /* ══ APP SHELL (mobile-first app layout) ══ */
+    /* ══ APP SHELL ══ */
     .app-shell {
       display: flex;
       flex-direction: column;
@@ -179,7 +196,6 @@
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
-
     .lang-bar::-webkit-scrollbar { display: none; }
 
     .lang-lbl {
@@ -207,9 +223,7 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-
     .lp:hover { border-color: var(--acc); color: var(--acc2); background: rgba(124,108,255,.08); }
-
     .lp.on {
       background: rgba(124,108,255,.2);
       border-color: rgba(124,108,255,.6);
@@ -228,7 +242,6 @@
       min-height: 0;
     }
 
-    /* Word count strip */
     .stats-bar {
       display: flex;
       align-items: center;
@@ -251,13 +264,11 @@
       font-size: 0.68rem;
       color: var(--txt3);
     }
-
     .stat-item strong {
       font-family: var(--mono);
       font-size: 0.75rem;
       color: var(--acc2);
     }
-
     .stat-sep { width: 1px; height: 12px; background: var(--bdr2); }
 
     .undo-btn {
@@ -274,10 +285,8 @@
       transition: all .13s;
       outline: none;
     }
-
     .undo-btn:hover { border-color: var(--acc); color: var(--acc2); background: rgba(124,108,255,.1); }
 
-    /* Transcript textarea */
     .transcript-wrap {
       flex: 1;
       position: relative;
@@ -301,7 +310,6 @@
       outline: none;
       display: block;
     }
-
     #outTa::placeholder {
       color: var(--txt3);
       font-style: italic;
@@ -309,13 +317,11 @@
       line-height: 2.2;
     }
 
-    /* Interim / live text */
     #interimWrap {
       padding: 0 1rem 0.5rem;
       min-height: 0;
       transition: all .2s;
     }
-
     #interimEl {
       font-size: 0.9rem;
       font-style: italic;
@@ -323,18 +329,98 @@
       line-height: 1.7;
       opacity: 0.85;
     }
-
     #interimEl:empty { display: none; }
 
-    /* Typing cursor blink when recording */
     .cursor-blink::after {
       content: '▋';
       color: var(--acc2);
       animation: cur .7s step-end infinite;
       font-style: normal;
     }
-
     @keyframes cur { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ══ UPLOAD HIGHLIGHT STRIP ══ */
+    .upload-strip {
+      background: linear-gradient(135deg, rgba(124,108,255,.12) 0%, rgba(0,214,143,.08) 100%);
+      border-top: 1px solid rgba(124,108,255,.2);
+      border-bottom: 1px solid rgba(124,108,255,.15);
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .upload-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .upload-strip-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: rgba(124,108,255,.15);
+      border: 1px solid rgba(124,108,255,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .upload-strip-text {
+      min-width: 0;
+    }
+    .upload-strip-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--txt);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .upload-strip-sub {
+      font-size: 0.62rem;
+      color: var(--txt3);
+      margin-top: 0.1rem;
+    }
+
+    .upload-cta-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, var(--acc), #9b8bff);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-family: var(--body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all .18s;
+      box-shadow: 0 2px 12px rgba(124,108,255,.35);
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .upload-cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(124,108,255,.5);
+    }
+    .upload-cta-btn:active { transform: translateY(0); }
+    .upload-cta-btn .arrow {
+      font-size: 0.85rem;
+      transition: transform .18s;
+    }
+    .upload-cta-btn:hover .arrow { transform: translateX(2px); }
 
     /* ══ MIC PANEL ══ */
     .mic-panel {
@@ -347,7 +433,6 @@
       gap: 0.75rem;
     }
 
-    /* Waveform visualizer */
     .wave-wrap {
       width: 100%;
       max-width: 360px;
@@ -357,7 +442,6 @@
       justify-content: center;
       gap: 3px;
     }
-
     .wv {
       width: 3px;
       background: var(--acc);
@@ -367,11 +451,9 @@
       opacity: 0.6;
       flex-shrink: 0;
     }
-
     .wv.center { background: var(--acc2); opacity: 1; }
     .wv.side   { opacity: 0.4; }
 
-    /* Status */
     .status-row {
       display: flex;
       align-items: center;
@@ -380,22 +462,18 @@
       color: var(--txt3);
       font-weight: 500;
     }
-
     .sdot {
       width: 6px; height: 6px;
       border-radius: 50%;
       background: var(--txt3);
       flex-shrink: 0;
     }
-
     .status-row.is-live { color: var(--red); }
     .status-row.is-live .sdot { background: var(--red); animation: blink .7s step-end infinite; }
     .status-row.is-ok   { color: var(--grn); }
     .status-row.is-ok   .sdot { background: var(--grn); }
-
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.1} }
 
-    /* MIC BUTTON */
     .mic-row {
       display: flex;
       align-items: center;
@@ -404,8 +482,7 @@
 
     .mic-btn {
       position: relative;
-      width: 76px;
-      height: 76px;
+      width: 76px; height: 76px;
       border-radius: 50%;
       background: var(--bg3);
       border: 2px solid var(--bdr2);
@@ -423,16 +500,6 @@
       font-family: var(--body);
       overflow: visible;
     }
-
-    .mic-btn::before {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 1.5px solid transparent;
-      transition: all .3s;
-    }
-
     .mic-btn:hover {
       border-color: var(--acc);
       color: var(--acc2);
@@ -440,7 +507,6 @@
       transform: scale(1.06);
       box-shadow: 0 4px 24px rgba(0,0,0,.4), 0 0 0 6px rgba(124,108,255,.1);
     }
-
     .mic-btn.is-rec {
       background: var(--red);
       border-color: var(--red);
@@ -449,7 +515,6 @@
       transform: scale(1.05);
     }
 
-    /* Pulse rings when recording */
     .ring {
       position: absolute;
       border-radius: 50%;
@@ -458,27 +523,14 @@
       inset: 0;
       pointer-events: none;
     }
-
     .is-rec .r1 { animation: rp 2s ease-out infinite 0s; }
     .is-rec .r2 { animation: rp 2s ease-out infinite .4s; }
     .is-rec .r3 { animation: rp 2s ease-out infinite .8s; }
-
-    @keyframes rp {
-      0%   { opacity:.5; transform:scale(.9); }
-      100% { opacity:0;  transform:scale(2.2); }
-    }
+    @keyframes rp { 0%{opacity:.5;transform:scale(.9)} 100%{opacity:0;transform:scale(2.2)} }
 
     .mic-icon { width: 24px; height: 24px; display: block; flex-shrink: 0; }
+    .mic-lbl { font-size: 0.5rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1; }
 
-    .mic-lbl {
-      font-size: 0.5rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      line-height: 1;
-    }
-
-    /* Side action buttons */
     .side-btn {
       width: 44px; height: 44px;
       border-radius: 12px;
@@ -494,7 +546,6 @@
       font-size: 1.1rem;
       -webkit-tap-highlight-color: transparent;
     }
-
     .side-btn:hover { border-color: var(--bdr2); color: var(--txt); background: var(--surf); }
     .side-btn:active { transform: scale(.93); }
 
@@ -528,12 +579,10 @@
       outline: none;
       -webkit-tap-highlight-color: transparent;
     }
-
     .act-btn:last-child { border-right: none; }
     .act-btn:hover { background: rgba(255,255,255,.04); color: var(--txt2); }
     .act-btn:active { background: rgba(255,255,255,.08); }
     .act-btn .ico { font-size: 1.1rem; }
-
     .act-btn.copy:hover  { color: var(--acc2); }
     .act-btn.dl:hover    { color: #63d0ff; }
     .act-btn.wc:hover    { color: var(--grn); }
@@ -563,7 +612,6 @@
       max-width: 92vw;
       text-align: center;
     }
-
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
     /* ══ SEO SECTION ══ */
@@ -581,9 +629,14 @@
       letter-spacing: -0.02em;
       margin: 2rem 0 0.6rem;
     }
-
     .seo-sec h2:first-child { margin-top: 1.5rem; }
-
+    .seo-sec h3 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--txt2);
+      margin: 1.2rem 0 0.4rem;
+    }
     .seo-sec p { font-size: 0.84rem; color: var(--txt2); line-height: 1.75; margin-bottom: 0.7rem; }
     .seo-sec ul { margin: 0.4rem 0 0.8rem 1.1rem; }
     .seo-sec li { font-size: 0.84rem; color: var(--txt2); line-height: 1.7; margin-bottom: 0.25rem; }
@@ -596,7 +649,6 @@
       gap: 0.55rem;
       margin-top: 0.7rem;
     }
-
     .how-step {
       background: var(--bg3);
       border: 1px solid var(--bdr);
@@ -606,7 +658,6 @@
       gap: 0.6rem;
       align-items: flex-start;
     }
-
     .sn {
       width: 22px; height: 22px;
       border-radius: 50%;
@@ -619,7 +670,6 @@
       flex-shrink: 0;
       margin-top: 1px;
     }
-
     .st { font-size: 0.77rem; color: var(--txt2); line-height: 1.5; }
     .st strong { color: var(--txt); display: block; font-size: 0.79rem; margin-bottom: 0.1rem; }
 
@@ -629,7 +679,6 @@
       gap: 0.5rem;
       margin-top: 0.7rem;
     }
-
     .fi {
       background: var(--bg3);
       border: 1px solid var(--bdr);
@@ -638,20 +687,47 @@
       text-align: center;
       transition: border-color .14s;
     }
-
     .fi:hover { border-color: rgba(124,108,255,.4); }
     .fi-icon { font-size: 1.4rem; display: block; margin-bottom: 0.3rem; }
     .fi-name { font-size: 0.78rem; font-weight: 700; color: var(--txt); display: block; }
     .fi-desc { font-size: 0.67rem; color: var(--txt3); margin-top: 0.15rem; line-height: 1.4; }
 
-    .faq-list { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    /* Upload feature highlight box */
+    .upload-feature-box {
+      background: linear-gradient(135deg, rgba(124,108,255,.1) 0%, rgba(0,214,143,.06) 100%);
+      border: 1px solid rgba(124,108,255,.25);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-top: 0.7rem;
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+    }
+    .upload-feature-box .ufi { font-size: 1.8rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .upload-feature-box h3 { color: var(--acc2); font-size: 0.85rem; margin: 0 0 0.3rem; font-family: var(--mono); }
+    .upload-feature-box p { font-size: 0.78rem; color: var(--txt2); margin: 0 0 0.5rem; line-height: 1.6; }
+    .upload-feature-box a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(124,108,255,.15);
+      border: 1px solid rgba(124,108,255,.35);
+      color: var(--acc2);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      transition: all .15s;
+    }
+    .upload-feature-box a:hover { background: rgba(124,108,255,.25); text-decoration: none; }
 
+    .faq-list { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.4rem; }
     .faq-item {
       border: 1px solid var(--bdr);
       border-radius: 8px;
       overflow: hidden;
     }
-
     .faq-q {
       padding: 0.75rem 1rem;
       font-size: 0.83rem;
@@ -666,13 +742,11 @@
       list-style: none;
       transition: background .13s;
     }
-
     .faq-q::-webkit-details-marker { display: none; }
     .faq-q:hover { background: var(--surf); }
     .faq-q::after { content:'+'; color: var(--acc2); font-size:1.1rem; flex-shrink:0; margin-left:0.5rem; font-weight:400; }
     details[open] > .faq-q::after { content:'−'; }
     details[open] > .faq-q { color: var(--acc2); background: rgba(124,108,255,.08); }
-
     .faq-a {
       padding: 0.7rem 1rem;
       font-size: 0.82rem;
@@ -688,7 +762,6 @@
       border-top: 1px solid var(--bdr);
       padding: 1.2rem 1rem;
     }
-
     .footer-links {
       max-width: 900px;
       margin: 0 auto 0.75rem;
@@ -697,7 +770,6 @@
       gap: 0.2rem;
       justify-content: center;
     }
-
     .footer-links a {
       font-size: 0.72rem;
       color: var(--txt3);
@@ -706,9 +778,7 @@
       border-radius: 4px;
       transition: color .13s;
     }
-
     .footer-links a:hover { color: var(--acc2); }
-
     .footer-line {
       text-align: center;
       font-size: 0.69rem;
@@ -716,41 +786,34 @@
       font-family: var(--mono);
     }
 
-    /* ══ DESKTOP LAYOUT ══ */
     @media (min-width: 768px) {
-      .app-shell { min-height: calc(100dvh - 52px); }
       #outTa { min-height: 320px; font-size: 1.05rem; }
       .mic-btn { width: 84px; height: 84px; }
       .mic-icon { width: 26px; height: 26px; }
     }
-
     @media (max-width: 480px) {
       #outTa { font-size: 0.96rem; min-height: 180px; }
       .mic-btn { width: 70px; height: 70px; }
       .act-btn { font-size: 0.58rem; padding: 0.65rem 0.2rem; }
+      .upload-strip-sub { display: none; }
     }
 
-    /* Glow when recording */
-    .rec-glow {
-      box-shadow: 0 0 0 0 transparent;
-      transition: box-shadow .3s;
-    }
-    .rec-glow.active {
-      box-shadow: 0 0 30px 4px rgba(255,77,106,.08);
-    }
+    .rec-glow { box-shadow: 0 0 0 0 transparent; transition: box-shadow .3s; }
+    .rec-glow.active { box-shadow: 0 0 30px 4px rgba(255,77,106,.08); }
   </style>
 </head>
 <body>
 
-<!-- ═══ HEADER ═══ -->
+<!-- HEADER -->
 <header class="site-header">
-  <nav class="nav-in">
+  <nav class="nav-in" aria-label="Main navigation">
     <a href="/" class="nav-logo">Wordcnt<em>.</em></a>
     <span class="nav-badge">🎤 Live</span>
     <div class="nav-links">
       <a href="/">Word Counter</a>
       <a href="/tools.html">All Tools</a>
-      <a href="/voice-to-text.html" class="active">Voice to Text</a>
+      <a href="/voice-to-text.html" class="active" aria-current="page">Voice to Text</a>
+      <a href="/audio-to-text.html">Audio to Text</a>
       <a href="/character-counter.html">Character Counter</a>
       <a href="/essay-word-count.html">Essay</a>
       <a href="/upsc-answer-word-limit.html">UPSC</a>
@@ -758,28 +821,28 @@
   </nav>
 </header>
 
-<main>
+<main id="main-content">
 <div class="page">
 <div class="app-shell" id="appShell">
 
-  <!-- ═══ LANG BAR ═══ -->
-  <div class="lang-bar">
+  <!-- LANG BAR -->
+  <div class="lang-bar" role="toolbar" aria-label="Language selection">
     <span class="lang-lbl">Lang</span>
-    <button class="lp on" data-lang="hi-IN"  onclick="selLang(this)">🇮🇳 Hindi</button>
-    <button class="lp"    data-lang="en-IN"  onclick="selLang(this)">English (IN)</button>
-    <button class="lp"    data-lang="en-US"  onclick="selLang(this)">English (US)</button>
-    <button class="lp"    data-lang="mr-IN"  onclick="selLang(this)">मराठी</button>
-    <button class="lp"    data-lang="gu-IN"  onclick="selLang(this)">ગુજરાતી</button>
-    <button class="lp"    data-lang="bn-IN"  onclick="selLang(this)">বাংলা</button>
-    <button class="lp"    data-lang="ta-IN"  onclick="selLang(this)">தமிழ்</button>
-    <button class="lp"    data-lang="te-IN"  onclick="selLang(this)">తెలుగు</button>
-    <button class="lp"    data-lang="pa-IN"  onclick="selLang(this)">ਪੰਜਾਬੀ</button>
-    <button class="lp"    data-lang="kn-IN"  onclick="selLang(this)">ಕನ್ನಡ</button>
-    <button class="lp"    data-lang="ml-IN"  onclick="selLang(this)">മലയാളം</button>
-    <button class="lp"    data-lang="ur-PK"  onclick="selLang(this)">اردو</button>
+    <button class="lp on" data-lang="hi-IN"  onclick="selLang(this)" aria-pressed="true">🇮🇳 Hindi</button>
+    <button class="lp"    data-lang="en-IN"  onclick="selLang(this)" aria-pressed="false">English (IN)</button>
+    <button class="lp"    data-lang="en-US"  onclick="selLang(this)" aria-pressed="false">English (US)</button>
+    <button class="lp"    data-lang="mr-IN"  onclick="selLang(this)" aria-pressed="false">मराठी</button>
+    <button class="lp"    data-lang="gu-IN"  onclick="selLang(this)" aria-pressed="false">ગુજરાતી</button>
+    <button class="lp"    data-lang="bn-IN"  onclick="selLang(this)" aria-pressed="false">বাংলা</button>
+    <button class="lp"    data-lang="ta-IN"  onclick="selLang(this)" aria-pressed="false">தமிழ்</button>
+    <button class="lp"    data-lang="te-IN"  onclick="selLang(this)" aria-pressed="false">తెలుగు</button>
+    <button class="lp"    data-lang="pa-IN"  onclick="selLang(this)" aria-pressed="false">ਪੰਜਾਬੀ</button>
+    <button class="lp"    data-lang="kn-IN"  onclick="selLang(this)" aria-pressed="false">ಕನ್ನಡ</button>
+    <button class="lp"    data-lang="ml-IN"  onclick="selLang(this)" aria-pressed="false">മലയാളം</button>
+    <button class="lp"    data-lang="ur-PK"  onclick="selLang(this)" aria-pressed="false">اردو</button>
   </div>
 
-  <!-- ═══ TRANSCRIPT ZONE ═══ -->
+  <!-- TRANSCRIPT ZONE -->
   <div class="transcript-zone rec-glow" id="tZone">
 
     <!-- Stats bar -->
@@ -791,7 +854,7 @@
         <div class="stat-sep"></div>
         <div class="stat-item"><strong id="rtEl">0</strong> min</div>
       </div>
-      <button class="undo-btn" onclick="doUndo()" title="Undo (Ctrl+Z)">↩</button>
+      <button class="undo-btn" onclick="doUndo()" title="Undo (Ctrl+Z)" aria-label="Undo">↩</button>
     </div>
 
     <!-- Textarea -->
@@ -799,41 +862,47 @@
       <textarea id="outTa"
         placeholder="आपकी आवाज़ यहाँ दिखेगी…&#10;&#10;  ·  ऊपर से भाषा चुनें&#10;  ·  नीचे mic बटन दबाएं&#10;  ·  बोलना शुरू करें"
         spellcheck="true"
-        aria-label="Voice to text output"
+        aria-label="Voice to text output — your spoken words will appear here"
+        aria-live="polite"
       ></textarea>
-      <div id="interimWrap">
+      <div id="interimWrap" aria-live="assertive" aria-atomic="false">
         <span id="interimEl"></span>
       </div>
     </div>
 
-  </div>
-
-  <!-- ═══ MIC PANEL ═══ -->
-  <div class="mic-panel">
-
-    <!-- Live waveform -->
-    <div class="wave-wrap" id="waveWrap">
-      <!-- bars injected by JS -->
+    <!-- UPLOAD HIGHLIGHT STRIP -->
+    <div class="upload-strip" role="complementary" aria-label="Audio file transcription">
+      <div class="upload-strip-left">
+        <div class="upload-strip-icon" aria-hidden="true">📁</div>
+        <div class="upload-strip-text">
+          <div class="upload-strip-title">Audio File Transcription</div>
+          <div class="upload-strip-sub">MP3, M4A, WAV, CAF, FLAC + 10 more · 20MB · AI powered</div>
+        </div>
+      </div>
+      <a href="/audio-to-text.html" class="upload-cta-btn" aria-label="Go to audio file transcription tool">
+        Upload Audio <span class="arrow" aria-hidden="true">→</span>
+      </a>
     </div>
 
-    <!-- Status -->
-    <div class="status-row" id="statusRow">
+  </div>
+
+  <!-- MIC PANEL -->
+  <div class="mic-panel">
+
+    <div class="wave-wrap" id="waveWrap" aria-hidden="true"></div>
+
+    <div class="status-row" id="statusRow" role="status" aria-live="polite">
       <span class="sdot" id="sdot"></span>
       <span id="sTxt">Mic button tap karein aur bolna shuru karein</span>
     </div>
 
-    <!-- Controls row -->
     <div class="mic-row">
-      <!-- Clear side btn -->
-      <button class="side-btn" onclick="doClear()" title="Clear all" aria-label="Clear">
-        🗑
-      </button>
+      <button class="side-btn" onclick="doClear()" title="Clear all" aria-label="Clear all text">🗑</button>
 
-      <!-- Main MIC button -->
-      <button class="mic-btn" id="micBtn" onclick="toggleRec()" aria-label="Toggle voice recording">
-        <div class="ring r1"></div>
-        <div class="ring r2"></div>
-        <div class="ring r3"></div>
+      <button class="mic-btn" id="micBtn" onclick="toggleRec()" aria-label="Toggle voice recording" aria-pressed="false">
+        <div class="ring r1" aria-hidden="true"></div>
+        <div class="ring r2" aria-hidden="true"></div>
+        <div class="ring r3" aria-hidden="true"></div>
         <svg class="mic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/>
           <path d="M5 10C5 14.418 8.134 18 12 18C15.866 18 19 14.418 19 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
@@ -843,39 +912,31 @@
         <span class="mic-lbl" id="micLbl">Start</span>
       </button>
 
-      <!-- Copy side btn -->
-      <button class="side-btn" onclick="doCopy()" title="Copy text" aria-label="Copy">
-        📋
-      </button>
+      <button class="side-btn" onclick="doCopy()" title="Copy text" aria-label="Copy text to clipboard">📋</button>
     </div>
 
     <p style="font-size:.62rem;color:var(--txt3);letter-spacing:.04em;">
-      <span id="kbdHint"><kbd style="background:var(--bg3);border:1px solid var(--bdr2);border-radius:3px;padding:.06rem .3rem;font-family:var(--mono);font-size:.6rem;color:var(--txt2);">Space</kbd> start/stop &nbsp;·&nbsp; <kbd style="background:var(--bg3);border:1px solid var(--bdr2);border-radius:3px;padding:.06rem .3rem;font-family:var(--mono);font-size:.6rem;color:var(--txt2);">Esc</kbd> stop</span>
+      <kbd style="background:var(--bg3);border:1px solid var(--bdr2);border-radius:3px;padding:.06rem .3rem;font-family:var(--mono);font-size:.6rem;color:var(--txt2);">Space</kbd>
+      start/stop &nbsp;·&nbsp;
+      <kbd style="background:var(--bg3);border:1px solid var(--bdr2);border-radius:3px;padding:.06rem .3rem;font-family:var(--mono);font-size:.6rem;color:var(--txt2);">Esc</kbd>
+      stop
     </p>
 
   </div>
 
-  <!-- ═══ ACTION BAR ═══ -->
-  <div class="action-bar">
-    <button class="act-btn copy" onclick="doCopy()">
-      <span class="ico">📋</span>Copy
-    </button>
-    <button class="act-btn dl" onclick="doDL()">
-      <span class="ico">⬇</span>Download
-    </button>
-    <button class="act-btn wc" onclick="doWC()">
-      <span class="ico">🔢</span>Word Count
-    </button>
-    <button class="act-btn clear" onclick="doClear()">
-      <span class="ico">🗑</span>Clear
-    </button>
+  <!-- ACTION BAR -->
+  <div class="action-bar" role="toolbar" aria-label="Text actions">
+    <button class="act-btn copy" onclick="doCopy()"><span class="ico" aria-hidden="true">📋</span>Copy</button>
+    <button class="act-btn dl"   onclick="doDL()"><span class="ico" aria-hidden="true">⬇</span>Download</button>
+    <button class="act-btn wc"   onclick="doWC()"><span class="ico" aria-hidden="true">🔢</span>Word Count</button>
+    <button class="act-btn clear" onclick="doClear()"><span class="ico" aria-hidden="true">🗑</span>Clear</button>
   </div>
 
-  <!-- ═══ SEO / INFO ═══ -->
+  <!-- SEO CONTENT -->
   <div class="seo-wrap">
-  <div class="seo-sec">
+  <article class="seo-sec">
 
-    <h2>// How to Use</h2>
+    <h2>// How to Use — Voice to Text</h2>
     <div class="how-grid">
       <div class="how-step"><span class="sn">1</span><div class="st"><strong>Choose Language</strong>Hindi, English ya koi bhi language select karein.</div></div>
       <div class="how-step"><span class="sn">2</span><div class="st"><strong>Tap Mic</strong>Neeche mic button dabayein — recording shuru hogi.</div></div>
@@ -887,44 +948,64 @@
     <div class="feat-grid">
       <div class="fi"><span class="fi-icon">🌐</span><span class="fi-name">99+ Languages</span><p class="fi-desc">Hindi, English, Marathi, Tamil & more</p></div>
       <div class="fi"><span class="fi-icon">⚡</span><span class="fi-name">Real-Time</span><p class="fi-desc">Instant speech-to-text as you speak</p></div>
-      <div class="fi"><span class="fi-icon">🔒</span><span class="fi-name">100% Private</span><p class="fi-desc">No audio stored or sent anywhere</p></div>
-      <div class="fi"><span class="fi-icon">📱</span><span class="fi-name">App-Like</span><p class="fi-desc">Works on phone just like an app</p></div>
-      <div class="fi"><span class="fi-icon">🆓</span><span class="fi-name">Free Forever</span><p class="fi-desc">No subscription, no hidden charges</p></div>
+      <div class="fi"><span class="fi-icon">🔒</span><span class="fi-name">100% Private</span><p class="fi-desc">No audio stored anywhere</p></div>
+      <div class="fi"><span class="fi-icon">📱</span><span class="fi-name">App-Like</span><p class="fi-desc">Works on phone like an app</p></div>
+      <div class="fi"><span class="fi-icon">🆓</span><span class="fi-name">Free Forever</span><p class="fi-desc">No subscription, no charges</p></div>
       <div class="fi"><span class="fi-icon">🎯</span><span class="fi-name">High Accuracy</span><p class="fi-desc">Browser native AI speech engine</p></div>
+    </div>
+
+    <!-- Upload feature highlight in SEO -->
+    <div class="upload-feature-box">
+      <span class="ufi">📁</span>
+      <div>
+        <h3>// Audio File Transcription — Upload & Convert</h3>
+        <p>Koi recorded audio hai? iPhone voice memo, WhatsApp audio, MP3, meeting recording — sab upload karein aur text mein convert karein. 13+ formats support, 30+ languages, auto language detect.</p>
+        <a href="/audio-to-text.html">Try Audio to Text Tool →</a>
+      </div>
     </div>
 
     <h2>// Voice to Text Online — Free Speech Recognition</h2>
     <p>Voice to text technology converts spoken words into written text using advanced speech recognition. Instead of typing, simply speak into your microphone and this tool instantly converts your speech into accurate, readable text. Works directly in Chrome browser — no installation, no login, no audio sent to external servers.</p>
+    <p>Whether you need to dictate notes, write emails hands-free, or type long documents faster — voice typing saves time and reduces effort. Students, journalists, lawyers, doctors, and content creators use this tool daily.</p>
 
     <h2>// Hindi Voice Typing — हिंदी वॉयस टाइपिंग</h2>
-    <p>Hindi keyboard par typing slow aur mushkil hoti hai. Voice typing se aasaan ho jaata hai — Hindi select karein, mic dabayein, naturally bolein. Aapke words Devanagari script mein turant aate hain. Students, bloggers, teachers, journalists — sabke liye perfect. Hinglish (mixed Hindi-English) speech bhi support karta hai.</p>
+    <p>Hindi keyboard par typing slow aur mushkil hoti hai. Voice typing se aasaan ho jaata hai — Hindi select karein, mic dabayein, naturally bolein. Aapke words Devanagari script mein turant aate hain. Students, bloggers, teachers, journalists — sabke liye perfect.</p>
+    <p>Hinglish (mixed Hindi-English) speech bhi support karta hai. Punctuation ke liye "full stop", "comma", "question mark" bolein.</p>
+
+    <h2>// Supported Languages</h2>
+    <p>Hindi (हिंदी), English, Marathi (मराठी), Gujarati (ગુજરાતી), Bengali (বাংলা), Tamil (தமிழ்), Telugu (తెలుగు), Punjabi (ਪੰਜਾਬੀ), Kannada (ಕನ್ನಡ), Malayalam (മലയാളം), Urdu (اردو), and 90+ more world languages.</p>
 
     <h2>// FAQ</h2>
     <div class="faq-list">
       <details class="faq-item">
         <summary class="faq-q">Kya yeh tool bilkul free hai?</summary>
-        <div class="faq-a">Haan. Wordcnt voice to text 100% free hai. Koi subscription, login, ya credit card nahi chahiye.</div>
+        <div class="faq-a">Haan. Wordcnt voice to text 100% free hai. Koi subscription, login, ya credit card nahi chahiye. Live voice typing aur audio file transcription dono free hain.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Hindi voice typing support karta hai?</summary>
-        <div class="faq-a">Haan. Hindi select karein aur bolein — Devanagari text real-time mein aata hai.</div>
+        <div class="faq-a">Haan. Hindi select karein aur bolein — Devanagari text real-time mein aata hai. Hinglish bhi support hoti hai.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Kaunsa browser use karein?</summary>
-        <div class="faq-a">Google Chrome desktop aur Android pe sabse achha kaam karta hai. Web Speech API ke liye Chrome best hai.</div>
+        <div class="faq-a">Google Chrome desktop aur Android pe sabse achha kaam karta hai. Web Speech API ke liye Chrome best hai. Safari iOS par bhi kaam karta hai.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Kya meri voice private hai?</summary>
-        <div class="faq-a">Haan. Audio browser ke built-in engine se process hoti hai. Wordcnt ko koi audio nahi milti.</div>
+        <div class="faq-a">Haan. Audio browser ke built-in engine se process hoti hai. Wordcnt ko koi audio nahi milti. Audio file transcription mein bhi file sirf processing ke liye jaati hai, kahin save nahi hoti.</div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">Mobile pe use kar sakte hain?</summary>
         <div class="faq-a">Haan, fully optimised hai mobile ke liye. Chrome on Android ya iPhone mein kholo aur mic tap karo.</div>
       </details>
+      <details class="faq-item">
+        <summary class="faq-q">Audio file transcription mein kaun se formats support hain?</summary>
+        <div class="faq-a">MP3, M4A, CAF (iPhone), WAV, MP4, WebM, OGG, FLAC, AAC, AMR, OPUS, WMA, 3GP — practically sab kuch. File size 20MB tak honi chahiye.</div>
+      </details>
     </div>
 
     <h2>// Related Tools</h2>
-    <p>Speech-to-text ke baad text analyze karein:
+    <p>
+      <a href="/audio-to-text.html">Audio to Text</a> ·
       <a href="/">Word Counter</a> ·
       <a href="/character-counter.html">Character Counter</a> ·
       <a href="/essay-word-count.html">Essay Word Count</a> ·
@@ -932,18 +1013,19 @@
       <a href="/hi/hindi-word-counter.html">Hindi Word Counter</a>
     </p>
 
-  </div>
+  </article>
   </div>
 
 </div><!-- /app-shell -->
 </div><!-- /page -->
 </main>
 
-<!-- ═══ FOOTER ═══ -->
+<!-- FOOTER -->
 <footer class="site-footer">
-  <div class="footer-links">
+  <nav class="footer-links" aria-label="Footer navigation">
     <a href="/">Word Counter</a>
     <a href="/voice-to-text.html">Voice to Text</a>
+    <a href="/audio-to-text.html">Audio to Text</a>
     <a href="/tools.html">All Tools</a>
     <a href="/character-counter.html">Character Counter</a>
     <a href="/essay-word-count.html">Essay</a>
@@ -952,26 +1034,16 @@
     <a href="/about-us.html">About</a>
     <a href="/privacy.html">Privacy</a>
     <a href="/contact.html">Contact</a>
-  </div>
+  </nav>
   <p class="footer-line">© <span id="yearEl"></span> Wordcnt.com · Free Voice to Text &amp; Writing Tools</p>
 </footer>
 
-<div class="toast" id="toastEl"></div>
+<div class="toast" id="toastEl" role="alert" aria-live="assertive"></div>
 
-<!-- ═══════════════════════════════════
-     VOICE ENGINE — High Accuracy, Noise Tolerant
-     Techniques used:
-     - maxAlternatives: 5 (pick highest confidence)
-     - Auto-restart: immediate (<100ms) to never miss words
-     - Silence detection: 10s timeout (generous for thinking gaps)
-     - Smart space insertion (prevents double spaces)
-     - AudioContext for real waveform data
-═══════════════════════════════════ -->
 <script>
 (function () {
   'use strict';
 
-  /* ── DOM ── */
   const outTa      = document.getElementById('outTa');
   const interimEl  = document.getElementById('interimEl');
   const wcEl       = document.getElementById('wcEl');
@@ -987,7 +1059,6 @@
 
   document.getElementById('yearEl').textContent = new Date().getFullYear();
 
-  /* ── Build waveform bars ── */
   const BAR_COUNT = 40;
   const bars = [];
   for (let i = 0; i < BAR_COUNT; i++) {
@@ -997,49 +1068,32 @@
     bars.push(b);
   }
 
-  /* ── State ── */
-  const SR      = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let rec       = null;
-  let isOn      = false;
-  let lang      = 'hi-IN';
-  let finalTxt  = '';
-  let undoStk   = [];
-  let toastTmr  = null;
-  let restartTmr = null;
-  let silenceTmr = null;
-  let waveAF    = null;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, isOn = false, lang = 'hi-IN';
+  let finalTxt = '', undoStk = [];
+  let toastTmr = null, restartTmr = null, silenceTmr = null, waveAF = null;
+  let audioCtx = null, analyser = null, dataArr = null;
 
-  /* AudioContext for real waveform (desktop Chrome) */
-  let audioCtx  = null;
-  let analyser  = null;
-  let dataArr   = null;
-  let micStream = null;
-
-  /* ── Language ── */
   window.selLang = function (el) {
-    document.querySelectorAll('.lp').forEach(b => b.classList.remove('on'));
-    el.classList.add('on');
+    document.querySelectorAll('.lp').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed','false'); });
+    el.classList.add('on'); el.setAttribute('aria-pressed','true');
     lang = el.dataset.lang;
     if (rec) rec.lang = lang;
     showToast('Language: ' + el.textContent.trim());
   };
 
-  /* ── Stats ── */
   function updStats() {
     const v = outTa.value.trim();
     const w = v ? v.split(/\s+/).length : 0;
-    const c = outTa.value.length;
     wcEl.textContent = w;
-    ccEl.textContent = c;
-    rtEl.textContent = (w ? Math.ceil(w / 200) : 0);
+    ccEl.textContent = outTa.value.length;
+    rtEl.textContent = w ? Math.ceil(w / 200) : 0;
   }
   outTa.addEventListener('input', updStats);
 
-  /* ── Waveform animation ── */
   function startWave() {
     if (analyser && dataArr) {
-      /* Real audio data */
-      function draw() {
+      (function draw() {
         waveAF = requestAnimationFrame(draw);
         analyser.getByteFrequencyData(dataArr);
         const step = Math.floor(dataArr.length / BAR_COUNT);
@@ -1049,20 +1103,16 @@
           b.style.height = h + 'px';
           b.style.opacity = raw > 10 ? '0.85' : '0.25';
         });
-      }
-      draw();
+      })();
     } else {
-      /* Simulated bars */
-      function fakeWave() {
-        waveAF = requestAnimationFrame(fakeWave);
+      (function fake() {
+        waveAF = requestAnimationFrame(fake);
         bars.forEach((b, i) => {
           const center = Math.abs(i - BAR_COUNT/2);
           const base = Math.max(3, 20 - center);
-          const h = base + Math.floor(Math.random() * 14);
-          b.style.height = h + 'px';
+          b.style.height = (base + Math.floor(Math.random() * 14)) + 'px';
         });
-      }
-      fakeWave();
+      })();
     }
   }
 
@@ -1071,47 +1121,35 @@
     bars.forEach(b => { b.style.height = '3px'; b.style.opacity = ''; });
   }
 
-  /* ── Try to get real audio for waveform ── */
   async function initAudio() {
     if (audioCtx) return;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      micStream = stream;
-      audioCtx  = new (window.AudioContext || window.webkitAudioContext)();
-      analyser  = audioCtx.createAnalyser();
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioCtx.createAnalyser();
       analyser.fftSize = 256;
-      dataArr   = new Uint8Array(analyser.frequencyBinCount);
-      const src = audioCtx.createMediaStreamSource(stream);
-      src.connect(analyser);
-    } catch(e) {
-      /* Mic permission denied — will still work for speech, just no real waveform */
-    }
+      dataArr = new Uint8Array(analyser.frequencyBinCount);
+      audioCtx.createMediaStreamSource(stream).connect(analyser);
+    } catch(e) {}
   }
 
-  /* ── Status ── */
   function setStatus(cls, msg) {
     statusRow.className = 'status-row ' + cls;
     sTxt.textContent = msg;
   }
 
-  /* ── Build recognition ── */
   function buildRec() {
     if (!SR) return null;
     const r = new SR();
-
-    /* ACCURACY SETTINGS:
-       - maxAlternatives: 5  → picks highest-confidence word from 5 options
-       - continuous: true    → never stops mid-sentence
-       - interimResults: true → shows live text as you speak
-    */
-    r.continuous      = true;
-    r.interimResults  = true;
+    r.continuous = true;
+    r.interimResults = true;
     r.maxAlternatives = 5;
-    r.lang            = lang;
+    r.lang = lang;
 
     r.onstart = function () {
       setStatus('is-live', '🔴 Recording… bolo ab');
       micBtn.classList.add('is-rec');
+      micBtn.setAttribute('aria-pressed','true');
       micLbl.textContent = 'Stop';
       tZone.classList.add('active');
       interimEl.classList.add('cursor-blink');
@@ -1121,93 +1159,58 @@
 
     r.onresult = function (e) {
       clearTimeout(silenceTmr);
-
-      let interim  = '';
-      let addFinal = '';
-
+      let interim = '', addFinal = '';
       for (let i = e.resultIndex; i < e.results.length; i++) {
-        /* Pick alternative with highest confidence */
-        let best     = e.results[i][0].transcript;
+        let best = e.results[i][0].transcript;
         let bestConf = e.results[i][0].confidence || 0;
         for (let j = 1; j < e.results[i].length; j++) {
           const conf = e.results[i][j].confidence || 0;
           if (conf > bestConf) { bestConf = conf; best = e.results[i][j].transcript; }
         }
-
-        if (e.results[i].isFinal) {
-          addFinal += best;
-        } else {
-          interim += best;
-        }
+        if (e.results[i].isFinal) addFinal += best;
+        else interim += best;
       }
-
       if (addFinal) {
         undoStk.push(finalTxt);
         if (undoStk.length > 80) undoStk.shift();
-
-        /* Smart space: add space between words unless last char is punctuation/newline */
-        if (finalTxt && !/[\s।.!?,;:'")\]\n]$/.test(finalTxt)) {
-          finalTxt += ' ';
-        }
-        finalTxt    += addFinal.trim();
-        outTa.value  = finalTxt;
+        if (finalTxt && !/[\s।.!?,;:'")\]\n]$/.test(finalTxt)) finalTxt += ' ';
+        finalTxt += addFinal.trim();
+        outTa.value = finalTxt;
         updStats();
         outTa.scrollTop = outTa.scrollHeight;
       }
-
       interimEl.textContent = interim;
-
-      /* Silence timeout: 10 seconds generous for thinking gaps */
-      silenceTmr = setTimeout(function () {
-        if (isOn) try { r.stop(); } catch(ex) {}
-      }, 10000);
+      silenceTmr = setTimeout(() => { if (isOn) try { r.stop(); } catch(ex) {} }, 10000);
     };
 
     r.onerror = function (e) {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
         showToast('⚠ Microphone permission deny hua');
         setStatus('', 'Mic permission allow karein aur reload karein');
-        stop_rec(); return;
+        stop_rec();
       }
-      if (e.error === 'network') {
-        setStatus('', 'Network error — retry ho raha hai…'); return;
-      }
-      /* no-speech / aborted: let onend restart */
     };
 
     r.onend = function () {
       clearTimeout(silenceTmr);
       interimEl.textContent = '';
       if (isOn) {
-        /* Immediate restart — <100ms gap so no words are missed */
         clearTimeout(restartTmr);
-        restartTmr = setTimeout(function () {
-          if (isOn && rec) try { rec.start(); } catch(ex) {}
-        }, 80);
-      } else {
-        ui_stopped();
-      }
+        restartTmr = setTimeout(() => { if (isOn && rec) try { rec.start(); } catch(ex) {} }, 80);
+      } else ui_stopped();
     };
-
     return r;
   }
 
-  /* ── Toggle ── */
   window.toggleRec = function () {
-    if (!SR) {
-      showToast('⚠ Sirf Google Chrome browser use karein');
-      setStatus('', 'Chrome browser required');
-      return;
-    }
-    if (!isOn) start_rec();
-    else stop_rec();
+    if (!SR) { showToast('⚠ Sirf Google Chrome browser use karein'); setStatus('', 'Chrome browser required'); return; }
+    isOn ? stop_rec() : start_rec();
   };
 
   async function start_rec() {
     await initAudio();
     isOn = true;
-    if (!rec) rec = buildRec();
-    else rec.lang = lang;
+    if (!rec) rec = buildRec(); else rec.lang = lang;
     try { rec.start(); } catch(ex) {}
   }
 
@@ -1221,6 +1224,7 @@
 
   function ui_stopped() {
     micBtn.classList.remove('is-rec');
+    micBtn.setAttribute('aria-pressed','false');
     micLbl.textContent = 'Start';
     tZone.classList.remove('active');
     interimEl.textContent = '';
@@ -1232,25 +1236,18 @@
     );
   }
 
-  /* ── Keyboard shortcuts ── */
   document.addEventListener('keydown', function (e) {
-    if (e.code === 'Space' && document.activeElement !== outTa) {
-      e.preventDefault(); window.toggleRec();
-    }
+    if (e.code === 'Space' && document.activeElement !== outTa) { e.preventDefault(); window.toggleRec(); }
     if (e.code === 'Escape' && isOn) stop_rec();
-    if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') {
-      e.preventDefault(); doUndo();
-    }
+    if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ') { e.preventDefault(); doUndo(); }
   });
 
-  /* ── Actions ── */
   window.doCopy = function () {
     if (!outTa.value.trim()) { showToast('Kuch nahi copy karne ke liye'); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
+    if (navigator.clipboard) {
       navigator.clipboard.writeText(outTa.value).then(() => showToast('✓ Copy ho gaya!'));
     } else {
-      outTa.select();
-      document.execCommand('copy');
+      outTa.select(); document.execCommand('copy');
       window.getSelection && window.getSelection().removeAllRanges();
       showToast('✓ Copy ho gaya!');
     }
@@ -1263,17 +1260,15 @@
     a.href = URL.createObjectURL(b);
     a.download = 'voice-text-' + Date.now() + '.txt';
     document.body.appendChild(a); a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(a.href);
+    document.body.removeChild(a); URL.revokeObjectURL(a.href);
     showToast('⬇ Download ho raha hai…');
   };
 
   window.doWC = function () {
     const v = outTa.value.trim();
     const w = v ? v.split(/\s+/).length : 0;
-    const c = outTa.value.length;
     const s = v ? v.split(/[.!?।]+/).filter(x => x.trim()).length : 0;
-    showToast('Words: ' + w + '  ·  Chars: ' + c + '  ·  Sentences: ' + s);
+    showToast('Words: ' + w + '  ·  Chars: ' + outTa.value.length + '  ·  Sentences: ' + s);
   };
 
   window.doClear = function () {
@@ -1291,48 +1286,86 @@
       finalTxt = undoStk.pop();
       outTa.value = finalTxt;
       updStats(); showToast('↩ Undo ho gaya');
-    } else { showToast('Kuch nahi undo karne ke liye'); }
+    } else showToast('Kuch nahi undo karne ke liye');
   };
 
-  /* ── Toast ── */
+  let toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
-    clearTimeout(toastTmr);
-    toastTmr = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
-
   window.showToast = showToast;
 
 })();
 </script>
 
-<!-- Schema: FAQ -->
+<!-- ═══ SCHEMA MARKUP ═══ -->
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"Is this voice to text tool free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Wordcnt voice to text is 100% free, no login required."}},
-    {"@type":"Question","name":"Does it support Hindi voice typing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select Hindi and speak — Devanagari text appears instantly in real time."}},
-    {"@type":"Question","name":"Which browser is required?","acceptedAnswer":{"@type":"Answer","text":"Google Chrome on desktop or Android works best with the Web Speech API."}},
-    {"@type":"Question","name":"Is my voice data private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Audio is processed locally in your browser. Nothing is sent to Wordcnt servers."}},
-    {"@type":"Question","name":"Can I use it on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. Fully optimised for mobile Chrome on Android and iPhone."}}
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this voice to text tool free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Wordcnt voice to text is 100% free, no login required. Both live voice typing and audio file transcription are free." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it support Hindi voice typing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select Hindi and speak — Devanagari text appears instantly in real time. Hinglish (Hindi + English mix) is also supported." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which browser is required for voice to text?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Google Chrome on desktop or Android works best. Safari on iPhone also supports it via the Web Speech API." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my voice data private?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Audio is processed in your browser. Nothing is sent to Wordcnt servers. Your voice is completely private." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I transcribe audio files?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Visit the Audio to Text tool at wordcnt.com/audio-to-text.html to upload MP3, M4A, CAF, WAV and 10+ more formats. Files are processed by AI and never stored." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it on mobile?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Fully optimised for mobile. Open in Chrome on Android or iPhone and tap the mic button." }
+    }
   ]
 }
 </script>
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"Voice to Text Online – Wordcnt",
-  "url":"https://wordcnt.com/voice-to-text.html",
-  "description":"Free browser-based voice to text supporting Hindi, English and 99+ languages. No login, no install, privacy-first.",
-  "applicationCategory":"UtilitiesApplication",
-  "operatingSystem":"Any",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "inLanguage":["en","hi","mr","gu","bn","ta","te","pa","kn","ml","ur"]
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Voice to Text Online – Wordcnt",
+  "url": "https://wordcnt.com/voice-to-text.html",
+  "description": "Free browser-based voice to text supporting Hindi, English and 99+ languages. No login, no install, privacy-first.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Best in Chrome.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "inLanguage": ["en", "hi", "mr", "gu", "bn", "ta", "te", "pa", "kn", "ml", "ur"],
+  "featureList": ["Real-time speech recognition", "99+ languages", "Hindi Devanagari support", "No login required", "Privacy-first"],
+  "author": { "@type": "Organization", "name": "Wordcnt", "url": "https://wordcnt.com" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wordcnt.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Voice to Text", "item": "https://wordcnt.com/voice-to-text.html" }
+  ]
 }
 </script>
 

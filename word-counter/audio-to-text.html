@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Audio to Text Online Free - Convert MP3, M4A, WAV to Text | Wordcnt</title>
+  <meta name="description" content="Convert any audio file to text free online. Upload MP3, M4A, CAF (iPhone), WAV, FLAC and 10+ formats. AI-powered transcription in Hindi, English and 30+ languages. No login. Files never stored." />
+  <meta name="keywords" content="audio to text, mp3 to text, audio transcription online free, convert audio to text, speech to text file upload, hindi audio transcription, iphone voice memo to text, m4a to text, wav to text" />
+  <meta name="author" content="Wordcnt" />
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://wordcnt.com/audio-to-text.html">
+
+  <meta property="og:title" content="Audio to Text Online Free – MP3, M4A, WAV | Wordcnt" />
+  <meta property="og:description" content="Upload any audio file and convert to text. AI-powered. Hindi, English & 30+ languages. No login. Files never stored." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wordcnt.com/audio-to-text.html" />
+  <meta property="og:image" content="https://wordcnt.com/og-image-audio.png" />
+  <meta property="og:site_name" content="Wordcnt" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Audio to Text Online Free – MP3, M4A, WAV | Wordcnt" />
+  <meta name="twitter:description" content="Upload audio file → get text instantly. AI-powered. 30+ languages. Free." />
+
+  <link rel="alternate" hreflang="en" href="https://wordcnt.com/audio-to-text.html" />
+  <link rel="alternate" hreflang="x-default" href="https://wordcnt.com/audio-to-text.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <script>
+    if (location.hostname.endsWith("pages.dev")) {
+      const meta = document.createElement("meta");
+      meta.name = "robots"; meta.content = "noindex, nofollow";
+      document.head.appendChild(meta);
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #16161f;
+      --bg4: #1c1c28;
+      --surf: #1e1e2c;
+      --bdr: rgba(255,255,255,.08);
+      --bdr2: rgba(255,255,255,.13);
+      --acc: #7c6cff;
+      --acc2: #a08cfb;
+      --grn: #00d68f;
+      --red: #ff4d6a;
+      --yel: #ffd166;
+      --txt: #f0f0ff;
+      --txt2: #a0a0c0;
+      --txt3: #606080;
+      --mono: 'Space Mono', monospace;
+      --body: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--body);
+      background: var(--bg);
+      color: var(--txt);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ══ NAV ══ */
+    .site-header {
+      background: rgba(10,10,15,.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--bdr);
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      height: 52px;
+    }
+    .nav-in {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-logo { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; color: var(--txt); text-decoration: none; letter-spacing: -0.04em; flex-shrink: 0; }
+    .nav-logo em { color: var(--acc2); font-style: normal; }
+    .nav-badge { font-size: 0.65rem; font-weight: 700; color: var(--acc2); background: rgba(124,108,255,.15); border: 1px solid rgba(124,108,255,.3); padding: 0.18rem 0.55rem; border-radius: 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; flex: 1; overflow-x: auto; scrollbar-width: none; margin-left: 0.3rem; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { font-size: 0.72rem; font-weight: 500; color: var(--txt3); text-decoration: none; padding: 0.28rem 0.55rem; border-radius: 5px; white-space: nowrap; transition: color .13s, background .13s; }
+    .nav-links a:hover { color: var(--txt2); background: rgba(255,255,255,.05); }
+    .nav-links a.active { color: var(--acc2); background: rgba(124,108,255,.12); font-weight: 600; }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* ══ PAGE ══ */
+    .page { max-width: 900px; margin: 0 auto; padding: 0; position: relative; z-index: 1; }
+
+    /* ══ HERO ══ */
+    .hero {
+      padding: 1.8rem 1rem 1.2rem;
+      border-bottom: 1px solid var(--bdr);
+      background: var(--bg2);
+      text-align: center;
+    }
+    .hero h1 {
+      font-family: var(--mono);
+      font-size: clamp(1.2rem, 4vw, 1.7rem);
+      font-weight: 700;
+      color: var(--txt);
+      letter-spacing: -0.04em;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 em { color: var(--acc2); font-style: normal; }
+    .hero p { font-size: 0.85rem; color: var(--txt2); max-width: 500px; margin: 0 auto; line-height: 1.65; }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: center;
+      margin-top: 0.8rem;
+    }
+    .hb {
+      font-size: 0.62rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+    .hb.green { color: var(--grn); background: rgba(0,214,143,.1); border: 1px solid rgba(0,214,143,.2); }
+    .hb.purple { color: var(--acc2); background: rgba(124,108,255,.1); border: 1px solid rgba(124,108,255,.2); }
+    .hb.yellow { color: var(--yel); background: rgba(255,209,102,.1); border: 1px solid rgba(255,209,102,.2); }
+
+    /* ══ MAIN TOOL ══ */
+    .tool-wrap {
+      padding: 1rem 1rem 0;
+      background: var(--bg);
+    }
+
+    /* Lang + task row */
+    .options-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+    }
+    .opt-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      flex: 1;
+      min-width: 130px;
+    }
+    .opt-lbl { font-size: 0.6rem; font-weight: 700; color: var(--txt3); text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--mono); }
+    .opt-sel {
+      background: var(--bg3);
+      border: 1px solid var(--bdr2);
+      color: var(--txt);
+      font-family: var(--body);
+      font-size: 0.78rem;
+      padding: 0.42rem 1.6rem 0.42rem 0.65rem;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+      transition: border-color .15s;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23a0a0c0'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.55rem center;
+      width: 100%;
+    }
+    .opt-sel:focus { border-color: var(--acc); }
+
+    /* Drop zone */
+    .drop-zone {
+      border: 2px dashed var(--bdr2);
+      border-radius: 14px;
+      padding: 1.8rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      cursor: pointer;
+      transition: all .2s;
+      background: var(--bg2);
+      position: relative;
+      text-align: center;
+      margin-bottom: 0.7rem;
+    }
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--acc2);
+      background: rgba(124,108,255,.06);
+      box-shadow: inset 0 0 0 1px rgba(124,108,255,.2), 0 0 24px rgba(124,108,255,.06);
+    }
+    .drop-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .dz-icon { font-size: 2.5rem; opacity: 0.7; }
+    .dz-title { font-family: var(--mono); font-weight: 700; font-size: 0.88rem; color: var(--txt); }
+    .dz-sub { font-size: 0.7rem; color: var(--txt3); line-height: 1.55; max-width: 320px; }
+    .dz-formats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.28rem;
+      justify-content: center;
+      margin-top: 0.2rem;
+    }
+    .fmt {
+      font-size: 0.55rem;
+      font-weight: 700;
+      font-family: var(--mono);
+      color: var(--acc2);
+      background: rgba(124,108,255,.12);
+      border: 1px solid rgba(124,108,255,.2);
+      padding: 0.12rem 0.4rem;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* File card */
+    .file-card {
+      display: none;
+      background: var(--bg2);
+      border: 1px solid var(--bdr2);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.7rem;
+    }
+    .file-card.show { display: flex; }
+    .fc-ico { font-size: 1.6rem; flex-shrink: 0; }
+    .fc-info { flex: 1; min-width: 0; }
+    .fc-name { font-size: 0.8rem; font-weight: 600; color: var(--txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fc-meta { font-size: 0.65rem; color: var(--txt3); margin-top: 0.1rem; }
+    .fc-rm { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--bdr); background: none; color: var(--txt3); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; flex-shrink: 0; transition: all .13s; }
+    .fc-rm:hover { background: rgba(255,77,106,.1); border-color: var(--red); color: var(--red); }
+
+    /* Size warning */
+    .size-warn {
+      display: none;
+      background: rgba(255,77,106,.1);
+      border: 1px solid rgba(255,77,106,.35);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.75rem;
+      color: #ff8098;
+      font-weight: 600;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+      animation: shakeWarn .3s ease;
+    }
+    .size-warn.show { display: flex; }
+    @keyframes shakeWarn { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+
+    /* Progress */
+    .prog-wrap { display: none; margin-bottom: 0.7rem; }
+    .prog-wrap.show { display: block; }
+    .prog-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .prog-msg { font-size: 0.72rem; font-weight: 600; color: var(--acc2); font-family: var(--mono); }
+    .prog-num { font-size: 0.9rem; font-weight: 800; color: var(--acc2); font-family: var(--mono); }
+    .prog-bar { width: 100%; height: 7px; background: var(--bg3); border-radius: 100px; overflow: hidden; border: 1px solid var(--bdr); }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--acc), var(--acc2), var(--grn));
+      background-size: 300% 100%;
+      border-radius: 100px;
+      transition: width .35s ease;
+      animation: shimmer 2.5s linear infinite;
+    }
+    @keyframes shimmer { 0%{background-position:300% 0} 100%{background-position:-300% 0} }
+    .prog-steps { display: flex; gap: 0.3rem; margin-top: 0.5rem; flex-wrap: wrap; }
+    .pstep {
+      font-size: 0.6rem; padding: 0.18rem 0.5rem; border-radius: 100px;
+      border: 1px solid var(--bdr); color: var(--txt3); background: var(--bg3);
+      transition: all .3s; font-weight: 500;
+    }
+    .pstep.active { color: var(--acc2); background: rgba(124,108,255,.15); border-color: rgba(124,108,255,.4); box-shadow: 0 0 8px rgba(124,108,255,.2); }
+    .pstep.done { color: var(--grn); background: rgba(0,214,143,.1); border-color: rgba(0,214,143,.3); }
+
+    /* Transcribe button */
+    .go-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, var(--acc) 0%, #9b8bff 100%);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all .2s;
+      outline: none;
+      box-shadow: 0 4px 20px rgba(124,108,255,.3);
+      margin-bottom: 0.8rem;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .go-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(124,108,255,.45); }
+    .go-btn:active:not(:disabled) { transform: translateY(0); }
+    .go-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* Result area */
+    .result-box {
+      background: var(--bg2);
+      border: 1px solid var(--bdr);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 0.7rem;
+    }
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid var(--bdr);
+      background: var(--bg3);
+    }
+    .result-lbl { font-size: 0.65rem; font-weight: 700; color: var(--txt3); text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--mono); }
+    .result-stats { font-size: 0.65rem; color: var(--txt3); }
+    .result-stats strong { color: var(--acc2); font-family: var(--mono); }
+    #uploadTa {
+      width: 100%;
+      min-height: 180px;
+      background: transparent;
+      border: none;
+      resize: vertical;
+      padding: 0.9rem;
+      font-family: var(--body);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--txt);
+      outline: none;
+    }
+    #uploadTa::placeholder { color: var(--txt3); font-style: italic; font-size: 0.85rem; }
+
+    /* Action buttons */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .dl-btn {
+      padding: 0.65rem 0.4rem;
+      border-radius: 9px;
+      border: 1px solid var(--bdr2);
+      background: var(--bg3);
+      color: var(--txt2);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all .15s;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dl-btn:hover:not(:disabled) { border-color: var(--acc2); color: var(--acc2); background: rgba(124,108,255,.1); }
+    .dl-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* ══ SEO ══ */
+    .seo-wrap { padding: 0 1rem 3rem; border-top: 1px solid var(--bdr); background: var(--bg2); margin-top: 1rem; }
+    .seo-sec h2 { font-family: var(--mono); font-size: 0.95rem; font-weight: 700; color: var(--acc2); letter-spacing: -0.02em; margin: 2rem 0 0.6rem; }
+    .seo-sec h2:first-child { margin-top: 1.5rem; }
+    .seo-sec h3 { font-family: var(--mono); font-size: 0.82rem; font-weight: 700; color: var(--txt2); margin: 1.1rem 0 0.35rem; }
+    .seo-sec p { font-size: 0.84rem; color: var(--txt2); line-height: 1.75; margin-bottom: 0.7rem; }
+    .seo-sec ul { margin: 0.4rem 0 0.8rem 1.1rem; }
+    .seo-sec li { font-size: 0.84rem; color: var(--txt2); line-height: 1.7; margin-bottom: 0.25rem; }
+    .seo-sec a { color: var(--acc2); text-decoration: none; }
+    .seo-sec a:hover { text-decoration: underline; }
+
+    .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px,1fr)); gap: 0.55rem; margin-top: 0.7rem; }
+    .how-step { background: var(--bg3); border: 1px solid var(--bdr); border-radius: 10px; padding: 0.85rem; display: flex; gap: 0.6rem; align-items: flex-start; }
+    .sn { width: 22px; height: 22px; border-radius: 50%; background: rgba(124,108,255,.2); border: 1px solid rgba(124,108,255,.4); color: var(--acc2); font-family: var(--mono); font-size: 0.65rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .st { font-size: 0.77rem; color: var(--txt2); line-height: 1.5; }
+    .st strong { color: var(--txt); display: block; font-size: 0.79rem; margin-bottom: 0.1rem; }
+
+    .fmt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(75px, 1fr)); gap: 0.4rem; margin-top: 0.6rem; }
+    .fmt-card { background: var(--bg3); border: 1px solid var(--bdr); border-radius: 8px; padding: 0.5rem; text-align: center; }
+    .fmt-card .ext { font-family: var(--mono); font-size: 0.75rem; font-weight: 700; color: var(--acc2); }
+    .fmt-card .desc { font-size: 0.6rem; color: var(--txt3); margin-top: 0.15rem; line-height: 1.3; }
+
+    .faq-list { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .faq-item { border: 1px solid var(--bdr); border-radius: 8px; overflow: hidden; }
+    .faq-q { padding: 0.75rem 1rem; font-size: 0.83rem; font-weight: 600; color: var(--txt); cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: var(--bg3); user-select: none; list-style: none; transition: background .13s; }
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-q:hover { background: var(--surf); }
+    .faq-q::after { content:'+'; color: var(--acc2); font-size:1.1rem; flex-shrink:0; margin-left:0.5rem; font-weight:400; }
+    details[open] > .faq-q::after { content:'−'; }
+    details[open] > .faq-q { color: var(--acc2); background: rgba(124,108,255,.08); }
+    .faq-a { padding: 0.7rem 1rem; font-size: 0.82rem; color: var(--txt2); line-height: 1.7; background: var(--bg2); border-top: 1px solid var(--bdr); }
+
+    /* Footer */
+    .site-footer { background: var(--bg); border-top: 1px solid var(--bdr); padding: 1.2rem 1rem; }
+    .footer-links { max-width: 900px; margin: 0 auto 0.75rem; display: flex; flex-wrap: wrap; gap: 0.2rem; justify-content: center; }
+    .footer-links a { font-size: 0.72rem; color: var(--txt3); text-decoration: none; padding: 0.22rem 0.55rem; border-radius: 4px; transition: color .13s; }
+    .footer-links a:hover { color: var(--acc2); }
+    .footer-line { text-align: center; font-size: 0.69rem; color: var(--txt3); font-family: var(--mono); }
+
+    /* Toast */
+    .toast { position: fixed; bottom: 5.5rem; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(255,255,255,.12); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: var(--txt); border: 1px solid rgba(255,255,255,.15); font-family: var(--body); font-size: 0.78rem; font-weight: 600; padding: 0.55rem 1.4rem; border-radius: 100px; box-shadow: 0 8px 32px rgba(0,0,0,.4); z-index: 9999; pointer-events: none; opacity: 0; transition: transform .28s cubic-bezier(.34,1.56,.64,1), opacity .28s; white-space: nowrap; max-width: 92vw; text-align: center; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 480px) {
+      .dl-grid { grid-template-columns: 1fr 1fr; }
+      .hero { padding: 1.2rem 1rem 1rem; }
+      .go-btn { font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav-in" aria-label="Main navigation">
+    <a href="/" class="nav-logo">Wordcnt<em>.</em></a>
+    <span class="nav-badge">🤖 AI</span>
+    <div class="nav-links">
+      <a href="/">Word Counter</a>
+      <a href="/tools.html">All Tools</a>
+      <a href="/voice-to-text.html">Voice to Text</a>
+      <a href="/audio-to-text.html" class="active" aria-current="page">Audio to Text</a>
+      <a href="/character-counter.html">Character Counter</a>
+      <a href="/essay-word-count.html">Essay</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Audio to Text — <em>Free AI Transcription</em></h1>
+    <p>Upload any audio file and get accurate text in seconds. iPhone voice memos, WhatsApp audio, meetings, lectures — sab kuch.</p>
+    <div class="hero-badges">
+      <span class="hb green">✓ 100% Free</span>
+      <span class="hb purple">🌐 30+ Languages</span>
+      <span class="hb yellow">🔒 Files Never Stored</span>
+      <span class="hb green">⚡ AI Powered</span>
+      <span class="hb purple">📱 iPhone CAF/M4A</span>
+      <span class="hb yellow">📁 13 Formats</span>
+    </div>
+  </section>
+
+  <!-- TOOL -->
+  <div class="tool-wrap">
+
+    <!-- Options -->
+    <div class="options-row">
+      <div class="opt-group">
+        <span class="opt-lbl">Language</span>
+        <select class="opt-sel" id="ulangSel" aria-label="Select audio language">
+          <optgroup label="— Auto —">
+            <option value="">🔍 Auto Detect (Recommended)</option>
+          </optgroup>
+          <optgroup label="— India —">
+            <option value="hi">🇮🇳 Hindi · हिंदी</option>
+            <option value="en">English</option>
+            <option value="mr">Marathi · मराठी</option>
+            <option value="gu">Gujarati · ગુજ.</option>
+            <option value="bn">Bengali · বাংলা</option>
+            <option value="ta">Tamil · தமிழ்</option>
+            <option value="te">Telugu · తెలుగు</option>
+            <option value="pa">Punjabi · ਪੰਜਾਬੀ</option>
+            <option value="kn">Kannada · ಕನ್ನಡ</option>
+            <option value="ml">Malayalam · മലയ്</option>
+            <option value="or">Odia · ଓଡ଼ିଆ</option>
+            <option value="as">Assamese</option>
+            <option value="ur">Urdu · اردو</option>
+          </optgroup>
+          <optgroup label="— World —">
+            <option value="zh">Chinese · 中文</option>
+            <option value="ja">Japanese · 日本語</option>
+            <option value="ko">Korean · 한국어</option>
+            <option value="ar">Arabic · العربية</option>
+            <option value="fa">Persian · فارسی</option>
+            <option value="tr">Turkish</option>
+            <option value="ru">Russian</option>
+            <option value="de">German</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+            <option value="pt">Portuguese</option>
+            <option value="it">Italian</option>
+            <option value="nl">Dutch</option>
+            <option value="pl">Polish</option>
+            <option value="vi">Vietnamese</option>
+            <option value="th">Thai</option>
+            <option value="id">Indonesian</option>
+            <option value="ms">Malay</option>
+            <option value="sw">Swahili</option>
+            <option value="uk">Ukrainian</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="opt-group">
+        <span class="opt-lbl">Output</span>
+        <select class="opt-sel" id="taskSel" aria-label="Select output type">
+          <option value="transcribe">Transcribe (Keep Language)</option>
+          <option value="translate">Translate → English</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Drop zone -->
+    <div class="drop-zone" id="dropZone" role="button" aria-label="Drop audio file or click to browse">
+      <input type="file" id="fileInput"
+        accept="audio/*,video/mp4,video/webm,.mp3,.mp4,.m4a,.wav,.webm,.ogg,.flac,.aac,.amr,.caf,.opus,.wma,.3gp,.oga,.mpeg,.mpga"
+        onchange="onFileSelect(this.files[0])"
+        aria-label="Choose audio file" />
+      <span class="dz-icon" aria-hidden="true">🎵</span>
+      <span class="dz-title">Drop audio file here or tap to browse</span>
+      <span class="dz-sub">iPhone voice memos (CAF/M4A), WhatsApp audio (OGG), meeting recordings, lectures — all welcome</span>
+      <div class="dz-formats" aria-label="Supported formats">
+        <span class="fmt">MP3</span><span class="fmt">M4A</span><span class="fmt">CAF</span>
+        <span class="fmt">WAV</span><span class="fmt">MP4</span><span class="fmt">OGG</span>
+        <span class="fmt">FLAC</span><span class="fmt">AAC</span><span class="fmt">AMR</span>
+        <span class="fmt">OPUS</span><span class="fmt">WMA</span><span class="fmt">WebM</span>
+        <span class="fmt">3GP</span>
+      </div>
+      <span style="font-size:.65rem;color:var(--txt3);margin-top:.2rem;">Max 20 MB per file</span>
+    </div>
+
+    <!-- File card -->
+    <div class="file-card" id="fileCard" role="region" aria-label="Selected file">
+      <span class="fc-ico" id="fcIco" aria-hidden="true">🎵</span>
+      <div class="fc-info">
+        <div class="fc-name" id="fcName">—</div>
+        <div class="fc-meta" id="fcMeta">—</div>
+      </div>
+      <button class="fc-rm" onclick="removeFile()" title="Remove file" aria-label="Remove selected file">✕</button>
+    </div>
+
+    <!-- Size warning -->
+    <div class="size-warn" id="sizeWarn" role="alert">
+      ⚠️ &nbsp;File 20 MB se badi hai — please ek chhoti file select karein
+    </div>
+
+    <!-- Progress -->
+    <div class="prog-wrap" id="progWrap" role="progressbar" aria-label="Transcription progress">
+      <div class="prog-top">
+        <span class="prog-msg" id="progMsg">Processing…</span>
+        <span class="prog-num" id="progNum">0%</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <div class="prog-steps">
+        <span class="pstep" id="ps1">📤 Uploading</span>
+        <span class="pstep" id="ps2">🧠 Analyzing</span>
+        <span class="pstep" id="ps3">📝 Transcribing</span>
+        <span class="pstep" id="ps4">✅ Done</span>
+      </div>
+    </div>
+
+    <!-- Button -->
+    <button class="go-btn" id="goBtn" onclick="doTranscribe()" disabled aria-label="Start transcription">
+      ✨ &nbsp;Transcribe Audio
+    </button>
+
+    <!-- Result -->
+    <div class="result-box">
+      <div class="result-header">
+        <span class="result-lbl">// Transcript</span>
+        <span class="result-stats" id="resStats"></span>
+      </div>
+      <textarea id="uploadTa"
+        placeholder="Audio upload karein aur Transcribe button dabayein…&#10;&#10;Text yahan aayega — edit bhi kar sakte hain."
+        spellcheck="true"
+        aria-label="Transcription output"
+        aria-live="polite"
+      ></textarea>
+    </div>
+
+    <!-- Download buttons -->
+    <div class="dl-grid">
+      <button class="dl-btn" id="dlCopyBtn" onclick="dlCopy()" disabled aria-label="Copy text">📋 Copy</button>
+      <button class="dl-btn" id="dlTxtBtn"  onclick="dlTxt()"  disabled aria-label="Download as TXT">📄 TXT</button>
+      <button class="dl-btn" id="dlDocxBtn" onclick="dlDocx()" disabled aria-label="Download as document">📝 DOC</button>
+    </div>
+
+  </div>
+  <!-- /tool-wrap -->
+
+  <!-- SEO -->
+  <div class="seo-wrap">
+  <article class="seo-sec">
+
+    <h2>// How to Use — Audio to Text</h2>
+    <div class="how-grid">
+      <div class="how-step"><span class="sn">1</span><div class="st"><strong>Language Choose Karein</strong>Auto detect ya apni language manually select karein.</div></div>
+      <div class="how-step"><span class="sn">2</span><div class="st"><strong>File Upload Karein</strong>Drop karein ya browse se select karein — 13+ formats.</div></div>
+      <div class="how-step"><span class="sn">3</span><div class="st"><strong>Transcribe Dabayein</strong>AI seconds mein text generate karta hai.</div></div>
+      <div class="how-step"><span class="sn">4</span><div class="st"><strong>Copy ya Download</strong>TXT ya DOC mein save karein.</div></div>
+    </div>
+
+    <h2>// Supported Audio Formats</h2>
+    <div class="fmt-grid">
+      <div class="fmt-card"><div class="ext">CAF</div><div class="desc">iPhone Voice Memo</div></div>
+      <div class="fmt-card"><div class="ext">M4A</div><div class="desc">Apple Audio</div></div>
+      <div class="fmt-card"><div class="ext">MP3</div><div class="desc">Universal</div></div>
+      <div class="fmt-card"><div class="ext">WAV</div><div class="desc">Uncompressed</div></div>
+      <div class="fmt-card"><div class="ext">OGG</div><div class="desc">WhatsApp</div></div>
+      <div class="fmt-card"><div class="ext">FLAC</div><div class="desc">Lossless</div></div>
+      <div class="fmt-card"><div class="ext">AAC</div><div class="desc">Compressed</div></div>
+      <div class="fmt-card"><div class="ext">AMR</div><div class="desc">Phone Calls</div></div>
+      <div class="fmt-card"><div class="ext">OPUS</div><div class="desc">Telegram</div></div>
+      <div class="fmt-card"><div class="ext">WMA</div><div class="desc">Windows</div></div>
+      <div class="fmt-card"><div class="ext">WebM</div><div class="desc">Browser</div></div>
+      <div class="fmt-card"><div class="ext">3GP</div><div class="desc">Mobile Video</div></div>
+      <div class="fmt-card"><div class="ext">MP4</div><div class="desc">Video+Audio</div></div>
+    </div>
+
+    <h2>// Audio to Text — AI Transcription Tool</h2>
+    <p>This free audio to text converter uses advanced AI speech recognition to transcribe your audio files into accurate text. Simply upload your file — no registration, no software download, no subscription needed.</p>
+    <p>Perfect for transcribing meetings, lectures, interviews, podcasts, YouTube videos saved as MP3, voice notes, and more. Supports Hindi, English, and 30+ languages with automatic language detection.</p>
+
+    <h3>// iPhone Voice Memo to Text</h3>
+    <p>iPhone voice memos CAF ya M4A format mein save hoti hain. Dono formats fully supported hain. Voice Memos app se file share karein aur yahan upload karein — seconds mein text milega.</p>
+
+    <h3>// WhatsApp Audio to Text</h3>
+    <p>WhatsApp audio messages OGG format mein hote hain. File ko phone se download karein aur yahan upload karein — Hindi, English, ya koi bhi language mein accurate transcript milega.</p>
+
+    <h2>// FAQ</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-q">Kya audio file transcription free hai?</summary>
+        <div class="faq-a">Haan, bilkul free hai. Koi login, subscription, ya hidden charges nahi hain.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Kya meri audio file safe hai? Kahan jaati hai?</summary>
+        <div class="faq-a">Aapki file sirf transcription ke liye process hoti hai aur kahin bhi store nahi ki jaati. Processing complete hone ke baad file automatically delete ho jaati hai. Hum aapki privacy seriously lete hain.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Maximum file size kitni hai?</summary>
+        <div class="faq-a">Maximum 20 MB per file. Agar file badi hai, to usse kisi audio editor se compress karein ya chhote parts mein split karein.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Auto detect kitni accurately language identify karta hai?</summary>
+        <div class="faq-a">AI model badi achhi accuracy se language detect karta hai — Hindi, English, Hinglish sab. Lekin best results ke liye manually language select karna recommended hai.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">iPhone voice memo kaise upload karein?</summary>
+        <div class="faq-a">Voice Memos app mein memo ko open karein → Share button dabayein → Files ya AirDrop se apne device mein save karein → Yahan upload karein. CAF aur M4A dono support hain.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Translate feature kya karta hai?</summary>
+        <div class="faq-a">"Translate → English" select karne par AI pehle audio samjhega, phir usse English mein translate karke dega. Hindi audio English text mein milega.</div>
+      </details>
+    </div>
+
+    <h2>// Related Tools</h2>
+    <p>
+      <a href="/voice-to-text.html">Live Voice to Text</a> ·
+      <a href="/">Word Counter</a> ·
+      <a href="/character-counter.html">Character Counter</a> ·
+      <a href="/essay-word-count.html">Essay Word Count</a> ·
+      <a href="/hi/hindi-word-counter.html">Hindi Word Counter</a> ·
+      <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
+    </p>
+
+  </article>
+  </div>
+
+</div><!-- /page -->
+</main>
+
+<footer class="site-footer">
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="/">Word Counter</a>
+    <a href="/voice-to-text.html">Voice to Text</a>
+    <a href="/audio-to-text.html">Audio to Text</a>
+    <a href="/tools.html">All Tools</a>
+    <a href="/character-counter.html">Character Counter</a>
+    <a href="/essay-word-count.html">Essay</a>
+    <a href="/upsc-answer-word-limit.html">UPSC</a>
+    <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
+    <a href="/about-us.html">About</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+  <p class="footer-line">© <span id="yearEl"></span> Wordcnt.com · Free Audio Transcription &amp; Writing Tools</p>
+</footer>
+
+<div class="toast" id="toastEl" role="alert"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  document.getElementById('yearEl').textContent = new Date().getFullYear();
+
+  /* ══ REPLACE THIS WITH YOUR CLOUDFLARE WORKER URL ══ */
+  const WORKER_URL = 'https://YOUR_WORKER.YOUR_SUBDOMAIN.workers.dev';
+
+  const dropZone  = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const fileCard  = document.getElementById('fileCard');
+  const fcIco     = document.getElementById('fcIco');
+  const fcName    = document.getElementById('fcName');
+  const fcMeta    = document.getElementById('fcMeta');
+  const sizeWarn  = document.getElementById('sizeWarn');
+  const progWrap  = document.getElementById('progWrap');
+  const progFill  = document.getElementById('progFill');
+  const progNum   = document.getElementById('progNum');
+  const progMsg   = document.getElementById('progMsg');
+  const goBtn     = document.getElementById('goBtn');
+  const uploadTa  = document.getElementById('uploadTa');
+  const resStats  = document.getElementById('resStats');
+  const dlCopyBtn = document.getElementById('dlCopyBtn');
+  const dlTxtBtn  = document.getElementById('dlTxtBtn');
+  const dlDocxBtn = document.getElementById('dlDocxBtn');
+  const toastEl   = document.getElementById('toastEl');
+  const STEPS     = [document.getElementById('ps1'), document.getElementById('ps2'), document.getElementById('ps3'), document.getElementById('ps4')];
+
+  const MAX_MB = 20;
+  const EXT_ICONS = { CAF:'🍎', M4A:'🍎', MP3:'🎵', WAV:'🎶', MP4:'🎬', WEBM:'🎬', OGG:'💬', FLAC:'💎', AAC:'🎵', AMR:'📞', WMA:'🎵', OPUS:'🎵', '3GP':'📱' };
+
+  let currentFile = null;
+  let isBusy = false;
+
+  /* Drag & drop */
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  ['dragleave','dragend'].forEach(ev => dropZone.addEventListener(ev, () => dropZone.classList.remove('drag-over')));
+  dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('drag-over'); const f = e.dataTransfer.files[0]; if (f) onFileSelect(f); });
+
+  window.onFileSelect = function (f) {
+    if (!f) return;
+    currentFile = f;
+    const mb = (f.size / 1024 / 1024);
+    const ext = f.name.split('.').pop().toUpperCase();
+    fcIco.textContent = EXT_ICONS[ext] || '🎵';
+    fcName.textContent = f.name;
+    fcMeta.textContent = mb.toFixed(2) + ' MB · ' + ext + (f.type ? ' · ' + f.type : '');
+    fileCard.classList.add('show');
+    const toolarge = mb > MAX_MB;
+    sizeWarn.classList.toggle('show', toolarge);
+    goBtn.disabled = toolarge || isBusy;
+    resetProg();
+  };
+
+  window.removeFile = function () {
+    currentFile = null;
+    fileInput.value = '';
+    fileCard.classList.remove('show');
+    sizeWarn.classList.remove('show');
+    goBtn.disabled = true;
+    resetProg();
+  };
+
+  function resetProg() {
+    progWrap.classList.remove('show');
+    progFill.style.width = '0%';
+    progNum.textContent = '0%';
+    progMsg.textContent = 'Processing…';
+    STEPS.forEach(s => s.classList.remove('active','done'));
+  }
+
+  function setStep(n, pct, msg) {
+    STEPS.forEach((s, i) => {
+      s.classList.remove('active','done');
+      if (i < n) s.classList.add('done');
+      else if (i === n) s.classList.add('active');
+    });
+    progFill.style.width = pct + '%';
+    progNum.textContent = pct + '%';
+    progMsg.textContent = msg;
+    progWrap.setAttribute('aria-valuenow', pct);
+  }
+
+  window.doTranscribe = async function () {
+    if (!currentFile || isBusy) return;
+    if (WORKER_URL.includes('YOUR_WORKER')) { showToast('⚠ Worker URL set karein pehle'); return; }
+
+    isBusy = true;
+    goBtn.disabled = true;
+    uploadTa.value = '';
+    resStats.innerHTML = '';
+    dlCopyBtn.disabled = dlTxtBtn.disabled = dlDocxBtn.disabled = true;
+    progWrap.classList.add('show');
+    setStep(0, 8, 'File prepare ho rahi hai…');
+
+    const lang = document.getElementById('ulangSel').value;
+    const task = document.getElementById('taskSel').value;
+    const fd   = new FormData();
+    fd.append('file', currentFile, currentFile.name);
+    fd.append('language', lang);
+    fd.append('task', task);
+
+    try {
+      const text = await new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', WORKER_URL + '/transcribe');
+
+        xhr.upload.onprogress = e => {
+          if (e.lengthComputable) {
+            const p = Math.round((e.loaded / e.total) * 38) + 10;
+            progFill.style.width = p + '%';
+            progNum.textContent = p + '%';
+            setStep(0, p, 'Uploading…');
+          }
+        };
+
+        xhr.upload.onload = () => {
+          setStep(1, 55, 'AI audio analyze kar raha hai…');
+          setTimeout(() => setStep(2, 78, 'Transcribing speech to text…'), 600);
+        };
+
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try { resolve(JSON.parse(xhr.responseText).text || ''); }
+            catch(e) { resolve(xhr.responseText); }
+          } else {
+            try {
+              const err = JSON.parse(xhr.responseText);
+              reject(new Error(err.error || 'Server error ' + xhr.status));
+            } catch(e) { reject(new Error('Server error: ' + xhr.status)); }
+          }
+        };
+        xhr.onerror = () => reject(new Error('Network error — internet check karein'));
+        xhr.send(fd);
+      });
+
+      setStep(3, 100, '✅ Transcription complete!');
+      uploadTa.value = text;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      resStats.innerHTML = '<strong>' + words + '</strong> words · <strong>' + text.length + '</strong> chars';
+      dlCopyBtn.disabled = dlTxtBtn.disabled = dlDocxBtn.disabled = !text.trim();
+      showToast('✅ Transcription ready!');
+
+    } catch(err) {
+      resetProg();
+      uploadTa.value = '⚠ Error: ' + err.message + '\n\nKripya dobara try karein.';
+      showToast('⚠ ' + err.message);
+    } finally {
+      isBusy = false;
+      goBtn.disabled = false;
+    }
+  };
+
+  function dlBlob(text, name, type) {
+    const a = Object.assign(document.createElement('a'), {
+      href: URL.createObjectURL(new Blob([text], { type })),
+      download: name
+    });
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  }
+
+  window.dlCopy = function () {
+    const v = uploadTa.value.trim();
+    if (!v) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(v).then(() => showToast('✓ Copy ho gaya!'));
+    else { uploadTa.select(); document.execCommand('copy'); showToast('✓ Copy ho gaya!'); }
+  };
+
+  window.dlTxt = function () {
+    const v = uploadTa.value.trim();
+    if (!v) return;
+    dlBlob(v, 'transcript-' + Date.now() + '.txt', 'text/plain;charset=utf-8');
+    showToast('⬇ TXT download ho raha hai…');
+  };
+
+  window.dlDocx = function () {
+    const v = uploadTa.value.trim();
+    if (!v) return;
+    const rtf = '{\\rtf1\\ansi\\deff0\n{\\fonttbl{\\f0 Arial;}}\n\\f0\\fs24\n' +
+      '{\\b Transcript}\\par\\par\n' +
+      v.split('\n').map(l =>
+        l.replace(/\\/g,'\\\\').replace(/\{/g,'\\{').replace(/\}/g,'\\}') + '\\par\n'
+      ).join('') + '}';
+    dlBlob(rtf, 'transcript-' + Date.now() + '.rtf', 'application/rtf');
+    showToast('⬇ Document download ho raha hai…');
+  };
+
+  let toastTimer;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+})();
+</script>
+
+<!-- SCHEMA MARKUP -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is audio to text transcription free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. This audio to text tool is 100% free. No login, no subscription, no hidden charges." } },
+    { "@type": "Question", "name": "Is my audio file safe and private?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your audio file is processed for transcription only and is never stored on any server. It is deleted immediately after processing." } },
+    { "@type": "Question", "name": "What audio formats are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Supported formats include MP3, M4A, CAF (iPhone), WAV, OGG (WhatsApp), FLAC, AAC, AMR, OPUS, WMA, WebM, 3GP, and MP4. Maximum file size is 20MB." } },
+    { "@type": "Question", "name": "Does it support Hindi audio transcription?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select Hindi from the language dropdown or use Auto Detect. The AI accurately transcribes Hindi, Hinglish, and all major Indian languages." } },
+    { "@type": "Question", "name": "How do I transcribe an iPhone voice memo?", "acceptedAnswer": { "@type": "Answer", "text": "Open Voice Memos app, tap the memo, tap share, save to Files, then upload here. CAF and M4A formats are both fully supported." } }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Audio to Text – Wordcnt",
+  "url": "https://wordcnt.com/audio-to-text.html",
+  "description": "Free AI-powered audio to text transcription. Upload MP3, M4A, CAF, WAV and 10+ formats. Supports Hindi, English and 30+ languages. Files never stored.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "inLanguage": ["en","hi","mr","gu","bn","ta","te","pa","kn","ml","ur"],
+  "featureList": ["AI transcription","13+ audio formats","30+ languages","Auto language detection","Privacy-first — files never stored","Free download TXT and DOC"],
+  "author": { "@type": "Organization", "name": "Wordcnt", "url": "https://wordcnt.com" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://wordcnt.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Audio to Text", "item": "https://wordcnt.com/audio-to-text.html" }
+  ]
+}
+</script>
+
+</body>
+</html>

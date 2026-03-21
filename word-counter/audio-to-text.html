@@ -356,7 +356,7 @@
   var selectedFile = null;
 
   // ═══ WORKER URL — Groq Whisper se connected ═══
-  var WORKER_URL = 'https://wispy-smoke-3bb6.gajendra-karma.workers.dev';
+  var WORKER_URL = 'https://wispy-smoke-3bb6.gajendra-karma.workers.dev/transcribe';
 
   var dropzone      = document.getElementById('dropzone');
   var transcribeBtn = document.getElementById('transcribeBtn');
@@ -505,7 +505,8 @@
         throw new Error(errData.error ? errData.error.message : 'Server error ' + response.status);
       }
 
-      var text = await response.text();
+var data = await response.json();
+var text = data.text || '';
       await animateProgress(100, 'Done!', 150);
 
       setTimeout(function() {

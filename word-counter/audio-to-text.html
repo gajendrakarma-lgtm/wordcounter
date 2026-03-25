@@ -276,7 +276,7 @@
 
 <div class="sections-wrap">
   <div style="margin-top:2.5rem">
-    <div class="section-title">// How to use — audio to text</div>
+    <div class="section-title">// How to use - audio to text</div>
     <div class="steps-grid">
       <div class="step-card"><div class="step-num">1</div><h4>Choose language</h4><p>Select Auto Detect or manually pick your language from 20+ options.</p></div>
       <div class="step-card"><div class="step-num">2</div><h4>Upload audio file</h4><p>Drag &amp; drop or browse — supports 13+ formats up to 25 MB.</p></div>
@@ -305,7 +305,7 @@
   </div>
 
   <div class="info-block">
-    <h2>Audio to Text — AI Transcription Tool</h2>
+    <h2>Audio to Text - AI Transcription Tool</h2>
     <p>This free audio to text converter uses advanced AI speech recognition to transcribe your audio files into accurate text. Simply upload your file — no registration, no software download, no subscription needed.</p>
     <p>Perfect for transcribing meetings, lectures, interviews, podcasts, YouTube videos saved as MP3, voice notes, and more. Supports Hindi, English, and 30+ languages with automatic language detection.</p>
     <h3>// iPhone Voice Memo to Text</h3>
@@ -484,8 +484,7 @@
     progressBar.style.width = '0%';
   }
 
-  // ═══ MAIN TRANSCRIBE FUNCTION ═══
-  // Worker ko call karta hai — Worker Groq Whisper se connected hai
+  
   window.doTranscribe = async function() {
     clearToast();
     if (!selectedFile) {
@@ -503,7 +502,7 @@
     try {
       await animateProgress(40, 'Uploading audio...', 800);
 
-      // FormData mein file + options bhejo Worker ko
+    
       var formData = new FormData();
       formData.append('file', selectedFile, selectedFile.name);
       formData.append('task', output); // 'transcribe' ya 'translate'
@@ -513,7 +512,7 @@
 
       await animateProgress(70, 'Processing with AI...', 400);
 
-      // Worker call — Worker internally Groq Whisper use karta hai
+      
       var response = await fetch(WORKER_URL, {
         method: 'POST',
         body: formData

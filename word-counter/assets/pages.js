@@ -639,3 +639,10 @@ function toggleEssayFaq(btn) {
     btn.setAttribute("aria-expanded", "true");
   }
 }
+
+if (location.hostname.endsWith("pages.dev")) {
+  const meta = document.createElement("meta");
+  meta.name = "robots";
+  meta.content = "noindex, nofollow";
+  document.head.appendChild(meta);
+}

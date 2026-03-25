@@ -154,14 +154,22 @@
 
 <header class="topbar">
   <a class="logo" href="/">Wordcnt<span class="logo-dot">.</span></a>
-  <nav class="nav">
-    <a href="/word-counter">Word Counter</a>
-    <a href="/all-tools">All Tools</a>
-    <a href="/voice-to-text">Voice to Text</a>
-    <a href="/audio-to-text" class="active">Audio to Text</a>
-    <a href="/character-counter">Character Counter</a>
-    <a href="/essay">Essay</a>
-  </nav>
+ <nav class="top-nav">
+     <a href="/audio-to-text.html">Audio to Text</a>
+     <a href="/voice-to-text.html">Voice to Text</a>
+      <a href="/character-counter.html">Character Counter</a>
+    <a href="/essay-word-count.html">Essay Word Count</a>
+    <a href="/ssc-answer-word-limit.html">SSC Word Limit</a>
+    <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
+    <a href="/hindi-nibandh-word-count.html">Hindi Nibandh</a>
+    <a href="/how-to-use.html">How to Use</a>
+    <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
+    <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
+     <a href="/tools.html">All Tools</a>
+  <a href="/about-us.html">About</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/contact.html">Contact</a>
+    </nav>
 </header>
 
 <div class="above-fold">
@@ -325,27 +333,34 @@
 
   <div class="related-row">
     <span class="related-label">Related tools</span>
-    <a href="/live-voice-to-text">Live Voice to Text</a>
-    <a href="/word-counter">Word Counter</a>
-    <a href="/character-counter">Character Counter</a>
-    <a href="/essay-word-count">Essay Word Count</a>
-    <a href="/hindi-word-count">Hindi Word Count</a>
-    <a href="/upsc-word-limit">UPSC Word Limit</a>
+     <a href="/voice-to-text.html">Voice to Text</a>
+      <a href="/character-counter.html">Character Counter</a>
+    <a href="/essay-word-count.html">Essay Word Count</a>
+    <a href="/ssc-answer-word-limit.html">SSC Word Limit</a>
+    <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
+    <a href="/hindi-nibandh-word-count.html">Hindi Nibandh</a>
+    <a href="/how-to-use.html">How to Use</a>
+    <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
+    <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
   </div>
 </div>
 
 <footer class="footer">
-  <a href="/word-counter">Word Counter</a>
-  <a href="/voice-to-text">Voice to Text</a>
-  <a href="/audio-to-text">Audio to Text</a>
-  <a href="/all-tools">All Tools</a>
-  <a href="/character-counter">Character Counter</a>
-  <a href="/essay">Essay</a>
-  <a href="/upsc">UPSC</a>
-  <a href="/hindi-word-count">Hindi Word Count</a>
-  <a href="/about">About</a>
-  <a href="/privacy">Privacy</a>
-  <a href="/contact">Contact</a>
+ 
+   <a href="/audio-to-text.html">Audio to Text</a>
+     <a href="/voice-to-text.html">Voice to Text</a>
+      <a href="/character-counter.html">Character Counter</a>
+    <a href="/essay-word-count.html">Essay Word Count</a>
+    <a href="/ssc-answer-word-limit.html">SSC Word Limit</a>
+    <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
+    <a href="/hindi-nibandh-word-count.html">Hindi Nibandh</a>
+    <a href="/how-to-use.html">How to Use</a>
+    <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
+    <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
+     <a href="/tools.html">All Tools</a>
+  <a href="/about-us.html">About</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/contact.html">Contact</a>
   <div class="copyright">&#169; 2026 Wordcnt.com &middot; Free Audio Transcription &amp; Writing Tools</div>
 </footer>
 
@@ -355,7 +370,6 @@
 
   var selectedFile = null;
 
-  // ═══ WORKER URL — Groq Whisper se connected ═══
  var WORKER_URL = '/api/transcribe';
 
   var dropzone      = document.getElementById('dropzone');

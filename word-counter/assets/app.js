@@ -1202,3 +1202,10 @@ function convertCase(type){
   textarea.value = text;
   textarea.dispatchEvent(new Event("input",{bubbles:true}));
 }
+
+if (location.hostname.endsWith("pages.dev")) {
+  const meta = document.createElement("meta");
+  meta.name = "robots";
+  meta.content = "noindex, nofollow";
+  document.head.appendChild(meta);
+}

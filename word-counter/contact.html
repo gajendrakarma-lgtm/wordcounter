@@ -3,14 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Contact | Wordcnt</title>
-<script>
-if (location.hostname.endsWith("pages.dev")) {
-  const meta = document.createElement("meta");
-  meta.name = "robots";
-  meta.content = "noindex, nofollow";
-  document.head.appendChild(meta);
-}
-</script>
+
 
 <meta name="description" content="Contact Wordcnt for feedback, suggestions, or support. Privacy-first, browser-only word counter.">
 <meta name="author" content="Wordcnt">
@@ -172,13 +165,20 @@ if (location.hostname.endsWith("pages.dev")) {
     </div>
 
     <nav class="top-nav">
-      <a href="/voice-to-text.html">Voice to Text</a>
+        <a href="/audio-to-text.html">Audio to Text</a>
+     <a href="/voice-to-text.html">Voice to Text</a>
       <a href="/character-counter.html">Character Counter</a>
-      <a href="/essay-word-count.html">Essay Word Count</a>
-      <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
-      <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
-      <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
-      <a href="/how-to-use.html">How to Use</a>
+    <a href="/essay-word-count.html">Essay Word Count</a>
+    <a href="/ssc-answer-word-limit.html">SSC Word Limit</a>
+    <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
+    <a href="/hindi-nibandh-word-count.html">Hindi Nibandh</a>
+    <a href="/how-to-use.html">How to Use</a>
+    <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
+    <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
+     <a href="/tools.html">All Tools</a>
+  <a href="/about-us.html">About</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/contact.html">Contact</a>
     </nav>
   </div>
 </header>
@@ -200,10 +200,6 @@ if (location.hostname.endsWith("pages.dev")) {
         &#9993; Open Email App
       </a>
 
-      <button class="contact-option-btn btn-copy-email" onclick="copyEmail()" type="button">
-        &#128203; Copy Email Address
-        <span class="copy-toast" id="copyToast">Copied!</span>
-      </button>
     </div>
   </section>
 
@@ -269,17 +265,18 @@ if (location.hostname.endsWith("pages.dev")) {
 
 <footer class="site-footer">
   <div class="footer-links">
+     <a href="/audio-to-text.html">Audio to Text</a>
+     <a href="/voice-to-text.html">Voice to Text</a>
+      <a href="/character-counter.html">Character Counter</a>
     <a href="/essay-word-count.html">Essay Word Count</a>
+    <a href="/ssc-answer-word-limit.html">SSC Word Limit</a>
     <a href="/upsc-answer-word-limit.html">UPSC Word Limit</a>
-    <a href="/character-counter.html">Character Counter</a>
     <a href="/hindi-nibandh-word-count.html">Hindi Nibandh</a>
-    <a href="/voice-to-text.html">Voice to Text</a>
+    <a href="/how-to-use.html">How to Use</a>
     <a href="/hi/hindi-word-counter.html">Hindi Word Count</a>
     <a href="/hi/hindi-character-counter.html">Hindi Characters</a>
-     
-    <a href="/how-to-use.html">How to Use</a>
-    <a href="/tools.html">All Tools</a>
-    <a href="/about-us.html">About</a>
+     <a href="/tools.html">All Tools</a>
+  <a href="/about-us.html">About</a>
     <a href="/privacy.html">Privacy</a>
     <a href="/contact.html">Contact</a>
   </div>
@@ -289,46 +286,43 @@ if (location.hostname.endsWith("pages.dev")) {
   </p>
 </footer>
 
+</footer>
 
-  document.getElementById("emailAppBtn").href =
-    "mailto:" + TO +
-    "?subject=" + encodeURIComponent("Wordcnt Feedback") +
-    "&body="    + encodeURIComponent("Hi Wordcnt Team,\n\n");
+<script>
+const TO = "gangsofmedia@gmail.com";
 
-  var msg     = document.getElementById("fmessage");
-  var counter = document.getElementById("charCount");
-  msg.addEventListener("input", function () {
-    counter.textContent = msg.value.length + " / 2000";
-  });
+document.getElementById("emailAppBtn").href =
+  "mailto:" + TO +
+  "?subject=" + encodeURIComponent("Wordcnt Feedback") +
+  "&body=" + encodeURIComponent("Hi Wordcnt Team,\n\n");
 
-  function copyEmail() {
-    navigator.clipboard.writeText(TO).then(function () {
-      var toast = document.getElementById("copyToast");
-      toast.classList.add("show");
-      setTimeout(function () { toast.classList.remove("show"); }, 2000);
-    });
+var msg = document.getElementById("fmessage");
+var counter = document.getElementById("charCount");
+
+msg.addEventListener("input", function () {
+  counter.textContent = msg.value.length + " / 2000";
+});
+
+document.getElementById("contactForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  var name = document.getElementById("fname").value.trim();
+  var email = document.getElementById("femail").value.trim();
+  var subject = document.getElementById("fsubject").value || "Wordcnt Contact";
+  var message = document.getElementById("fmessage").value.trim();
+
+  if (!name || !email || !message) {
+    alert("Please fill in Name, Email, and Message before sending.");
+    return;
   }
 
-  document.getElementById("contactForm").addEventListener("submit", function (e) {
-    e.preventDefault();
+  var body = "Name: " + name + "\nEmail: " + email + "\n\n" + message;
 
-    var name    = document.getElementById("fname").value.trim();
-    var email   = document.getElementById("femail").value.trim();
-    var subject = document.getElementById("fsubject").value || "Wordcnt Contact";
-    var message = document.getElementById("fmessage").value.trim();
-
-    if (!name || !email || !message) {
-      alert("Please fill in Name, Email, and Message before sending.");
-      return;
-    }
-
-    var body = "Name: " + name + "\nEmail: " + email + "\n\n" + message;
-
-    window.location.href =
-      "mailto:" + TO +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body="    + encodeURIComponent(body);
-  });
+  window.location.href =
+    "mailto:" + TO +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+});
 </script>
 
 </body>

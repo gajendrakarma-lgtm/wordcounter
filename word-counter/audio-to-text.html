@@ -147,6 +147,13 @@
       .footer{padding:1.5rem 1rem 2rem}
       .sections-wrap{padding:0 .75rem}
     }
+    @media(max-width:768px){
+  .nav{
+    gap:6px;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+}
     @media(max-width:860px) and (min-width:641px){.hero h1{font-size:1.6rem}}
   </style>
 </head>
@@ -154,8 +161,8 @@
 
 <header class="topbar">
   <a class="logo" href="/">Wordcnt<span class="logo-dot">.</span></a>
- <nav class="top-nav">
-     <a href="/audio-to-text.html">Audio to Text</a>
+<nav class="nav">
+     <a href="/audio-to-text.html" class="active">Audio to Text</a>
      <a href="/voice-to-text.html">Voice to Text</a>
       <a href="/character-counter.html">Character Counter</a>
     <a href="/essay-word-count.html">Essay Word Count</a>

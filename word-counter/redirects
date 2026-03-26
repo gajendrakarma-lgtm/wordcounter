@@ -1,5 +1,6 @@
 http://wordcnt.com/* https://wordcnt.com/:splat 301
 https://www.wordcnt.com/* https://wordcnt.com/:splat 301
+
 /essay-word-count /essay-word-count.html 301
 /upsc-word-limit /upsc-answer-word-limit.html 301
 /upsc-answer-word-limit /upsc-answer-word-limit.html 301
@@ -14,4 +15,9 @@ https://www.wordcnt.com/* https://wordcnt.com/:splat 301
 /hindi-word-count.html /hi/hindi-word-counter.html 301
 /hindi-characters.html /hi/hindi-character-counter.html 301
 /upsc-word-limit.html /upsc-answer-word-limit.html 301
+/ssc-word-limit /ssc-answer-word-limit.html 301
+/audio-to-text /audio-to-text.html 301
+/voice-to-text /voice-to-text.html 301
+/api/transcribe /404.html 410
+
 /* /404.html 404

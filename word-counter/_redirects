@@ -1,6 +1,9 @@
+# Domain Redirects
+https://wordcounter-1u5.pages.dev/* https://wordcnt.com/:splat 301
 http://wordcnt.com/* https://wordcnt.com/:splat 301
 https://www.wordcnt.com/* https://wordcnt.com/:splat 301
 
+# Page Redirects
 /essay-word-count /essay-word-count.html 301
 /upsc-word-limit /upsc-answer-word-limit.html 301
 /upsc-answer-word-limit /upsc-answer-word-limit.html 301
@@ -18,6 +21,7 @@ https://www.wordcnt.com/* https://wordcnt.com/:splat 301
 /ssc-word-limit /ssc-answer-word-limit.html 301
 /audio-to-text /audio-to-text.html 301
 /voice-to-text /voice-to-text.html 301
-/api/transcribe /404.html 410
 
+# Error Pages
+/api/transcribe /404.html 410
 /* /404.html 404

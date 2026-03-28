@@ -3,16 +3,13 @@ http://wordcnt.com/* https://wordcnt.com/:splat 301
 https://www.wordcnt.com/* https://wordcnt.com/:splat 301
 
 # Page Redirects
-/essay-word-count /essay-word-count.html 301
+/about /about-us.html 301
 /upsc-word-limit /upsc-answer-word-limit.html 301
 /hindi-word-count /hi/hindi-word-counter.html 301
-/character-counter /character-counter.html 301
 /hindi-characters /hi/hindi-character-counter.html 301
-/about /about-us.html 301
 /word-count / 301
 /text-to-speech /voice-to-text.html 301
 /ssc-word-limit /ssc-answer-word-limit.html 301
-/audio-to-text /audio-to-text.html 301
 /hindi-word-count.html /hi/hindi-word-counter.html 301
 /hindi-characters.html /hi/hindi-character-counter.html 301
 /upsc-word-limit.html /upsc-answer-word-limit.html 301

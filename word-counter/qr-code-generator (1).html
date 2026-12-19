@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free QR Code Generator Online - No Signup | WordCnt</title>
+<meta name="description" content="Generate QR codes free for links, UPI payments, WiFi passwords, and contact cards. Works offline in your browser, no account, instant PNG download.">
+<link rel="canonical" href="https://wordcnt.com/qr-code-generator.html">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free QR Code Generator Online - No Signup">
+<meta property="og:description" content="Create QR codes for links, UPI payments, WiFi, and contact cards. 100% free, runs in your browser, instant download.">
+<meta property="og:url" content="https://wordcnt.com/qr-code-generator.html">
+<meta property="og:site_name" content="WordCnt">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free QR Code Generator Online - No Signup">
+<meta name="twitter:description" content="Create QR codes for links, UPI payments, WiFi, and contact cards. 100% free, runs in your browser.">
+
+<meta name="claude:search" content="A free browser-based QR code generator. Make QR codes for plain text, website links, UPI payments, WiFi passwords, or contact cards, with adjustable size and a PNG download button. Works entirely offline in the browser, no signup needed. Similar to goqr.me or qr-code-generator.com.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "QR Code Generator",
+  "url": "https://wordcnt.com/qr-code-generator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free online QR code generator for text, links, UPI payments, WiFi credentials, and contact cards. Runs entirely in the browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this QR code generator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it is completely free with no sign-up, no watermark, and no usage limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do QR codes generated here expire?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The QR code is generated entirely in your browser and encodes your data directly, so it never expires and does not depend on any server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a QR code for a UPI payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, select the UPI Payment tab, enter your UPI ID, and optionally a name and fixed amount, to generate a scannable UPI QR code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I create a QR code for a WiFi network?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, select the WiFi tab, enter the network name and password, and the generated QR code will let phones join the network automatically when scanned."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The QR code is generated locally in your browser using JavaScript. Nothing you type is sent to any server."
+      }
+    }
+  ]
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --ink: #1a2e22;
+    --paper: #f7f5ef;
+    --panel: #ffffff;
+    --accent: #2f6b4f;
+    --accent-soft: #e4ede7;
+    --line: #d9d4c7;
+    --muted: #6b6a62;
+    color-scheme: light dark;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #eef2ee;
+      --paper: #14181a;
+      --panel: #1d2422;
+      --accent: #6fcf9b;
+      --accent-soft: #223129;
+      --line: #35403b;
+      --muted: #9aa39c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #eef2ee;
+    --paper: #14181a;
+    --panel: #1d2422;
+    --accent: #6fcf9b;
+    --accent-soft: #223129;
+    --line: #35403b;
+    --muted: #9aa39c;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--paper);
+    z-index: 10;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+  }
+  header {
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-size: 1.6rem;
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.75rem;
+  }
+  .tab {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0.75rem 0 0.3rem;
+  }
+  label:first-child { margin-top: 0; }
+  input[type="text"], input[type="url"], input[type="number"], select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .field { display: none; }
+  .field.active { display: block; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .size-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .size-row input[type="range"] { flex: 1; }
+  .qr-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    position: sticky;
+    top: 1rem;
+  }
+  #qrcode {
+    background: #fff;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #qrcode img, #qrcode canvas { display: block; }
+  .placeholder {
+    color: #999;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 2rem;
+  }
+  button.primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 0.65rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    width: 100%;
+  }
+  button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .content {
+    margin-top: 3rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2rem;
+  }
+  .content h2 {
+    font-size: 1.15rem;
+    margin: 1.75rem 0 0.5rem;
+  }
+  .content h2:first-child { margin-top: 0; }
+  .content p, .content li {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .content ol, .content ul { padding-left: 1.2rem; }
+  .faq-item { margin-bottom: 1rem; }
+  .faq-item p.q {
+    color: var(--ink);
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+    font-size: 0.95rem;
+  }
+  footer {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>QR Code Generator</h1>
+    <p>Create QR codes for links, UPI payments, WiFi, and contact cards — free, instant, and private. Everything runs in your browser.</p>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-type="text">Text / Link</button>
+    <button class="tab" data-type="upi">UPI Payment</button>
+    <button class="tab" data-type="wifi">WiFi</button>
+    <button class="tab" data-type="contact">Contact Card</button>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div id="field-text" class="field active">
+        <label for="text-input">Text or URL</label>
+        <input type="text" id="text-input" placeholder="https://wordcnt.com or any text">
+      </div>
+
+      <div id="field-upi" class="field">
+        <label for="upi-id">UPI ID</label>
+        <input type="text" id="upi-id" placeholder="name@upi">
+        <div class="row2">
+          <div>
+            <label for="upi-name">Payee Name</label>
+            <input type="text" id="upi-name" placeholder="Your name">
+          </div>
+          <div>
+            <label for="upi-amount">Amount (optional)</label>
+            <input type="number" id="upi-amount" placeholder="100">
+          </div>
+        </div>
+      </div>
+
+      <div id="field-wifi" class="field">
+        <label for="wifi-ssid">Network Name (SSID)</label>
+        <input type="text" id="wifi-ssid" placeholder="MyWiFi">
+        <label for="wifi-pass">Password</label>
+        <input type="text" id="wifi-pass" placeholder="password123">
+        <label for="wifi-enc">Security</label>
+        <select id="wifi-enc">
+          <option value="WPA">WPA/WPA2</option>
+          <option value="WEP">WEP</option>
+          <option value="nopass">None (open network)</option>
+        </select>
+      </div>
+
+      <div id="field-contact" class="field">
+        <label for="c-name">Name</label>
+        <input type="text" id="c-name" placeholder="Full name">
+        <div class="row2">
+          <div>
+            <label for="c-phone">Phone</label>
+            <input type="text" id="c-phone" placeholder="+91...">
+          </div>
+          <div>
+            <label for="c-email">Email</label>
+            <input type="text" id="c-email" placeholder="you@email.com">
+          </div>
+        </div>
+        <label for="c-org">Organization (optional)</label>
+        <input type="text" id="c-org" placeholder="Company name">
+      </div>
+
+      <div class="size-row">
+        <label style="margin:0; white-space:nowrap;" for="size-slider">Size</label>
+        <input type="range" id="size-slider" min="150" max="400" value="240" step="10">
+        <span id="size-label" style="font-size:0.85rem; color:var(--muted);">240px</span>
+      </div>
+    </div>
+
+    <div class="qr-area">
+      <div id="qrcode"><div class="placeholder">Your QR code will appear here</div></div>
+      <button class="primary" id="download-btn" disabled>Download PNG</button>
+    </div>
+  </div>
+
+  <section class="content">
+    <h2>How to make a QR code</h2>
+    <ol>
+      <li>Pick a type above: Text/Link, UPI Payment, WiFi, or Contact Card.</li>
+      <li>Fill in the details — the QR code updates live as you type.</li>
+      <li>Adjust the size if needed, then click Download PNG.</li>
+      <li>Print it or share the image directly — no account required.</li>
+    </ol>
+
+    <h2>What you can generate</h2>
+    <ul>
+      <li><strong>Text / Link</strong> — any website URL or plain text. A bare domain like <code>wordcnt.com</code> is automatically turned into a clickable <code>https://</code> link.</li>
+      <li><strong>UPI Payment</strong> — a scannable code that opens any UPI app with your ID and amount pre-filled.</li>
+      <li><strong>WiFi</strong> — guests scan once and connect automatically, no typing passwords.</li>
+      <li><strong>Contact Card</strong> — a vCard QR code that saves name, phone, email, and organization straight to a phone's contacts.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item">
+      <p class="q">Is this QR code generator free?</p>
+      <p>Yes, it is completely free with no sign-up, no watermark, and no usage limit.</p>
+    </div>
+    <div class="faq-item">
+      <p class="q">Do QR codes generated here expire?</p>
+      <p>No. The code is generated entirely in your browser and encodes your data directly, so it never expires and does not depend on any server.</p>
+    </div>
+    <div class="faq-item">
+      <p class="q">Can I make a QR code for a UPI payment?</p>
+      <p>Yes — open the UPI Payment tab, enter your UPI ID, and optionally a name and fixed amount.</p>
+    </div>
+    <div class="faq-item">
+      <p class="q">Can I create a QR code for a WiFi network?</p>
+      <p>Yes — open the WiFi tab, enter the network name and password, and scanning it lets a phone join automatically.</p>
+    </div>
+    <div class="faq-item">
+      <p class="q">Is my data uploaded to a server?</p>
+      <p>No. Everything is generated locally with JavaScript in your browser. Nothing you type is sent anywhere.</p>
+    </div>
+  </section>
+
+  <footer>Everything is generated in your browser — no data is ever sent to a server.</footer>
+</div>
+
+<script>
+let currentType = 'text';
+const qrDiv = document.getElementById('qrcode');
+const downloadBtn = document.getElementById('download-btn');
+const sizeSlider = document.getElementById('size-slider');
+const sizeLabel = document.getElementById('size-label');
+
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  currentType = btn.dataset.type;
+  document.querySelectorAll('.field').forEach(f => f.classList.remove('active'));
+  document.getElementById('field-' + currentType).classList.add('active');
+  render();
+});
+
+sizeSlider.addEventListener('input', () => {
+  sizeLabel.textContent = sizeSlider.value + 'px';
+  render();
+});
+
+document.querySelectorAll('input, select').forEach(el => {
+  el.addEventListener('input', render);
+});
+
+function buildPayload() {
+  if (currentType === 'text') {
+    let val = document.getElementById('text-input').value.trim();
+    const looksLikeDomain = /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(val);
+    if (val && looksLikeDomain && !/^[a-z]+:\/\//i.test(val)) {
+      val = 'https://' + val;
+    }
+    return val;
+  }
+  if (currentType === 'upi') {
+    const id = document.getElementById('upi-id').value.trim();
+    if (!id) return '';
+    const name = document.getElementById('upi-name').value.trim();
+    const amt = document.getElementById('upi-amount').value.trim();
+    let url = `upi://pay?pa=${encodeURIComponent(id)}`;
+    if (name) url += `&pn=${encodeURIComponent(name)}`;
+    if (amt) url += `&am=${encodeURIComponent(amt)}`;
+    url += '&cu=INR';
+    return url;
+  }
+  if (currentType === 'wifi') {
+    const ssid = document.getElementById('wifi-ssid').value.trim();
+    if (!ssid) return '';
+    const pass = document.getElementById('wifi-pass').value.trim();
+    const enc = document.getElementById('wifi-enc').value;
+    return `WIFI:T:${enc};S:${ssid};P:${pass};;`;
+  }
+  if (currentType === 'contact') {
+    const name = document.getElementById('c-name').value.trim();
+    if (!name) return '';
+    const phone = document.getElementById('c-phone').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const org = document.getElementById('c-org').value.trim();
+    let v = `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\n`;
+    if (org) v += `ORG:${org}\n`;
+    if (phone) v += `TEL:${phone}\n`;
+    if (email) v += `EMAIL:${email}\n`;
+    v += 'END:VCARD';
+    return v;
+  }
+  return '';
+}
+
+function render() {
+  const payload = buildPayload();
+  qrDiv.innerHTML = '';
+  if (!payload) {
+    qrDiv.innerHTML = '<div class="placeholder">Your QR code will appear here</div>';
+    downloadBtn.disabled = true;
+    return;
+  }
+  const size = parseInt(sizeSlider.value, 10);
+  try {
+    new QRCode(qrDiv, {
+      text: payload,
+      width: size,
+      height: size,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+    downloadBtn.disabled = false;
+  } catch (err) {
+    qrDiv.innerHTML = '<div class="placeholder">Something went wrong generating this QR code. Try again.</div>';
+    downloadBtn.disabled = true;
+  }
+}
+
+downloadBtn.addEventListener('click', () => {
+  const canvas = qrDiv.querySelector('canvas');
+  const img = qrDiv.querySelector('img');
+  let dataUrl;
+  if (canvas) dataUrl = canvas.toDataURL('image/png');
+  else if (img) dataUrl = img.src;
+  if (!dataUrl) return;
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = 'qrcode.png';
+  a.click();
+});
+
+render();
+</script>
+</body>
+</html>

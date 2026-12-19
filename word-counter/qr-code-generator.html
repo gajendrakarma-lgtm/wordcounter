@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Code Generator</title>
+<meta name="claude:search" content="A free browser-based QR code generator. Make QR codes for plain text, website links, UPI payments, WiFi passwords, or contact cards, with adjustable size and a PNG download button. Works entirely offline in the browser, no signup needed. Similar to goqr.me or qr-code-generator.com.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --ink: #1a2e22;
+    --paper: #f7f5ef;
+    --panel: #ffffff;
+    --accent: #2f6b4f;
+    --accent-soft: #e4ede7;
+    --line: #d9d4c7;
+    --muted: #6b6a62;
+    color-scheme: light dark;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #eef2ee;
+      --paper: #14181a;
+      --panel: #1d2422;
+      --accent: #6fcf9b;
+      --accent-soft: #223129;
+      --line: #35403b;
+      --muted: #9aa39c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #eef2ee;
+    --paper: #14181a;
+    --panel: #1d2422;
+    --accent: #6fcf9b;
+    --accent-soft: #223129;
+    --line: #35403b;
+    --muted: #9aa39c;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans Devanagari", "Segoe UI", system-ui, sans-serif;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--paper);
+    z-index: 10;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+  }
+  header {
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-size: 1.6rem;
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.75rem;
+  }
+  .tab {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0.75rem 0 0.3rem;
+  }
+  label:first-child { margin-top: 0; }
+  input[type="text"], input[type="url"], input[type="number"], select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .field { display: none; }
+  .field.active { display: block; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .size-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .size-row input[type="range"] { flex: 1; }
+  .qr-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    position: sticky;
+    top: 1rem;
+  }
+  #qrcode {
+    background: #fff;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #qrcode img, #qrcode canvas { display: block; }
+  .placeholder {
+    color: #999;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 2rem;
+  }
+  button.primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 0.65rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    width: 100%;
+  }
+  button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  footer {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>QR Code Generator</h1>
+    <p>Text, link, UPI payment, WiFi ya contact — sab kuch yahin browser mein, free aur bina signup ke.</p>
+  </header>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-type="text">Text / Link</button>
+    <button class="tab" data-type="upi">UPI Payment</button>
+    <button class="tab" data-type="wifi">WiFi</button>
+    <button class="tab" data-type="contact">Contact Card</button>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div id="field-text" class="field active">
+        <label for="text-input">Text ya URL</label>
+        <input type="text" id="text-input" placeholder="https://indorelatest.com ya koi bhi text">
+      </div>
+
+      <div id="field-upi" class="field">
+        <label for="upi-id">UPI ID</label>
+        <input type="text" id="upi-id" placeholder="name@upi">
+        <div class="row2">
+          <div>
+            <label for="upi-name">Payee Name</label>
+            <input type="text" id="upi-name" placeholder="Gajendra">
+          </div>
+          <div>
+            <label for="upi-amount">Amount (optional)</label>
+            <input type="number" id="upi-amount" placeholder="100">
+          </div>
+        </div>
+      </div>
+
+      <div id="field-wifi" class="field">
+        <label for="wifi-ssid">Network Name (SSID)</label>
+        <input type="text" id="wifi-ssid" placeholder="MyWiFi">
+        <label for="wifi-pass">Password</label>
+        <input type="text" id="wifi-pass" placeholder="password123">
+        <label for="wifi-enc">Security</label>
+        <select id="wifi-enc">
+          <option value="WPA">WPA/WPA2</option>
+          <option value="WEP">WEP</option>
+          <option value="nopass">None (open network)</option>
+        </select>
+      </div>
+
+      <div id="field-contact" class="field">
+        <label for="c-name">Naam</label>
+        <input type="text" id="c-name" placeholder="Gajendra Vishwakarma">
+        <div class="row2">
+          <div>
+            <label for="c-phone">Phone</label>
+            <input type="text" id="c-phone" placeholder="+91...">
+          </div>
+          <div>
+            <label for="c-email">Email</label>
+            <input type="text" id="c-email" placeholder="you@email.com">
+          </div>
+        </div>
+        <label for="c-org">Organization (optional)</label>
+        <input type="text" id="c-org" placeholder="IndoreLatest">
+      </div>
+
+      <div class="size-row">
+        <label style="margin:0; white-space:nowrap;" for="size-slider">Size</label>
+        <input type="range" id="size-slider" min="150" max="400" value="240" step="10">
+        <span id="size-label" style="font-size:0.85rem; color:var(--muted);">240px</span>
+      </div>
+    </div>
+
+    <div class="qr-area">
+      <div id="qrcode"><div class="placeholder">Detail bharte hi QR yahan dikhega</div></div>
+      <button class="primary" id="download-btn" disabled>PNG Download Karein</button>
+    </div>
+  </div>
+
+  <footer>Sab kuch aapke browser mein hi generate hota hai — koi data server pe nahi jaata.</footer>
+</div>
+
+<script>
+let currentType = 'text';
+let qr = null;
+const qrDiv = document.getElementById('qrcode');
+const downloadBtn = document.getElementById('download-btn');
+const sizeSlider = document.getElementById('size-slider');
+const sizeLabel = document.getElementById('size-label');
+
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  currentType = btn.dataset.type;
+  document.querySelectorAll('.field').forEach(f => f.classList.remove('active'));
+  document.getElementById('field-' + currentType).classList.add('active');
+  render();
+});
+
+sizeSlider.addEventListener('input', () => {
+  sizeLabel.textContent = sizeSlider.value + 'px';
+  render();
+});
+
+document.querySelectorAll('input, select').forEach(el => {
+  el.addEventListener('input', render);
+});
+
+function buildPayload() {
+  if (currentType === 'text') {
+    return document.getElementById('text-input').value.trim();
+  }
+  if (currentType === 'upi') {
+    const id = document.getElementById('upi-id').value.trim();
+    if (!id) return '';
+    const name = document.getElementById('upi-name').value.trim();
+    const amt = document.getElementById('upi-amount').value.trim();
+    let url = `upi://pay?pa=${encodeURIComponent(id)}`;
+    if (name) url += `&pn=${encodeURIComponent(name)}`;
+    if (amt) url += `&am=${encodeURIComponent(amt)}`;
+    url += '&cu=INR';
+    return url;
+  }
+  if (currentType === 'wifi') {
+    const ssid = document.getElementById('wifi-ssid').value.trim();
+    if (!ssid) return '';
+    const pass = document.getElementById('wifi-pass').value.trim();
+    const enc = document.getElementById('wifi-enc').value;
+    return `WIFI:T:${enc};S:${ssid};P:${pass};;`;
+  }
+  if (currentType === 'contact') {
+    const name = document.getElementById('c-name').value.trim();
+    if (!name) return '';
+    const phone = document.getElementById('c-phone').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const org = document.getElementById('c-org').value.trim();
+    let v = `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\n`;
+    if (org) v += `ORG:${org}\n`;
+    if (phone) v += `TEL:${phone}\n`;
+    if (email) v += `EMAIL:${email}\n`;
+    v += 'END:VCARD';
+    return v;
+  }
+  return '';
+}
+
+function render() {
+  const payload = buildPayload();
+  qrDiv.innerHTML = '';
+  if (!payload) {
+    qrDiv.innerHTML = '<div class="placeholder">Detail bharte hi QR yahan dikhega</div>';
+    downloadBtn.disabled = true;
+    return;
+  }
+  const size = parseInt(sizeSlider.value, 10);
+  try {
+    new QRCode(qrDiv, {
+      text: payload,
+      width: size,
+      height: size,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+    downloadBtn.disabled = false;
+  } catch (err) {
+    qrDiv.innerHTML = '<div class="placeholder">QR banane mein error aaya, phir try karein</div>';
+    downloadBtn.disabled = true;
+  }
+}
+
+downloadBtn.addEventListener('click', () => {
+  const canvas = qrDiv.querySelector('canvas');
+  const img = qrDiv.querySelector('img');
+  let dataUrl;
+  if (canvas) dataUrl = canvas.toDataURL('image/png');
+  else if (img) dataUrl = img.src;
+  if (!dataUrl) return;
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = 'qrcode.png';
+  a.click();
+});
+
+render();
+</script>
+</body>
+</html>

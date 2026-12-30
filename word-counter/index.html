@@ -192,6 +192,7 @@ if (location.hostname.endsWith("pages.dev")) {
 
     <a href="/audio-to-text.html">Audio to Text</a>
      <a href="/image-to-text">Image to Text</a>
+     <a href="/pdf-to-text">PDF to Text</a>
      <a href="/voice-to-text.html">Voice to Text</a>
     <a href="/image-to-text">Image to Text</a>
       <a href="/character-counter.html">Character Counter</a>
@@ -229,7 +230,7 @@ reading time and pages instantly. 100% private and browser-based.
 </p>
 
   <p style="margin-top:10px;">
-Also try our <a href="/audio-to-text.html">audio to text converter</a> or <a href="/image-to-text">image to text converter</a> to turn recordings and screenshots into editable text.
+Also try our <a href="/audio-to-text.html">audio to text converter</a> or <a href="/image-to-text">image to text converter</a> and <a href="/pdf-to-text">PDF to text extractor</a> for documents.
 </p>
 
 You can also use our 
@@ -620,6 +621,7 @@ combined letters, and mixed Hindi-English sentences accurately.
   <li><a href="/hindi-nibandh-word-count.html">Hindi Nibandh Word Count</a></li>
 <li><a href="/audio-to-text.html">Audio to Text Converter</a></li>
   <li><a href="/image-to-text">Image to Text Converter (Hindi &amp; English OCR)</a></li>
+  <li><a href="/pdf-to-text">PDF to Text Converter</a></li>
   <li><a href="/voice-to-text.html">Voice to Text Tool</a></li>
   <li><a href="/hi/hindi-word-counter.html">Hindi Word Counter</a></li>
   <li><a href="/hi/hindi-character-counter.html">Hindi Character Counter</a></li>
@@ -662,6 +664,16 @@ combined letters, and mixed Hindi-English sentences accurately.
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
+const importedPdfText = sessionStorage.getItem("wordcnt-pdf-extracted-text");
+if (importedPdfText) {
+  sessionStorage.removeItem("wordcnt-pdf-extracted-text");
+  const textInput = document.getElementById("textInput");
+  if (textInput) {
+    textInput.value = importedPdfText;
+    countText();
+    textInput.focus();
+  }
+}
 </script>
 
 </body>

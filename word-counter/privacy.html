@@ -5,7 +5,7 @@
 <title>Privacy Policy | Wordcnt</title>
 
 <link rel="canonical" href="https://wordcnt.com/privacy">
-<meta name="description" content="Wordcnt Privacy Policy. 100% browser-based word counter with no tracking, no data storage, and complete privacy for your text.">
+<meta name="description" content="Privacy information for Wordcnt tools, including local browser processing, local draft storage, voice recognition, and audio uploads.">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/favicon-512.png">
@@ -75,139 +75,19 @@ if (location.hostname.endsWith("pages.dev")) {
   </div>
 </header>
 <main class="static-wrap">
-
-  
-
 <section class="hero-static">
 <h1>Privacy Policy</h1>
-<p>
-Wordcnt is built as a privacy-first writing tool. 
-All text processing happens locally inside your browser.
-We do not store, track, or transmit your writing.
-</p>
-<p style="font-size:12px; opacity:0.7;">
-Last updated: March 2026
-</p>
+<p>Wordcnt offers several browser-based writing tools. Each tool handles content differently. This page explains what happens when you use them.</p>
+<p style="font-size:12px; opacity:0.7;">Last reviewed: December 2026</p>
 </section>
-
 <section class="static-container">
-
-<h2>Privacy Overview</h2>
-<div class="info-card">
-<h3>Privacy-First Design</h3>
-<p>
-Wordcnt is designed to keep your writing completely private.
-Unlike many online tools, your text is never uploaded to our servers.
-All features such as word counting, character counting, reading time,
-keyword extraction, formatting, and PDF analysis run locally
-inside your browser.
-</p>
-</div>
-
-
-<div class="info-card">
-<h3>No Data Collection</h3>
-<p>
-We do not collect, store, log, or transmit any text that you type,
-paste, or upload. Your content never leaves your device.
-</p>
-<ul>
-<li>No text storage</li>
-<li>No server-side processing</li>
-<li>No user profiling</li>
-<li>No data selling</li>
-</ul>
-</div>
-
-
-<div class="info-card">
-<h3>No Account Required</h3>
-<p>
-Wordcnt does not require login, registration, email, or personal information.
-All tools are accessible instantly without creating an account.
-</p>
-</div>
-
-
-<div class="info-card">
-<h3>Local Processing Only</h3>
-<p>
-All calculations and analysis are performed using JavaScript
-within your browser environment. This ensures maximum privacy,
-speed, and security.
-</p>
-</div>
-
-
-<div class="info-card">
-<h3>No AI Training on User Content</h3>
-<p>
-User text entered into Wordcnt is never used for AI model training,
-machine learning datasets, or content analysis outside your browser.
-Your writing remains entirely private.
-</p>
-</div>
-
-
-<div class="info-card">
-<h3>No Tracking Scripts</h3>
-<p>
-We do not use tracking scripts that monitor your writing activity.
-Basic website performance analytics may be used,
-but they never access or store your written content.
-</p>
-</div>
-
-
-<div class="info-card">
-<h3>Local Storage Usage</h3>
-<p>
-Your browser may temporarily store text using localStorage
-for convenience. This data remains on your device
-and can be cleared anytime by clearing browser data.
-</p>
-</div>
-
-
-<div class="info-card">
-<h3>Third-Party Services</h3>
-<p>
-Wordcnt does not send writing content to third-party APIs.
-If external services such as fonts are used,
-they do not receive or process your text data.
-</p>
-</div>
-
-
-<div class="info-card">
-<h3>Security Commitment</h3>
-<p>
-Because Wordcnt operates entirely inside your browser,
-your content remains under your control.
-This significantly reduces risk of server-side data exposure.
-</p>
-</div>
-
-
-<div class="info-card">
-<h3>Children’s Privacy</h3>
-<p>
-Wordcnt does not knowingly collect personal information
-from children or students. The tool is safe for academic use.
-</p>
-</div>
-
-
-<div class="info-card">
-<h3>Policy Updates</h3>
-<p>
-This privacy policy may update as features improve.
-However, our core principle will remain unchanged:
-your text stays private and inside your browser.
-</p>
-</div>
-
-
+<h2>How each tool handles your content</h2>
+<div class="info-card"><h3>Word counter and text tools</h3><p>Word counting and text analysis run in your browser. The main word-counter draft is saved in this browser's localStorage under the key <code>wordcnt_text</code> so it can remain available on this device. It is not sent to Wordcnt's server for counting. Clear the text in the tool or clear this site's browser storage to remove it.</p></div>
+<div class="info-card"><h3>PDF to text and image to text</h3><p>These tools process the selected file in your browser. They load PDF or OCR libraries and language data from third-party content delivery networks when needed. Those providers may receive normal connection information such as your IP address and browser details. The selected document or image is not uploaded by the tool's client-side extraction flow.</p></div>
+<div class="info-card"><h3>Voice typing</h3><p>Voice typing uses the speech-recognition feature provided by your browser. Depending on the browser and its settings, audio may be processed by that browser provider's online service. Wordcnt does not control that provider's handling or retention. Check your browser provider's privacy information before dictating sensitive content.</p></div>
+<div class="info-card"><h3>Audio to text</h3><p>The Audio to Text tool sends the audio file you select to Wordcnt's <code>/api/transcribe</code> endpoint for AI transcription. The repository does not document the transcription provider's retention or model-training practices, so we cannot promise that uploaded audio is never retained or used for training. Avoid uploading confidential or sensitive recordings until those details are confirmed.</p></div>
+<div class="info-card"><h3>Website and third-party requests</h3><p>The public website loads some fonts, scripts, and tool libraries from third-party services. We did not find an analytics script in the reviewed repository, but hosting, CDN, or browser-provider logs may still record standard request metadata. This review does not cover Cloudflare account settings, server logs, or third-party retention policies.</p></div>
+<div class="info-card"><h3>Accounts and contact</h3><p>Most tools do not require an account. If you contact us, the information you send is used to respond to your message.</p></div>
 <div class="info-card">
   <h2>Legal & Copyright</h2>
 <h3>Intellectual Property & Copyright Notice</h3>
@@ -256,6 +136,8 @@ please contact us through the <a href="/contact.html">Contact page</a>.
 </p>
 </div>
 
+</section>
+</main>
 </section>
 </main>
 

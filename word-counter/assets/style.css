@@ -4044,3 +4044,11 @@ table th, table td{
 
 .vtt-wrap .vtt-nav-toggle     { background:none !important; border:none !important; box-shadow:none !important; padding:6px !important; margin:0 0 0 auto !important; width:auto !important; border-radius:0 !important; display:none !important; }
 @media (max-width:768px) { .vtt-wrap .vtt-nav-toggle { display:flex !important; flex-direction:column !important; gap:5px !important; cursor:pointer !important; } }
+
+/* Keep the shared tools navigation on one scrollable row across screen sizes. */
+.brand{flex:0 0 auto;min-width:0}
+.top-nav{flex:1 1 auto;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent;gap:clamp(10px,1vw,16px);margin-left:20px}
+.top-nav a{flex:0 0 auto;white-space:nowrap}
+.top-nav::-webkit-scrollbar{height:4px}
+.top-nav::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+@media(min-width:1024px){.top-nav{margin-left:20px}}

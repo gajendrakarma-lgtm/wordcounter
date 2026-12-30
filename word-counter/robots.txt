@@ -1,5 +1,12 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wordcnt.com/sitemap.xml
+# Allow ChatGPT Search to discover and cite public pages.
+User-agent: OAI-SearchBot
+Allow: /
 
+# Keep public pages out of model training crawls.
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://wordcnt.com/sitemap.xml

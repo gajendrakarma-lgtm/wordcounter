@@ -1,3 +1,10 @@
+function visibleCharacterCount(value) {
+  if (typeof Intl !== "undefined" && Intl.Segmenter) {
+    return Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(value)).length;
+  }
+  return Array.from(value).length;
+}
+
 /* ===============================
    GLOBAL ELEMENTS (DECLARE ONCE)
 ================================ */
@@ -186,8 +193,8 @@ function countText() {
   const readingTimeEl = document.getElementById("readingTime");
   const speakingTimeEl = document.getElementById("speakingTime");
 
-  const chars = text.length;
-  const charsNoSpace = text.replace(/\s/g, "").length;
+  const chars = visibleCharacterCount(text);
+  const charsNoSpace = visibleCharacterCount(text.replace(/\s/g, ""));
   const wordsArr = text.trim() ? text.trim().split(/\s+/) : [];
   const words = wordsArr.length;
 

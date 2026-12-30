@@ -3,108 +3,79 @@
 
 <url>
   <loc>https://wordcnt.com/</loc>
-  <changefreq>daily</changefreq>
-  <priority>1.0</priority>
+  <lastmod>2026-12-30</lastmod>
 </url>
 
 <url>
   <loc>https://wordcnt.com/pdf-to-text</loc>
-  <priority>0.9</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/image-to-text</loc>
-  <priority>0.9</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/audio-to-text</loc>
-  <changefreq>weekly</changefreq>
-  <priority>0.9</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/voice-to-text</loc>
-  <changefreq>weekly</changefreq>
-  <priority>0.9</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/character-counter</loc>
-  <changefreq>weekly</changefreq>
-  <priority>0.9</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/essay-word-count</loc>
-  <changefreq>weekly</changefreq>
-  <priority>0.9</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/tools</loc>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/upsc-answer-word-limit</loc>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/ssc-answer-word-limit</loc>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
+  <lastmod>2026-12-30</lastmod>
 </url>
 
 <url>
   <loc>https://wordcnt.com/hindi-nibandh-word-count</loc>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/hi/hindi-word-counter</loc>
-  <changefreq>weekly</changefreq>
-  <priority>0.9</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/hi/hindi-character-counter</loc>
-  <changefreq>monthly</changefreq>
-  <priority>0.8</priority>
+  <lastmod>2026-12-30</lastmod>
 </url>
 
 <url>
   <loc>https://wordcnt.com/how-to-use</loc>
-  <changefreq>monthly</changefreq>
-  <priority>0.7</priority>
+  <lastmod>2026-12-30</lastmod>
 </url>
 
 <url>
   <loc>https://wordcnt.com/about-us</loc>
-  <changefreq>monthly</changefreq>
-  <priority>0.5</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/contact</loc>
-  <changefreq>monthly</changefreq>
-  <priority>0.5</priority>
 </url>
 
 <url>
   <loc>https://wordcnt.com/privacy</loc>
-  <changefreq>yearly</changefreq>
-  <priority>0.4</priority>
 </url>
 
 
 <url>
   <loc>https://wordcnt.com/terms</loc>
-  <priority>0.4</priority>
 </url>
 
 </urlset>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to Text Converter (OCR) — Hindi & English | Wordcnt</title>
+<meta name="description" content="Extract text from JPG, PNG and WebP images with a free Hindi and English image to text converter. OCR runs in your browser. Copy or download the result.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Wordcnt">
+<meta name="theme-color" content="#4f46e5">
+<link rel="canonical" href="https://wordcnt.com/image-to-text">
+<link rel="alternate" hreflang="en" href="https://wordcnt.com/image-to-text">
+<link rel="alternate" hreflang="x-default" href="https://wordcnt.com/image-to-text">
+<link rel="icon" href="/favicon-512.png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Image to Text Converter — Hindi & English OCR | Wordcnt">
+<meta property="og:description" content="Turn text in an image into editable text. Free browser-based OCR for Hindi and English.">
+<meta property="og:url" content="https://wordcnt.com/image-to-text">
+<meta property="og:image" content="https://wordcnt.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image to Text Converter — Hindi & English OCR | Wordcnt">
+<meta name="twitter:description" content="Extract editable Hindi or English text from an image in your browser.">
+<meta name="twitter:image" content="https://wordcnt.com/og.jpg">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Wordcnt Image to Text Converter",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Web",
+  "url":"https://wordcnt.com/image-to-text",
+  "description":"A free browser-based OCR tool to extract Hindi and English text from images.",
+  "isAccessibleForFree":true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://wordcnt.com/"},
+    {"@type":"ListItem","position":2,"name":"Image to Text","item":"https://wordcnt.com/image-to-text"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How do I convert an image to text?","acceptedAnswer":{"@type":"Answer","text":"Choose an image, select its language and press Extract text. Review the result, then copy it or download a text file."}},
+    {"@type":"Question","name":"Can I extract Hindi text from an image?","acceptedAnswer":{"@type":"Answer","text":"Yes. Select Hindi + English for images containing Hindi, English or both. Clear, high-resolution images usually produce better results."}},
+    {"@type":"Question","name":"Is my image uploaded?","acceptedAnswer":{"@type":"Answer","text":"Text recognition runs in your browser. The OCR engine and language data may be downloaded from a CDN. The image is not sent to a Wordcnt upload server."}},
+    {"@type":"Question","name":"Which image formats are supported?","acceptedAnswer":{"@type":"Answer","text":"The tool accepts JPG, JPEG, PNG and WebP images up to 10 MB."}}
+  ]
+}
+</script>
+<style>
+.ocr-page{max-width:1000px;margin:0 auto;padding:24px 20px 64px}
+.ocr-hero{text-align:center;padding:34px 12px 22px}
+.ocr-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:0 auto 14px;max-width:850px}
+.ocr-hero p{max-width:720px;margin:0 auto;color:#566078;font-size:1.05rem;line-height:1.7}
+.ocr-shell{background:#fff;border:1px solid #e3e7f0;border-radius:22px;box-shadow:0 18px 48px rgba(35,43,74,.09);padding:clamp(18px,4vw,34px);margin:18px auto 40px}
+.ocr-controls{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:end}
+.ocr-drop{min-height:150px;display:grid;place-content:center;text-align:center;border:2px dashed #b8c2dc;border-radius:16px;background:#f8f9ff;padding:22px;cursor:pointer}
+.ocr-drop:focus-within,.ocr-drop:hover{border-color:#4f46e5;background:#f4f3ff}
+.ocr-drop strong{font-size:1.1rem;color:#20274a}
+.ocr-drop span{color:#646d84;margin-top:7px}
+.ocr-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.ocr-language label{display:block;font-weight:700;margin-bottom:8px}
+.ocr-language select,.ocr-output{width:100%;border:1px solid #cbd2e1;border-radius:10px;padding:12px;background:#fff;font:inherit;color:#202438}
+.ocr-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.ocr-actions button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:#4f46e5;color:white}
+.ocr-actions button.secondary{background:#eef0f7;color:#282d43}
+.ocr-actions button:disabled{opacity:.55;cursor:wait}
+.ocr-status{min-height:26px;color:#454d64}
+.ocr-progress{height:8px;background:#e9ebf4;border-radius:8px;overflow:hidden;margin:8px 0 18px}
+.ocr-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f46e5,#8b5cf6);transition:width .15s}
+.ocr-preview{display:none;max-width:100%;max-height:300px;object-fit:contain;margin:14px auto 0;border-radius:10px}
+.ocr-output{min-height:190px;resize:vertical;line-height:1.6}
+.ocr-stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;color:#4c5368}
+.ocr-stats span{background:#f1f2f8;border-radius:999px;padding:6px 11px}
+.ocr-copy-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ocr-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}
+.ocr-info{background:#fff;border:1px solid #e5e8f0;border-radius:16px;padding:22px}
+.ocr-info h2,.ocr-faq h2{font-size:1.35rem;margin:0 0 10px}
+.ocr-info p,.ocr-info li,.ocr-faq p{color:#4f586f;line-height:1.7}
+.ocr-info ol{padding-left:22px;margin-bottom:0}
+.ocr-faq{background:#fff;border:1px solid #e5e8f0;border-radius:16px;padding:24px;margin:20px 0}
+.ocr-faq h3{font-size:1rem;margin:20px 0 5px}
+.ocr-faq p{margin:0}
+.ocr-related{margin-top:28px}
+.ocr-related a{display:inline-block;margin:6px 10px 6px 0}
+@media(max-width:680px){.ocr-page{padding:12px 14px 44px}.ocr-hero{padding-top:25px}.ocr-controls,.ocr-content{grid-template-columns:1fr}.ocr-shell{border-radius:16px}.ocr-drop{min-height:130px}.ocr-actions button{flex:1 1 auto}}
+</style>
+</head>
+<body class="static-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="/" class="logo">Wordcnt<span>.</span></a><div class="tagline">Smart Word Counter</div></div>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="/">Word Counter</a>
+      <a href="/image-to-text">Image to Text</a>
+      <a href="/audio-to-text">Audio to Text</a>
+      <a href="/character-counter">Character Counter</a>
+      <a href="/tools">All Tools</a>
+    </nav>
+  </div>
+</header>
+<main class="ocr-page">
+  <section class="ocr-hero">
+    <h1>Image to Text Converter for Hindi &amp; English</h1>
+    <p>Turn text in a photo, screenshot or scanned page into editable text. Select an image and language, then copy or download the result. OCR runs in your browser.</p>
+  </section>
+
+  <section class="ocr-shell" aria-labelledby="tool-title">
+    <h2 id="tool-title">Extract text from an image</h2>
+    <div class="ocr-controls">
+      <label class="ocr-drop" for="imageFile">
+        <strong id="fileLabel">Choose an image or drop it here</strong>
+        <span>JPG, PNG or WebP · up to 10 MB</span>
+        <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+      </label>
+      <div class="ocr-language">
+        <label for="ocrLanguage">Image language</label>
+        <select id="ocrLanguage">
+          <option value="eng">English</option>
+          <option value="hin+eng" selected>Hindi + English</option>
+          <option value="spa">Spanish</option>
+          <option value="fra">French</option>
+          <option value="deu">German</option>
+          <option value="ara">Arabic</option>
+        </select>
+      </div>
+    </div>
+    <img id="imagePreview" class="ocr-preview" alt="Preview of the selected image">
+    <div class="ocr-actions">
+      <button id="extractButton" type="button" disabled>Extract text</button>
+      <button id="clearButton" class="secondary" type="button">Clear</button>
+    </div>
+    <p id="ocrStatus" class="ocr-status" role="status" aria-live="polite">Choose an image to begin.</p>
+    <div class="ocr-progress" aria-hidden="true"><span id="ocrProgress"></span></div>
+    <label for="ocrOutput"><strong>Extracted text</strong></label>
+    <textarea id="ocrOutput" class="ocr-output" placeholder="Your recognized text will appear here. You can edit it before copying." spellcheck="false"></textarea>
+    <div class="ocr-stats" aria-live="polite">
+      <span><strong id="wordCount">0</strong> words</span>
+      <span><strong id="charCount">0</strong> characters</span>
+    </div>
+    <div class="ocr-copy-row">
+      <button id="copyButton" class="secondary" type="button">Copy text</button>
+      <button id="downloadButton" class="secondary" type="button">Download .txt</button>
+    </div>
+  </section>
+
+  <div class="ocr-content">
+    <section class="ocr-info">
+      <h2>How to convert an image to text</h2>
+      <ol>
+        <li>Choose a clear JPG, PNG or WebP image.</li>
+        <li>Select the language printed in the image.</li>
+        <li>Press <strong>Extract text</strong> and wait while the OCR engine reads it.</li>
+        <li>Review the result, correct any recognition mistakes, then copy or download it.</li>
+      </ol>
+    </section>
+    <section class="ocr-info">
+      <h2>Tips for better OCR results</h2>
+      <ul>
+        <li>Use a sharp, well-lit image with the page kept straight.</li>
+        <li>Crop out unrelated background and keep text large enough to read.</li>
+        <li>Choose the matching language. Hindi + English works for mixed pages.</li>
+        <li>Review names, numbers and punctuation because OCR can misread them.</li>
+      </ul>
+    </section>
+    <section class="ocr-info">
+      <h2>Supported images and languages</h2>
+      <p>Upload JPG, JPEG, PNG or WebP files up to 10 MB. The language menu includes English, Hindi + English, Spanish, French, German and Arabic. The first extraction may take longer while the OCR engine and language data load.</p>
+    </section>
+    <section class="ocr-info">
+      <h2>Your image and privacy</h2>
+      <p>Text recognition runs locally in your browser and the image is not sent to a Wordcnt upload server. The OCR engine and selected language data are downloaded from a CDN when needed. Avoid using this tool for documents that require a fully offline workflow.</p>
+    </section>
+  </div>
+
+  <section class="ocr-faq">
+    <h2>Image to text questions</h2>
+    <h3>Can I convert Hindi image text to editable text?</h3>
+    <p>Yes. Select Hindi + English. Recognition works best with clear, high-resolution text, and you can edit the result after extraction.</p>
+    <h3>Does the image leave my device?</h3>
+    <p>The image is processed in your browser and is not uploaded to a Wordcnt server. The OCR software and language data may be downloaded from a CDN.</p>
+    <h3>Why can OCR results contain mistakes?</h3>
+    <p>Low resolution, glare, handwriting, unusual fonts and tilted pages can affect recognition. Check the extracted text before using it.</p>
+    <h3>Can I use this on a phone or iPhone?</h3>
+    <p>Yes. Open the page in a modern browser, choose a photo from your device and extract its text. Processing speed depends on your device and image size.</p>
+  </section>
+
+  <section class="ocr-related" aria-label="Related tools">
+    <h2>More writing tools</h2>
+    <a href="/">Word Counter</a>
+    <a href="/character-counter">Character Counter</a>
+    <a href="/audio-to-text">Audio to Text</a>
+    <a href="/voice-to-text">Voice to Text</a>
+    <a href="/tools">Browse all tools</a>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/">Word Counter</a><a href="/image-to-text">Image to Text</a>
+    <a href="/character-counter">Character Counter</a><a href="/audio-to-text">Audio to Text</a>
+    <a href="/about-us">About</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a>
+  </div>
+  <p class="footer-line">&copy; <span id="year"></span> Wordcnt.com · Browser-based writing tools</p>
+</footer>
+<script>
+const fileInput=document.getElementById("imageFile");
+const fileLabel=document.getElementById("fileLabel");
+const preview=document.getElementById("imagePreview");
+const output=document.getElementById("ocrOutput");
+const extractButton=document.getElementById("extractButton");
+const statusText=document.getElementById("ocrStatus");
+const progress=document.getElementById("ocrProgress");
+let selectedFile=null;
+let previewUrl=null;
+let enginePromise=null;
+let busy=false;
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+function updateCounts(){
+  const text=output.value.trim();
+  document.getElementById("wordCount").textContent=text?text.split(/\s+/u).filter(Boolean).length:0;
+  document.getElementById("charCount").textContent=output.value.length;
+}
+output.addEventListener("input",updateCounts);
+
+function setFile(file){
+  if(!file)return;
+  const allowed=["image/jpeg","image/png","image/webp"];
+  if(!allowed.includes(file.type)){
+    statusText.textContent="Please choose a JPG, PNG or WebP image.";
+    return;
+  }
+  if(file.size>10*1024*1024){
+    statusText.textContent="This image is larger than 10 MB. Choose a smaller image.";
+    return;
+  }
+  selectedFile=file;
+  if(previewUrl)URL.revokeObjectURL(previewUrl);
+  previewUrl=URL.createObjectURL(file);
+  preview.src=previewUrl;
+  preview.style.display="block";
+  fileLabel.textContent=file.name;
+  extractButton.disabled=false;
+  statusText.textContent="Image ready. Choose a language and extract the text.";
+  progress.style.width="0%";
+}
+fileInput.addEventListener("change",()=>setFile(fileInput.files[0]));
+const dropZone=document.querySelector(".ocr-drop");
+dropZone.addEventListener("dragover",event=>{event.preventDefault();});
+dropZone.addEventListener("drop",event=>{
+  event.preventDefault();
+  const file=event.dataTransfer.files[0];
+  setFile(file);
+});
+async function loadOcrEngine(){
+  if(window.Tesseract)return window.Tesseract;
+  if(!enginePromise){
+    enginePromise=new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      script.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+      script.crossOrigin="anonymous";
+      script.onload=()=>resolve(window.Tesseract);
+      script.onerror=()=>reject(new Error("OCR engine could not be loaded. Check your connection and try again."));
+      document.head.appendChild(script);
+    });
+  }
+  return enginePromise;
+}
+extractButton.addEventListener("click",async()=>{
+  if(!selectedFile||busy)return;
+  busy=true;
+  extractButton.disabled=true;
+  statusText.textContent="Loading OCR engine and language data. The first run can take a little longer.";
+  progress.style.width="0%";
+  try{
+    const engine=await loadOcrEngine();
+    const result=await engine.recognize(selectedFile,document.getElementById("ocrLanguage").value,{
+      logger:message=>{
+        if(message.status==="recognizing text"){
+          const percent=Math.round((message.progress||0)*100);
+          progress.style.width=percent+"%";
+          statusText.textContent="Reading image · "+percent+"%";
+        }else if(message.status){
+          statusText.textContent=message.status;
+        }
+      }
+    });
+    output.value=result.data.text.trim();
+    updateCounts();
+    progress.style.width="100%";
+    statusText.textContent=output.value?"Text extracted. Please review names and numbers for accuracy.":"No text was recognized. Try a clearer image or another language.";
+  }catch(error){
+    statusText.textContent=error.message||"Text extraction failed. Please try again.";
+  }finally{
+    busy=false;
+    extractButton.disabled=!selectedFile;
+  }
+});
+document.getElementById("clearButton").addEventListener("click",()=>{
+  selectedFile=null;
+  fileInput.value="";
+  if(previewUrl)URL.revokeObjectURL(previewUrl);
+  previewUrl=null;
+  preview.removeAttribute("src");
+  preview.style.display="none";
+  fileLabel.textContent="Choose an image or drop it here";
+  output.value="";
+  updateCounts();
+  progress.style.width="0%";
+  statusText.textContent="Choose an image to begin.";
+  extractButton.disabled=true;
+});
+document.getElementById("copyButton").addEventListener("click",async()=>{
+  if(!output.value.trim()){statusText.textContent="There is no text to copy yet.";return;}
+  try{await navigator.clipboard.writeText(output.value);statusText.textContent="Text copied to clipboard.";}
+  catch{output.focus();output.select();statusText.textContent="Select the text and copy it using your device menu.";}
+});
+document.getElementById("downloadButton").addEventListener("click",()=>{
+  if(!output.value.trim()){statusText.textContent="There is no text to download yet.";return;}
+  const blob=new Blob([output.value],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="wordcnt-extracted-text.txt";
+  link.click();
+  URL.revokeObjectURL(url);
+  statusText.textContent="Text file downloaded.";
+});
+window.addEventListener("beforeunload",()=>{if(previewUrl)URL.revokeObjectURL(previewUrl);});
+</script>
+</body>
+</html>

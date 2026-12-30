@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF to Text Converter Free — Extract PDF Text | Wordcnt</title>
-<meta name="description" content="Extract selectable text from a PDF for free in your browser. No AI, signup or file upload. Copy or download clean text from PDFs up to 25 MB.">
+<title>PDF to Text Converter for Hindi &amp; English — Free | Wordcnt</title>
+<meta name="description" content="Extract Hindi and English text from PDFs in your browser. Use local OCR for scanned pages, then copy or download your result. No account or AI service required.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Wordcnt">
 <meta name="theme-color" content="#4f46e5">
@@ -17,13 +17,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Free PDF to Text Converter — No AI, No Upload | Wordcnt">
-<meta property="og:description" content="Extract selectable PDF text in your browser. Copy or download the result for free.">
+<meta property="og:title" content="Free PDF to Text Converter for Hindi &amp; English | Wordcnt">
+<meta property="og:description" content="Extract PDF text or run Hindi and English OCR on scanned pages, locally in your browser.">
 <meta property="og:url" content="https://wordcnt.com/pdf-to-text">
 <meta property="og:image" content="https://wordcnt.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free PDF to Text Converter | Wordcnt">
-<meta name="twitter:description" content="Extract selectable text from a PDF in your browser. No AI or file upload.">
+<meta name="twitter:description" content="Extract selectable PDF text or use local Hindi and English OCR for scanned pages.">
 <meta name="twitter:image" content="https://wordcnt.com/og.jpg">
 <script type="application/ld+json">
 {
@@ -33,7 +33,7 @@
   "applicationCategory":"UtilitiesApplication",
   "operatingSystem":"Web",
   "url":"https://wordcnt.com/pdf-to-text",
-  "description":"A free browser-based tool to extract selectable text from PDF files.",
+  "description":"A free browser-based tool to extract PDF text and run Hindi and English OCR on scanned pages.",
   "isAccessibleForFree":true
 }
 </script>
@@ -52,10 +52,10 @@
   "@context":"https://schema.org",
   "@type":"FAQPage",
   "mainEntity":[
-    {"@type":"Question","name":"How do I extract text from a PDF?","acceptedAnswer":{"@type":"Answer","text":"Choose a PDF and press Extract text. The browser reads its text layer page by page. You can then edit, copy or download the result."}},
+    {"@type":"Question","name":"How do I extract text from a PDF?","acceptedAnswer":{"@type":"Answer","text":"Choose a PDF and press Extract text. The browser reads selectable text and can use Hindi or English OCR on pages without a text layer. Review the result before copying or downloading."}}, 
     {"@type":"Question","name":"Is this PDF to text converter free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool is free to use in your browser and does not require an account or an AI service."}},
-    {"@type":"Question","name":"Is my PDF uploaded?","acceptedAnswer":{"@type":"Answer","text":"The selected PDF is processed in your browser and is not sent to a Wordcnt upload server. The PDF.js library is loaded from a CDN when needed."}},
-    {"@type":"Question","name":"Why is no text extracted from my PDF?","acceptedAnswer":{"@type":"Answer","text":"A scanned PDF may contain page images instead of selectable text. Use an OCR tool to recognize text from those images. Password-protected PDFs must be unlocked by someone authorized before extraction."}}
+    {"@type":"Question","name":"Is my PDF uploaded?","acceptedAnswer":{"@type":"Answer","text":"The PDF is processed in your browser and is not sent to a Wordcnt upload server. PDF.js, and Tesseract plus language data when OCR is enabled, load from CDNs that may receive standard connection metadata."}},
+    {"@type":"Question","name":"Can this tool read a scanned Hindi PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enable OCR and choose Hindi + English, or Hindi for Devanagari-only pages. OCR runs in your browser and may make mistakes on blurry, low-resolution, handwritten, or complex layouts. Review the result."}}
   ]
 }
 </script>
@@ -65,6 +65,7 @@
 .pdftext-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:0 auto 14px;max-width:850px}
 .pdftext-hero p{max-width:720px;margin:0 auto;color:#566078;font-size:1.05rem;line-height:1.7}
 .pdftext-shell{background:#fff;border:1px solid #e3e7f0;border-radius:22px;box-shadow:0 18px 48px rgba(35,43,74,.09);padding:clamp(18px,4vw,34px);margin:18px auto 40px}
+.pdftext-options{border:1px solid #e1e5ef;border-radius:14px;background:#fafbff;padding:14px 16px;margin:16px 0}.pdftext-options legend{font-weight:800;padding:0 5px}.pdftext-check{display:flex;align-items:flex-start;gap:10px;font-weight:600;line-height:1.45}.pdftext-check input{width:18px;height:18px;accent-color:#4f46e5;flex:0 0 auto}.pdftext-language{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:600;flex-wrap:wrap}.pdftext-language select{font:inherit;border:1px solid #cbd2e1;border-radius:8px;padding:8px 10px;background:#fff;color:#202438}.pdftext-options p{margin:10px 0 0;color:#626b81;font-size:.92rem;line-height:1.5}
 .pdftext-drop{min-height:150px;display:grid;place-content:center;text-align:center;border:2px dashed #b8c2dc;border-radius:16px;background:#f8f9ff;padding:22px;cursor:pointer}
 .pdftext-drop:focus-within,.pdftext-drop:hover{border-color:#4f46e5;background:#f4f3ff}
 .pdftext-drop strong{font-size:1.1rem;color:#20274a}
@@ -107,17 +108,29 @@
 </header>
 <main class="pdftext-page">
   <section class="pdftext-hero">
-    <h1>Free PDF to Text Converter</h1>
-    <p>Extract selectable text from a PDF in your browser. No AI service, account or file upload. Copy the text, download it, or send it to the Wordcnt counter.</p>
+    <h1>PDF to Text Converter for Hindi &amp; English</h1>
+    <p>Extract selectable text or recognize scanned pages with Hindi and English OCR. Your PDF is processed in your browser. Review the text, then copy, download or count it.</p>
   </section>
 
   <section class="pdftext-shell" aria-labelledby="tool-title">
     <h2 id="tool-title">Extract text from your PDF</h2>
     <label class="pdftext-drop" for="pdfFile">
       <strong id="fileLabel">Choose a PDF or drop it here</strong>
-      <span>PDF file · up to 25 MB · text-based PDFs</span>
+      <span>PDF up to 25 MB · selectable text and scanned pages</span>
       <input id="pdfFile" type="file" accept="application/pdf,.pdf">
     </label>
+    <fieldset class="pdftext-options">
+      <legend>Scanned page OCR</legend>
+      <label class="pdftext-check"><input id="enableOcr" type="checkbox" checked> Recognize pages with no selectable text</label>
+      <label class="pdftext-language" for="ocrLanguage">OCR language
+        <select id="ocrLanguage">
+          <option value="hin+eng" selected>Hindi + English</option>
+          <option value="hin">Hindi (Devanagari)</option>
+          <option value="eng">English</option>
+        </select>
+      </label>
+      <p>OCR language data downloads when first needed. Clear print and good resolution improve recognition.</p>
+    </fieldset>
     <div class="pdftext-actions">
       <button id="extractButton" type="button" disabled>Extract text</button>
       <button id="clearButton" class="secondary" type="button">Clear</button>
@@ -152,12 +165,12 @@
       <p>This tool reads text already embedded in digital PDFs, such as exported documents, reports and e-books. It keeps page breaks in the result so you can follow where the text came from.</p>
     </section>
     <section class="pdftext-info">
-      <h2>Scanned PDFs and OCR</h2>
-      <p>A scanned PDF is often a set of page images with no selectable text. This fast extractor cannot read those image-only pages. For a photo or screenshot, try our <a href="/image-to-text">Image to Text OCR tool</a>. OCR can make recognition mistakes, so review the output.</p>
+      <h2>Hindi PDF OCR for scanned pages</h2>
+      <p>Enable scanned page OCR and choose Hindi + English for mixed documents or Hindi for Devanagari-only pages. OCR is applied to pages where no selectable text is found. It runs in your browser after the OCR engine and language data download. Recognition is less reliable on handwriting, blurry scans, unusual fonts and complex columns, so review names, numbers and punctuation. For one photo or screenshot, try our <a href="/image-to-text">Image to Text OCR tool</a>.</p>
     </section>
     <section class="pdftext-info">
       <h2>Privacy and file limits</h2>
-      <p>PDF text is processed in your browser. The file is not sent to a Wordcnt upload server. PDF.js is loaded from a CDN when you start extraction. Files are limited to 25 MB and 100 pages to keep processing practical on phones and other devices.</p>
+      <p>PDF text and page images are processed in your browser. The PDF is not sent to a Wordcnt upload server. PDF.js and, when OCR is enabled, Tesseract plus language data are loaded from third-party CDNs. Those services may receive standard connection metadata. Files are limited to 25 MB and 100 pages; OCR can take longer and use more memory on phones.</p>
     </section>
   </div>
 
@@ -165,8 +178,8 @@
     <h2>PDF to text questions</h2>
     <h3>Is this PDF text extractor free?</h3>
     <p>Yes. Extract, copy and download text for free. No AI API or account is needed.</p>
-    <h3>Why did the tool extract no text?</h3>
-    <p>The PDF may be scanned or image-only, protected by a password, or use an unusual text encoding. This tool reads an embedded text layer and does not run OCR on PDF pages.</p>
+    <h3>Can I convert a scanned Hindi PDF?</h3>
+    <p>Yes. Keep scanned page OCR enabled and choose Hindi + English or Hindi. The first OCR can take longer while language data downloads. Review the result because OCR is not perfect.</p>
     <h3>Will the result keep the PDF layout?</h3>
     <p>No. The output is plain text. It is useful for reading, searching and word counting, but does not preserve columns, fonts, images or exact page layout.</p>
     <h3>Does it work on iPhone and Android?</h3>
@@ -197,18 +210,21 @@ const extractButton=document.getElementById("extractButton");
 const output=document.getElementById("output");
 const statusText=document.getElementById("status");
 const progress=document.getElementById("progress");
+const enableOcr=document.getElementById("enableOcr");
+const ocrLanguage=document.getElementById("ocrLanguage");
+const clearButton=document.getElementById("clearButton");
 let selectedFile=null;
 let busy=false;
 let pdfjsPromise=null;
+let tesseractPromise=null;
 document.getElementById("year").textContent=new Date().getFullYear();
-
+enableOcr.addEventListener("change",()=>{ocrLanguage.disabled=!enableOcr.checked;});
 function updateCounts(){
   const text=output.value.trim();
   document.getElementById("wordCount").textContent=text?text.split(/\s+/u).filter(Boolean).length:0;
   document.getElementById("charCount").textContent=output.value.length;
 }
 output.addEventListener("input",updateCounts);
-
 function selectFile(file){
   if(!file)return;
   if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){
@@ -225,6 +241,9 @@ function selectFile(file){
   }
   selectedFile=file;
   fileLabel.textContent=file.name;
+  output.value="";
+  updateCounts();
+  document.getElementById("pageCount").textContent="0";
   extractButton.disabled=false;
   statusText.textContent="PDF ready. Choose Extract text to begin.";
   progress.style.width="0%";
@@ -250,12 +269,83 @@ async function loadPdfJs(){
   }
   return pdfjsPromise;
 }
+async function loadOcrEngine(){
+  if(window.Tesseract)return window.Tesseract;
+  if(!tesseractPromise){
+    tesseractPromise=new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      script.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+      script.crossOrigin="anonymous";
+      script.onload=()=>resolve(window.Tesseract);
+      script.onerror=()=>reject(new Error("OCR engine could not load. Check your connection or turn off OCR and try again."));
+      document.head.appendChild(script);
+    });
+  }
+  return tesseractPromise;
+}
+function getPageText(items){
+  const lines=[];
+  let line="";
+  let previousRight=null;
+  let previousSize=0;
+  for(const item of items){
+    if(typeof item.str!=="string"||!item.str)continue;
+    const x=Number(item.transform?.[4]);
+    const width=Number(item.width)||0;
+    const size=Math.abs(Number(item.height)||Number(item.transform?.[0])||10);
+    const gap=Number.isFinite(x)&&previousRight!==null?x-previousRight:0;
+    const needsSpace=line&&!/\s$/u.test(line)&&!/^\s/u.test(item.str)&&gap>Math.max(2,size*0.3,previousSize*0.3);
+    if(needsSpace)line+=" ";
+    line+=item.str;
+    if(item.hasEOL){
+      lines.push(line.trimEnd());
+      line="";
+      previousRight=null;
+      previousSize=0;
+    }else{
+      previousRight=Number.isFinite(x)?x+width:null;
+      previousSize=size;
+    }
+  }
+  if(line.trim())lines.push(line.trimEnd());
+  return lines.join("\n").trim();
+}
+async function makeOcrWorker(){
+  const engine=await loadOcrEngine();
+  if(!engine?.createWorker)throw new Error("OCR engine did not start. Turn off OCR and try again.");
+  return engine.createWorker(ocrLanguage.value,1,{
+    logger:message=>{
+      if(message.status==="loading language traineddata")statusText.textContent="Downloading OCR language data. This can take a moment…";
+      else if(message.status==="recognizing text")statusText.textContent="Reading scanned page… "+Math.round((message.progress||0)*100)+"%";
+    }
+  });
+}
+async function recognizePage(worker,page){
+  const initial=page.getViewport({scale:1});
+  const scale=Math.min(2.2,1800/Math.max(initial.width,initial.height));
+  const viewport=page.getViewport({scale:Math.max(0.7,scale)});
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.ceil(viewport.width);
+  canvas.height=Math.ceil(viewport.height);
+  const context=canvas.getContext("2d",{willReadFrequently:true});
+  if(!context)throw new Error("This browser could not prepare a page for OCR.");
+  await page.render({canvasContext:context,viewport}).promise;
+  try{
+    const result=await worker.recognize(canvas);
+    return String(result.data.text||"").trim();
+  }finally{
+    canvas.width=0;
+    canvas.height=0;
+  }
+}
 extractButton.addEventListener("click",async()=>{
   if(!selectedFile||busy)return;
   busy=true;
   extractButton.disabled=true;
+  clearButton.disabled=true;
   statusText.textContent="Opening PDF…";
   progress.style.width="0%";
+  let worker=null;
   try{
     const pdfjs=await loadPdfJs();
     if(!pdfjs)throw new Error("PDF reader did not start. Please reload and try again.");
@@ -264,32 +354,39 @@ extractButton.addEventListener("click",async()=>{
     const pdf=await pdfjs.getDocument({data}).promise;
     document.getElementById("pageCount").textContent=pdf.numPages;
     if(pdf.numPages>100)throw new Error("This PDF has more than 100 pages. Please use a shorter file.");
-    let pages=[];
+    const pages=[];
+    let ocrPages=0;
     for(let pageNumber=1;pageNumber<=pdf.numPages;pageNumber++){
       const page=await pdf.getPage(pageNumber);
       const content=await page.getTextContent();
-      const parts=[];
-      for(const item of content.items){
-        if(typeof item.str!=="string")continue;
-        parts.push(item.str);
-        parts.push(item.hasEOL?"\n":" ");
+      let pageText=getPageText(content.items);
+      if(!pageText&&enableOcr.checked){
+        if(!worker)worker=await makeOcrWorker();
+        statusText.textContent="Recognizing scanned page "+pageNumber+" of "+pdf.numPages+"…";
+        pageText=await recognizePage(worker,page);
+        if(pageText)ocrPages++;
       }
-      pages.push("--- Page "+pageNumber+" ---\n"+parts.join("").replace(/[ \t]+\n/g,"\n").trim());
+      pages.push("--- Page "+pageNumber+" ---\n"+(pageText||"[No text recognized]"));
       progress.style.width=Math.round(pageNumber/pdf.numPages*100)+"%";
-      statusText.textContent="Extracting page "+pageNumber+" of "+pdf.numPages+"…";
+      statusText.textContent="Processed page "+pageNumber+" of "+pdf.numPages+"…";
     }
     output.value=pages.join("\n\n");
     updateCounts();
-    statusText.textContent=output.value?"Text extracted. Review the result before using it.":"No selectable text was found. This may be a scanned PDF. Try the Image to Text OCR tool.";
+    statusText.textContent=ocrPages
+      ?"Text extracted. OCR used on "+ocrPages+" scanned page"+(ocrPages===1?"":"s")+". Review Hindi spellings and numbers."
+      :(output.value.includes("[No text recognized]")?"Some pages had no readable text. Try OCR with another language or a clearer PDF.":"Text extracted. Review the result before using it.");
   }catch(error){
     const message=String(error?.message||"");
     statusText.textContent=/password/i.test(message)?"This PDF is password-protected. Open it with permission and choose an unlocked copy.":message||"Could not extract text from this PDF.";
   }finally{
+    if(worker){try{await worker.terminate();}catch{}}
     busy=false;
+    clearButton.disabled=false;
     extractButton.disabled=!selectedFile;
   }
 });
-document.getElementById("clearButton").addEventListener("click",()=>{
+clearButton.addEventListener("click",()=>{
+  if(busy)return;
   selectedFile=null;
   fileInput.value="";
   fileLabel.textContent="Choose a PDF or drop it here";
@@ -312,7 +409,7 @@ document.getElementById("downloadButton").addEventListener("click",()=>{
   link.href=url;
   link.download="wordcnt-pdf-text.txt";
   link.click();
-  URL.revokeObjectURL(url);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
   statusText.textContent="Text file downloaded.";
 });
 document.getElementById("sendToCounter").addEventListener("click",()=>{

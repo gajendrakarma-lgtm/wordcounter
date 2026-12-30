@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to Text Converter Free — Extract PDF Text | Wordcnt</title>
+<meta name="description" content="Extract selectable text from a PDF for free in your browser. No AI, signup or file upload. Copy or download clean text from PDFs up to 25 MB.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Wordcnt">
+<meta name="theme-color" content="#4f46e5">
+<link rel="canonical" href="https://wordcnt.com/pdf-to-text">
+<link rel="alternate" hreflang="en" href="https://wordcnt.com/pdf-to-text">
+<link rel="alternate" hreflang="x-default" href="https://wordcnt.com/pdf-to-text">
+<link rel="icon" href="/favicon-512.png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free PDF to Text Converter — No AI, No Upload | Wordcnt">
+<meta property="og:description" content="Extract selectable PDF text in your browser. Copy or download the result for free.">
+<meta property="og:url" content="https://wordcnt.com/pdf-to-text">
+<meta property="og:image" content="https://wordcnt.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free PDF to Text Converter | Wordcnt">
+<meta name="twitter:description" content="Extract selectable text from a PDF in your browser. No AI or file upload.">
+<meta name="twitter:image" content="https://wordcnt.com/og.jpg">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Wordcnt PDF to Text Converter",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Web",
+  "url":"https://wordcnt.com/pdf-to-text",
+  "description":"A free browser-based tool to extract selectable text from PDF files.",
+  "isAccessibleForFree":true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://wordcnt.com/"},
+    {"@type":"ListItem","position":2,"name":"PDF to Text","item":"https://wordcnt.com/pdf-to-text"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How do I extract text from a PDF?","acceptedAnswer":{"@type":"Answer","text":"Choose a PDF and press Extract text. The browser reads its text layer page by page. You can then edit, copy or download the result."}},
+    {"@type":"Question","name":"Is this PDF to text converter free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool is free to use in your browser and does not require an account or an AI service."}},
+    {"@type":"Question","name":"Is my PDF uploaded?","acceptedAnswer":{"@type":"Answer","text":"The selected PDF is processed in your browser and is not sent to a Wordcnt upload server. The PDF.js library is loaded from a CDN when needed."}},
+    {"@type":"Question","name":"Why is no text extracted from my PDF?","acceptedAnswer":{"@type":"Answer","text":"A scanned PDF may contain page images instead of selectable text. Use an OCR tool to recognize text from those images. Password-protected PDFs must be unlocked by someone authorized before extraction."}}
+  ]
+}
+</script>
+<style>
+.pdftext-page{max-width:1000px;margin:0 auto;padding:24px 20px 64px}
+.pdftext-hero{text-align:center;padding:34px 12px 22px}
+.pdftext-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:0 auto 14px;max-width:850px}
+.pdftext-hero p{max-width:720px;margin:0 auto;color:#566078;font-size:1.05rem;line-height:1.7}
+.pdftext-shell{background:#fff;border:1px solid #e3e7f0;border-radius:22px;box-shadow:0 18px 48px rgba(35,43,74,.09);padding:clamp(18px,4vw,34px);margin:18px auto 40px}
+.pdftext-drop{min-height:150px;display:grid;place-content:center;text-align:center;border:2px dashed #b8c2dc;border-radius:16px;background:#f8f9ff;padding:22px;cursor:pointer}
+.pdftext-drop:focus-within,.pdftext-drop:hover{border-color:#4f46e5;background:#f4f3ff}
+.pdftext-drop strong{font-size:1.1rem;color:#20274a}
+.pdftext-drop span{color:#646d84;margin-top:7px}
+.pdftext-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.pdftext-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.pdftext-actions button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;background:#4f46e5;color:white}
+.pdftext-actions button.secondary{background:#eef0f7;color:#282d43}
+.pdftext-actions button:disabled{opacity:.55;cursor:wait}
+.pdftext-status{min-height:26px;color:#454d64}
+.pdftext-progress{height:8px;background:#e9ebf4;border-radius:8px;overflow:hidden;margin:8px 0 18px}
+.pdftext-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f46e5,#8b5cf6);transition:width .15s}
+.pdftext-output{width:100%;min-height:240px;resize:vertical;border:1px solid #cbd2e1;border-radius:10px;padding:14px;background:#fff;font:inherit;color:#202438;line-height:1.65}
+.pdftext-stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;color:#4c5368}
+.pdftext-stats span{background:#f1f2f8;border-radius:999px;padding:6px 11px}
+.pdftext-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0}
+.pdftext-info,.pdftext-faq{background:#fff;border:1px solid #e5e8f0;border-radius:16px;padding:22px}
+.pdftext-info h2,.pdftext-faq h2{font-size:1.35rem;margin:0 0 10px}
+.pdftext-info p,.pdftext-info li,.pdftext-faq p{color:#4f586f;line-height:1.7}
+.pdftext-info ol,.pdftext-info ul{padding-left:22px;margin-bottom:0}
+.pdftext-faq{margin:20px 0}
+.pdftext-faq h3{font-size:1rem;margin:20px 0 5px}
+.pdftext-faq p{margin:0}
+.pdftext-related a{display:inline-block;margin:6px 10px 6px 0}
+@media(max-width:680px){.pdftext-page{padding:12px 14px 44px}.pdftext-hero{padding-top:25px}.pdftext-content{grid-template-columns:1fr}.pdftext-shell{border-radius:16px}.pdftext-drop{min-height:130px}.pdftext-actions button{flex:1 1 auto}}
+</style>
+</head>
+<body class="static-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><a href="/" class="logo">Wordcnt<span>.</span></a><div class="tagline">Smart Word Counter</div></div>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="/">Word Counter</a>
+      <a href="/pdf-to-text">PDF to Text</a>
+      <a href="/image-to-text">Image to Text</a>
+      <a href="/audio-to-text">Audio to Text</a>
+      <a href="/tools">All Tools</a>
+    </nav>
+  </div>
+</header>
+<main class="pdftext-page">
+  <section class="pdftext-hero">
+    <h1>Free PDF to Text Converter</h1>
+    <p>Extract selectable text from a PDF in your browser. No AI service, account or file upload. Copy the text, download it, or send it to the Wordcnt counter.</p>
+  </section>
+
+  <section class="pdftext-shell" aria-labelledby="tool-title">
+    <h2 id="tool-title">Extract text from your PDF</h2>
+    <label class="pdftext-drop" for="pdfFile">
+      <strong id="fileLabel">Choose a PDF or drop it here</strong>
+      <span>PDF file · up to 25 MB · text-based PDFs</span>
+      <input id="pdfFile" type="file" accept="application/pdf,.pdf">
+    </label>
+    <div class="pdftext-actions">
+      <button id="extractButton" type="button" disabled>Extract text</button>
+      <button id="clearButton" class="secondary" type="button">Clear</button>
+    </div>
+    <p id="status" class="pdftext-status" role="status" aria-live="polite">Choose a PDF to begin.</p>
+    <div class="pdftext-progress" aria-hidden="true"><span id="progress"></span></div>
+    <label for="output"><strong>Extracted text</strong></label>
+    <textarea id="output" class="pdftext-output" placeholder="Your PDF text will appear here. You can edit it before copying." spellcheck="false"></textarea>
+    <div class="pdftext-stats" aria-live="polite">
+      <span><strong id="wordCount">0</strong> words</span>
+      <span><strong id="charCount">0</strong> characters</span>
+      <span><strong id="pageCount">0</strong> pages</span>
+    </div>
+    <div class="pdftext-actions">
+      <button id="copyButton" class="secondary" type="button">Copy text</button>
+      <button id="downloadButton" class="secondary" type="button">Download .txt</button>
+      <button id="sendToCounter" class="secondary" type="button">Open in Word Counter</button>
+    </div>
+  </section>
+
+  <div class="pdftext-content">
+    <section class="pdftext-info">
+      <h2>How to convert PDF to text</h2>
+      <ol>
+        <li>Select a PDF file from your phone or computer.</li>
+        <li>Choose <strong>Extract text</strong> and follow the page progress.</li>
+        <li>Review and edit the extracted text, then copy or download it.</li>
+      </ol>
+    </section>
+    <section class="pdftext-info">
+      <h2>What this tool can extract</h2>
+      <p>This tool reads text already embedded in digital PDFs, such as exported documents, reports and e-books. It keeps page breaks in the result so you can follow where the text came from.</p>
+    </section>
+    <section class="pdftext-info">
+      <h2>Scanned PDFs and OCR</h2>
+      <p>A scanned PDF is often a set of page images with no selectable text. This fast extractor cannot read those image-only pages. For a photo or screenshot, try our <a href="/image-to-text">Image to Text OCR tool</a>. OCR can make recognition mistakes, so review the output.</p>
+    </section>
+    <section class="pdftext-info">
+      <h2>Privacy and file limits</h2>
+      <p>PDF text is processed in your browser. The file is not sent to a Wordcnt upload server. PDF.js is loaded from a CDN when you start extraction. Files are limited to 25 MB and 100 pages to keep processing practical on phones and other devices.</p>
+    </section>
+  </div>
+
+  <section class="pdftext-faq">
+    <h2>PDF to text questions</h2>
+    <h3>Is this PDF text extractor free?</h3>
+    <p>Yes. Extract, copy and download text for free. No AI API or account is needed.</p>
+    <h3>Why did the tool extract no text?</h3>
+    <p>The PDF may be scanned or image-only, protected by a password, or use an unusual text encoding. This tool reads an embedded text layer and does not run OCR on PDF pages.</p>
+    <h3>Will the result keep the PDF layout?</h3>
+    <p>No. The output is plain text. It is useful for reading, searching and word counting, but does not preserve columns, fonts, images or exact page layout.</p>
+    <h3>Does it work on iPhone and Android?</h3>
+    <p>Yes, in modern mobile browsers. Large PDFs can take longer and use more memory, so the file and page limits are in place.</p>
+  </section>
+
+  <section class="pdftext-related" aria-label="Related tools">
+    <h2>More free tools</h2>
+    <a href="/">Word Counter</a>
+    <a href="/image-to-text">Image to Text OCR</a>
+    <a href="/audio-to-text">Audio to Text</a>
+    <a href="/character-counter">Character Counter</a>
+    <a href="/tools">Browse all tools</a>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/">Word Counter</a><a href="/pdf-to-text">PDF to Text</a>
+    <a href="/image-to-text">Image to Text</a><a href="/character-counter">Character Counter</a>
+    <a href="/about-us">About</a><a href="/privacy">Privacy</a><a href="/contact">Contact</a>
+  </div>
+  <p class="footer-line">&copy; <span id="year"></span> Wordcnt.com · Browser-based writing tools</p>
+</footer>
+<script>
+const fileInput=document.getElementById("pdfFile");
+const fileLabel=document.getElementById("fileLabel");
+const extractButton=document.getElementById("extractButton");
+const output=document.getElementById("output");
+const statusText=document.getElementById("status");
+const progress=document.getElementById("progress");
+let selectedFile=null;
+let busy=false;
+let pdfjsPromise=null;
+document.getElementById("year").textContent=new Date().getFullYear();
+
+function updateCounts(){
+  const text=output.value.trim();
+  document.getElementById("wordCount").textContent=text?text.split(/\s+/u).filter(Boolean).length:0;
+  document.getElementById("charCount").textContent=output.value.length;
+}
+output.addEventListener("input",updateCounts);
+
+function selectFile(file){
+  if(!file)return;
+  if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){
+    statusText.textContent="Please choose a PDF file.";
+    selectedFile=null;
+    extractButton.disabled=true;
+    return;
+  }
+  if(file.size>25*1024*1024){
+    statusText.textContent="This PDF is larger than 25 MB. Choose a smaller file.";
+    selectedFile=null;
+    extractButton.disabled=true;
+    return;
+  }
+  selectedFile=file;
+  fileLabel.textContent=file.name;
+  extractButton.disabled=false;
+  statusText.textContent="PDF ready. Choose Extract text to begin.";
+  progress.style.width="0%";
+}
+fileInput.addEventListener("change",()=>selectFile(fileInput.files[0]));
+const dropZone=document.querySelector(".pdftext-drop");
+dropZone.addEventListener("dragover",event=>event.preventDefault());
+dropZone.addEventListener("drop",event=>{
+  event.preventDefault();
+  selectFile(event.dataTransfer.files[0]);
+});
+async function loadPdfJs(){
+  if(window.pdfjsLib)return window.pdfjsLib;
+  if(!pdfjsPromise){
+    pdfjsPromise=new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      script.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+      script.crossOrigin="anonymous";
+      script.onload=()=>resolve(window.pdfjsLib);
+      script.onerror=()=>reject(new Error("PDF reader could not load. Check your connection and try again."));
+      document.head.appendChild(script);
+    });
+  }
+  return pdfjsPromise;
+}
+extractButton.addEventListener("click",async()=>{
+  if(!selectedFile||busy)return;
+  busy=true;
+  extractButton.disabled=true;
+  statusText.textContent="Opening PDF…";
+  progress.style.width="0%";
+  try{
+    const pdfjs=await loadPdfJs();
+    if(!pdfjs)throw new Error("PDF reader did not start. Please reload and try again.");
+    pdfjs.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const data=new Uint8Array(await selectedFile.arrayBuffer());
+    const pdf=await pdfjs.getDocument({data}).promise;
+    document.getElementById("pageCount").textContent=pdf.numPages;
+    if(pdf.numPages>100)throw new Error("This PDF has more than 100 pages. Please use a shorter file.");
+    let pages=[];
+    for(let pageNumber=1;pageNumber<=pdf.numPages;pageNumber++){
+      const page=await pdf.getPage(pageNumber);
+      const content=await page.getTextContent();
+      const parts=[];
+      for(const item of content.items){
+        if(typeof item.str!=="string")continue;
+        parts.push(item.str);
+        parts.push(item.hasEOL?"\n":" ");
+      }
+      pages.push("--- Page "+pageNumber+" ---\n"+parts.join("").replace(/[ \t]+\n/g,"\n").trim());
+      progress.style.width=Math.round(pageNumber/pdf.numPages*100)+"%";
+      statusText.textContent="Extracting page "+pageNumber+" of "+pdf.numPages+"…";
+    }
+    output.value=pages.join("\n\n");
+    updateCounts();
+    statusText.textContent=output.value?"Text extracted. Review the result before using it.":"No selectable text was found. This may be a scanned PDF. Try the Image to Text OCR tool.";
+  }catch(error){
+    const message=String(error?.message||"");
+    statusText.textContent=/password/i.test(message)?"This PDF is password-protected. Open it with permission and choose an unlocked copy.":message||"Could not extract text from this PDF.";
+  }finally{
+    busy=false;
+    extractButton.disabled=!selectedFile;
+  }
+});
+document.getElementById("clearButton").addEventListener("click",()=>{
+  selectedFile=null;
+  fileInput.value="";
+  fileLabel.textContent="Choose a PDF or drop it here";
+  output.value="";
+  updateCounts();
+  document.getElementById("pageCount").textContent="0";
+  progress.style.width="0%";
+  statusText.textContent="Choose a PDF to begin.";
+  extractButton.disabled=true;
+});
+document.getElementById("copyButton").addEventListener("click",async()=>{
+  if(!output.value.trim()){statusText.textContent="There is no text to copy yet.";return;}
+  try{await navigator.clipboard.writeText(output.value);statusText.textContent="Text copied to clipboard.";}
+  catch{output.focus();output.select();statusText.textContent="Select the text and copy it using your device menu.";}
+});
+document.getElementById("downloadButton").addEventListener("click",()=>{
+  if(!output.value.trim()){statusText.textContent="There is no text to download yet.";return;}
+  const url=URL.createObjectURL(new Blob([output.value],{type:"text/plain;charset=utf-8"}));
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="wordcnt-pdf-text.txt";
+  link.click();
+  URL.revokeObjectURL(url);
+  statusText.textContent="Text file downloaded.";
+});
+document.getElementById("sendToCounter").addEventListener("click",()=>{
+  if(!output.value.trim()){statusText.textContent="Extract or enter some text first.";return;}
+  sessionStorage.setItem("wordcnt-pdf-extracted-text",output.value);
+  window.location.href="/";
+});
+</script>
+</body>
+</html>

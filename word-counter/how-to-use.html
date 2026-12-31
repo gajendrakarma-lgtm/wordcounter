@@ -25,23 +25,28 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How do I count words in Wordcnt?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Simply type or paste your text into the text box on the Wordcnt homepage. Word count updates instantly as you type. No login or signup required." }
+      "name": "How is my text processed?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Word counting runs in your browser. PDF and image OCR also run in the browser, though OCR engine and language files may download from a CDN. Audio transcription can use a configured service. Check the relevant tool’s privacy note before submitting sensitive text or media." }
     },
     {
       "@type": "Question",
       "name": "Does Wordcnt work for Hindi text?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Wordcnt accurately counts Hindi words, characters and matras using Unicode-aware logic. It also supports mixed Hindi and English text." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Wordcnt uses Unicode-aware counting logic that handles Hindi words, matras, combined letters and mixed Hindi-English sentences." }
     },
     {
       "@type": "Question",
-      "name": "Is my text safe on Wordcnt?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. All processing happens inside your browser. Word counting runs in your browser. Other tools may use external services; review the relevant tool page before submitting sensitive text or media." }
+      "name": "Is there a word limit on how much text I can paste?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There is no fixed word-count target, but browser memory and device performance can limit very large inputs." }
     },
     {
       "@type": "Question",
-      "name": "Can I import a PDF into Wordcnt?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open PDF to Text, choose a PDF within the page’s displayed limits, and extract selectable text. Scanned pages can use the available Hindi or English OCR option." }
+      "name": "Can I use Wordcnt on mobile?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Wordcnt is responsive and works on modern mobile browsers, including Chrome, Safari and Firefox on Android and iOS." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Wordcnt free to use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Wordcnt is free to use without login or subscription." }
     }
   ]
 }
@@ -115,47 +120,22 @@ if (location.hostname.endsWith("pages.dev")) {
     <div class="how-tool-card-header"><div class="how-tool-icon">&#128221;</div><h2>1. Word Counter</h2></div>
     <span class="how-tool-tag">Most Used</span>
     <p>The word counter is the core tool of Wordcnt. It counts words instantly as you type or paste text. Works accurately for English, Hindi and mixed-language text using Unicode-aware logic.</p>
-<p>
-You can directly use the 
-<a href="/">Word Counter tool</a> 
-to start counting instantly.
-</p>
-<p>
-For detailed analysis, try our 
-<a href="/character-counter">character counter tool</a>.
-</p>
-
 <ul class="how-tool-steps">
-  <li>Paste your text into the box</li>
-      
-      <li>Go to the <a href="/" style="color:#4f46e5;">Wordcnt homepage</a></li>
-      <li>Type or paste your text into the text box</li>
-      <li>Word count updates live - no button needed</li>
-      <li>Use for essays, articles, exam answers or any writing</li>
+      <li>Open the <a href="/">Wordcnt word counter</a>.</li>
+      <li>Type or paste your text into the text box.</li>
+      <li>Read the live word count and other stats; no button is needed.</li>
+      <li>For character limits, use the <a href="/character-counter">character counter</a>.</li>
     </ul>
-    <p>
-You can directly use the 
-<a href="/">Word Counter tool</a> 
-to start counting instantly.
-</p>
-    <div class="how-tip-box"><strong>&#128161; Tip:</strong> For UPSC exam answers, use the target selector to set a word limit of 150 or 250 words and track your answer length in real time.</div>
+    <div class="how-tip-box"><strong>&#128161; Tip:</strong> The homepage target selector offers 300, 500, 1000 and 1500 words. For a different exam limit, use the live count to track it manually.</div>
   </div>
 
   <div class="how-tool-card">
     <div class="how-tool-card-header"><div class="how-tool-icon">&#128288;</div><h2>2. Character Counter</h2></div>
     <p>Shows total characters with spaces and without spaces. Useful for social media posts, SMS, SEO meta tags and form fields with character limits.</p>
     <ul class="how-tool-steps">
-<p>
-You can directly use the 
-<a href="/">Word Counter tool</a> 
-to start counting instantly.
-</p>
-
-<ul class="how-tool-steps">
-  <li>Paste your text into the box</li>
-      <li>See total characters and characters without spaces instantly</li>
-      <li>Check against Twitter (280), Instagram bio (150) or SMS (160) limits</li>
-      <li>For a dedicated tool, visit the <a href="/character-counter" style="color:#4f46e5;">Character Counter page</a></li>
+      <li>Open the <a href="/character-counter">character counter</a> and paste your text.</li>
+      <li>Compare the counts with and without spaces.</li>
+      <li>Check the current platform or form limit before submitting.</li>
     </ul>
   </div>
 
@@ -209,7 +189,7 @@ to create content quickly.
 
   <div class="how-tool-card">
     <div class="how-tool-card-header"><div class="how-tool-icon">&#128196;</div><h2>7. PDF to Text Analyzer</h2></div>
-    <p>Upload any PDF file and Wordcnt will extract the text and count words, characters and reading time instantly.</p>
+    <p>Import a PDF within the file and page limits shown by the tool. It extracts selectable text and updates the word, character and reading-time counts. Scanned pages may need OCR.</p>
     <ul class="how-tool-steps">
       <li>Click the <strong>Import PDF</strong> button below the text box</li>
       <li>Select a PDF within the current tool’s displayed file and page limits</li>
@@ -272,7 +252,7 @@ You can also convert audio files using our
 
   <div class="how-faq-item" onclick="this.classList.toggle('open')">
     <div class="how-faq-q">How is my text processed? <span class="how-faq-arrow">&#9660;</span></div>
-    <div class="how-faq-a">No. All processing happens inside your browser. Your text is never sent to any server, stored or shared with anyone.</div>
+    <div class="how-faq-a">Word counting runs in your browser. PDF and image OCR also run in the browser, though OCR engine and language files may download from a CDN. Audio transcription can use a configured service. Check the relevant tool’s privacy note before submitting sensitive text or media.</div>
   </div>
   <div class="how-faq-item" onclick="this.classList.toggle('open')">
     <div class="how-faq-q">Does Wordcnt work for Hindi text? <span class="how-faq-arrow">&#9660;</span></div>

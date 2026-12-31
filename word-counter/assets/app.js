@@ -95,10 +95,21 @@ let pastePageScrollY = null;
 let pasteTextareaHeight = null;
 
 if (textarea) {
-  textarea.addEventListener("paste", () => {
+  textarea.addEventListener("paste", (event) => {
+    const clipboardText = event.clipboardData?.getData("text/plain");
+    if (typeof clipboardText !== "string" || clipboardText.length === 0) return;
+
+    // Insert pasted text ourselves so the browser does not jump the document
+    // to the textarea's new caret position after a large paste.
+    event.preventDefault();
     resetTypingSpeed();
     pastePageScrollY = window.scrollY;
     pasteTextareaHeight = textarea.getBoundingClientRect().height;
+
+    const start = textarea.selectionStart ?? textarea.value.length;
+    const end = textarea.selectionEnd ?? start;
+    textarea.setRangeText(clipboardText, start, end, "end");
+    textarea.dispatchEvent(new Event("input", { bubbles: true }));
   });
 }
 
@@ -596,7 +607,9 @@ if (textarea) {
       pastePageScrollY = null;
       pasteTextareaHeight = null;
       requestAnimationFrame(() => {
-        window.scrollTo({ top: pageScrollY, behavior: "auto" });
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: pageScrollY, behavior: "auto" });
+        });
       });
     }
   });

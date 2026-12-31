@@ -106,6 +106,12 @@
     .lp { background: transparent; border: 0.5px solid var(--bl); color: var(--t2); font-family: var(--body); font-size: .72rem; font-weight: 500; padding: .26rem .75rem; border-radius: 100px; cursor: pointer; transition: all .15s; outline: none; white-space: nowrap; flex-shrink: 0; }
     .lp:hover { border-color: var(--ac); color: var(--ac); background: var(--acbg); }
     .lp.on { background: var(--ac); border-color: var(--ac); color: #fff; font-weight: 600; }
+    .lang-select { appearance: none; flex: 0 0 auto; max-width: 12.5rem; border: 1px solid var(--bm); border-radius: 100px; background: var(--bg1); color: var(--t1); padding: .3rem 2rem .3rem .75rem; font: 500 .72rem var(--body); cursor: pointer; }
+    .lang-select:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+    .language-hint { margin: 0; padding: .4rem 1rem; border-bottom: 0.5px solid var(--bl); background: var(--bg2); color: var(--t3); font-size: .68rem; line-height: 1.5; }
+    .status-row.is-err { color: var(--red); }
+    .status-row.is-err .sdot { background: var(--red); }
+    @media (max-width: 480px) { .lang-select { max-width: 10rem; font-size: .68rem; } }
 
     /* STATS BAR */
     .stats-bar { display: flex; align-items: center; justify-content: space-between; padding: .45rem 1rem; border-bottom: 0.5px solid var(--bl); background: var(--bg1); }
@@ -308,6 +314,24 @@
       <!-- LANG BAR -->
       <div class="lang-bar" role="toolbar" aria-label="Language selection">
         <span class="lang-lbl">Lang</span>
+        <select class="lang-select" id="langSelect" aria-label="Choose speech language">
+          <option value="hi-IN" selected>Hindi (India)</option>
+          <option value="en-IN">English (India)</option>
+          <option value="en-US">English (United States)</option>
+          <option value="en-GB">English (United Kingdom)</option>
+          <option value="mr-IN">Marathi</option><option value="gu-IN">Gujarati</option><option value="bn-IN">Bengali (India)</option>
+          <option value="ta-IN">Tamil</option><option value="te-IN">Telugu</option><option value="pa-IN">Punjabi</option>
+          <option value="kn-IN">Kannada</option><option value="ml-IN">Malayalam</option><option value="ur-PK">Urdu</option>
+          <option value="ne-NP">Nepali</option><option value="si-LK">Sinhala</option><option value="ar-SA">Arabic</option>
+          <option value="de-DE">German</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option>
+          <option value="it-IT">Italian</option><option value="pt-BR">Portuguese (Brazil)</option><option value="ru-RU">Russian</option>
+          <option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="zh-CN">Chinese (Mandarin)</option>
+          <option value="id-ID">Indonesian</option><option value="ms-MY">Malay</option><option value="th-TH">Thai</option>
+          <option value="vi-VN">Vietnamese</option><option value="tr-TR">Turkish</option><option value="nl-NL">Dutch</option>
+          <option value="pl-PL">Polish</option><option value="uk-UA">Ukrainian</option><option value="he-IL">Hebrew</option>
+          <option value="fa-IR">Persian</option><option value="sw-KE">Swahili</option><option value="fil-PH">Filipino</option>
+          <option value="el-GR">Greek</option>
+        </select>
         <button class="lp on" data-lang="hi-IN" onclick="selLang(this)" aria-pressed="true">🇮🇳 Hindi</button>
         <button class="lp" data-lang="en-IN" onclick="selLang(this)" aria-pressed="false">English (IN)</button>
         <button class="lp" data-lang="en-US" onclick="selLang(this)" aria-pressed="false">English (US)</button>
@@ -321,6 +345,7 @@
         <button class="lp" data-lang="ml-IN" onclick="selLang(this)" aria-pressed="false">മലയാളം</button>
         <button class="lp" data-lang="ur-PK" onclick="selLang(this)" aria-pressed="false">اردو</button>
       </div>
+      <p class="language-hint">Best result ke liye jis bhasha mein bol rahe hain, wahi select karein. Browser speech support aur background noise se pehchaan badal sakti hai; mixed-language automatic detection guaranteed nahi hai.</p>
 
       <!-- STATS BAR -->
       <div class="stats-bar">
@@ -508,6 +533,7 @@
   const waveWrap  = document.getElementById('waveWrap');
   const toastEl   = document.getElementById('toastEl');
   const browserWarn = document.getElementById('browserWarn');
+  const langSelect = document.getElementById('langSelect');
 
   document.getElementById('yearEl').textContent = new Date().getFullYear();
 
@@ -539,21 +565,41 @@
   let lastFinalIdx = 0;   // ← FIX: track processed result index to prevent repeats
   let toastTimer = null;
   let restartTmr = null;
+  let restartDelay = 250;
   let silenceTmr = null;
   let waveAF = null;
   let audioCtx = null;
+  let micStream = null;
   let analyser = null;
   let dataArr = null;
 
   // ── LANGUAGE SELECT ──
   window.selLang = function (el) {
-    document.querySelectorAll('.lp').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed','false'); });
-    el.classList.add('on');
-    el.setAttribute('aria-pressed','true');
-    lang = el.dataset.lang;
-    if (rec) rec.lang = lang;
-    showToast('Language: ' + el.textContent.trim());
+    const nextLang = el.dataset.lang || el.value;
+    if (!nextLang) return;
+
+    lang = nextLang;
+    document.querySelectorAll('.lp[data-lang]').forEach(b => {
+      const active = b.dataset.lang === lang;
+      b.classList.toggle('on', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    if (langSelect) langSelect.value = lang;
+
+    const label = el.tagName === 'SELECT'
+      ? el.options[el.selectedIndex].textContent
+      : el.textContent.trim();
+    showToast('Language: ' + label);
+
+    if (rec) {
+      rec.lang = lang;
+      if (isOn) {
+        clearTimeout(restartTmr);
+        try { rec.stop(); } catch (ex) {}
+      }
+    }
   };
+  if (langSelect) langSelect.addEventListener('change', function () { window.selLang(this); });
 
   // ── STATS ──
   function updStats() {
@@ -563,7 +609,10 @@
     ccEl.textContent = outTa.value.length;
     rtEl.textContent = w ? Math.ceil(w / 200) : 0;
   }
-  outTa.addEventListener('input', updStats);
+  outTa.addEventListener('input', function () {
+    finalTxt = outTa.value;
+    updStats();
+  });
 
   // ── WAVE ──
   function startWave() {
@@ -600,14 +649,15 @@
   async function initAudio() {
     if (audioCtx) return;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
+      micStream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
       });
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 256;
       dataArr = new Uint8Array(analyser.frequencyBinCount);
-      audioCtx.createMediaStreamSource(stream).connect(analyser);
+      audioCtx.createMediaStreamSource(micStream).connect(analyser);
     } catch(e) {}
   }
 
@@ -630,6 +680,7 @@
     r.lang            = lang;
 
     r.onstart = function () {
+      restartDelay = 250;
       setStatus('is-live', '🔴 Recording… bolo ab');
       micBtn.classList.add('is-rec');
       micBtn.setAttribute('aria-pressed','true');
@@ -672,23 +723,20 @@
 
     r.onerror = function (e) {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
-        showToast('⚠ Microphone permission deny hua — browser settings mein allow karein');
-        setStatus('', 'Mic permission allow karein → reload karein');
+        showToast('⚠ Microphone permission allow karein');
         stop_rec();
+        setStatus('is-err', 'Mic permission allow karein → browser settings check karein');
         return;
       }
-      if (e.error === 'no-speech') {
-        // Normal — just means silence, don't show error
+      if (e.error === 'audio-capture') {
+        showToast('Microphone kisi aur app mein busy ho sakta hai');
+        stop_rec();
+        setStatus('is-err', 'Microphone unavailable — mic connection check karein');
         return;
       }
-      // network/aborted — restart silently
-      if (isOn && (e.error === 'network' || e.error === 'aborted')) {
-        clearTimeout(restartTmr);
-        restartTmr = setTimeout(() => {
-          if (isOn && rec) {
-            try { rec.start(); } catch(ex) {}
-          }
-        }, 200);
+      if (e.error === 'no-speech') return;
+      if (e.error === 'network') {
+        setStatus('is-live', 'Connection issue — reconnecting…');
       }
     };
 
@@ -696,24 +744,31 @@
       clearTimeout(silenceTmr);
       interimEl.textContent = '';
       if (isOn) {
-        clearTimeout(restartTmr);
-        restartTmr = setTimeout(() => {
-          if (!isOn) return;
-          // ── Mobile fix: rebuild rec to avoid stale state ──
-          const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
-          if (isMobile) {
-            rec = buildRec();
-          } else {
-            rec.lang = lang; // refresh lang in case changed
-          }
-          try { rec.start(); } catch(ex) {}
-        }, 150);
+        scheduleRestart();
       } else {
         ui_stopped();
       }
     };
 
     return r;
+  }
+
+  function scheduleRestart() {
+    if (!isOn) return;
+    clearTimeout(restartTmr);
+    const delay = restartDelay;
+    restartDelay = Math.min(Math.ceil(restartDelay * 1.7), 5000);
+    restartTmr = setTimeout(() => {
+      if (!isOn) return;
+      const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+      if (isMobile) rec = buildRec();
+      else if (rec) rec.lang = lang;
+      try {
+        if (rec) rec.start();
+      } catch (ex) {
+        scheduleRestart();
+      }
+    }, delay);
   }
 
   function resetSilence(r) {
@@ -765,6 +820,16 @@
     if (rec) {
       try { rec.stop(); } catch(ex) {}
     }
+    if (micStream) {
+      micStream.getTracks().forEach(track => track.stop());
+      micStream = null;
+    }
+    if (audioCtx && audioCtx.state !== 'closed') {
+      audioCtx.close().catch(() => {});
+    }
+    audioCtx = null;
+    analyser = null;
+    dataArr = null;
     ui_stopped();
   }
 

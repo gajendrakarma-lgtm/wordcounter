@@ -91,11 +91,14 @@ function resetTypingSpeed() {
 }
 
 /* Paste → speed reset */
-if(textarea){
-textarea.addEventListener("paste", () => {
+let pastePageScrollY = null;
 
-  resetTypingSpeed();
-}); }
+if (textarea) {
+  textarea.addEventListener("paste", () => {
+    resetTypingSpeed();
+    pastePageScrollY = window.scrollY;
+  });
+}
 
 
 /* Key typing */
@@ -548,12 +551,9 @@ function autoGrowTextarea(el) {
   el.style.height = "auto";
 
   let newHeight = el.scrollHeight;
-  const maxHeight = window.innerWidth > 900
-    ? Math.max(260, Math.min(600, window.innerHeight - 500))
-    : 700;
 
-  if (newHeight > maxHeight) {
-    newHeight = maxHeight;
+  if (newHeight > 700) {
+    newHeight = 700;
     el.style.overflowY = "auto";
   } else {
     el.style.overflowY = "hidden";
@@ -581,7 +581,15 @@ if (textarea) {
     localStorage.setItem(STORAGE_KEY, textarea.value);
     autoGrowTextarea(textarea);
     countText();
-    
+
+    if (pastePageScrollY !== null) {
+      const pageScrollY = pastePageScrollY;
+      pastePageScrollY = null;
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: pageScrollY, behavior: "instant" });
+        textarea.scrollTop = textarea.scrollHeight;
+      });
+    }
   });
 }
 

@@ -108,6 +108,9 @@
     .lp.on { background: var(--ac); border-color: var(--ac); color: #fff; font-weight: 600; }
     .lang-select { appearance: none; flex: 0 0 auto; max-width: 12.5rem; border: 1px solid var(--bm); border-radius: 100px; background: var(--bg1); color: var(--t1); padding: .3rem 2rem .3rem .75rem; font: 500 .72rem var(--body); cursor: pointer; }
     .lang-select:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+    .language-hint { margin: 0; padding: .4rem 1rem; border-bottom: 0.5px solid var(--bl); background: var(--bg2); color: var(--t3); font-size: .68rem; line-height: 1.5; }
+    .status-row.is-err { color: var(--red); }
+    .status-row.is-err .sdot { background: var(--red); }
     @media (max-width: 480px) { .lang-select { max-width: 10rem; font-size: .68rem; } }
 
     /* STATS BAR */
@@ -311,7 +314,6 @@
       <!-- LANG BAR -->
       <div class="lang-bar" role="toolbar" aria-label="Language selection">
         <span class="lang-lbl">Lang</span>
-        <label class="sr-only" for="langSelect">Choose speech language</label>
         <select class="lang-select" id="langSelect" aria-label="Choose speech language">
           <option value="hi-IN" selected>Hindi (India)</option>
           <option value="en-IN">English (India)</option>
@@ -567,6 +569,7 @@
   let silenceTmr = null;
   let waveAF = null;
   let audioCtx = null;
+  let micStream = null;
   let analyser = null;
   let dataArr = null;
 
@@ -646,14 +649,15 @@
   async function initAudio() {
     if (audioCtx) return;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
+      micStream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
       });
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 256;
       dataArr = new Uint8Array(analyser.frequencyBinCount);
-      audioCtx.createMediaStreamSource(stream).connect(analyser);
+      audioCtx.createMediaStreamSource(micStream).connect(analyser);
     } catch(e) {}
   }
 
@@ -816,6 +820,16 @@
     if (rec) {
       try { rec.stop(); } catch(ex) {}
     }
+    if (micStream) {
+      micStream.getTracks().forEach(track => track.stop());
+      micStream = null;
+    }
+    if (audioCtx && audioCtx.state !== 'closed') {
+      audioCtx.close().catch(() => {});
+    }
+    audioCtx = null;
+    analyser = null;
+    dataArr = null;
     ui_stopped();
   }
 

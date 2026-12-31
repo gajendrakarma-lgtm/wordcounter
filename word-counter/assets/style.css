@@ -1008,6 +1008,16 @@ textarea::placeholder{
   border:1px solid #eef0f6;
 }
 
+@media (min-width: 901px) {
+  .tools-right {
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 .tools-right .stats{
   display:grid;
   grid-template-columns:1fr 1fr;

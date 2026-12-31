@@ -548,9 +548,12 @@ function autoGrowTextarea(el) {
   el.style.height = "auto";
 
   let newHeight = el.scrollHeight;
+  const maxHeight = window.innerWidth > 900
+    ? Math.max(260, Math.min(600, window.innerHeight - 500))
+    : 700;
 
-  if (newHeight > 700) {
-    newHeight = 700;
+  if (newHeight > maxHeight) {
+    newHeight = maxHeight;
     el.style.overflowY = "auto";
   } else {
     el.style.overflowY = "hidden";

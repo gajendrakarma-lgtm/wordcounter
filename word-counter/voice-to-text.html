@@ -724,14 +724,14 @@
     r.onerror = function (e) {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
         showToast('⚠ Microphone permission allow karein');
-        setStatus('', 'Mic permission allow karein → browser settings check karein');
         stop_rec();
+        setStatus('is-err', 'Mic permission allow karein → browser settings check karein');
         return;
       }
       if (e.error === 'audio-capture') {
-        setStatus('is-err', 'Microphone unavailable — mic connection check karein');
         showToast('Microphone kisi aur app mein busy ho sakta hai');
         stop_rec();
+        setStatus('is-err', 'Microphone unavailable — mic connection check karein');
         return;
       }
       if (e.error === 'no-speech') return;

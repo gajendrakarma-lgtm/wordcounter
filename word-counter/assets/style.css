@@ -4,7 +4,7 @@
   --bg:#f6f7fb;
   --card:#ffffff;
   --text:#0f172a;
-  --muted:#6b7280;
+  --muted:#4b5563;
   --primary:#4f46e5;
   --primary-soft:#eef2ff;
   --border:#e5e7eb;
@@ -200,7 +200,7 @@ button:active{
 }
 .muted{
   font-size:12px;
-  color:#9ca3af;
+  color:#4b5563;
   display:block;
   margin-top:2px;
 }
@@ -2690,7 +2690,7 @@ box-sizing:border-box;
 .footer-line {
   text-align: center;
   font-size: 0.78rem;
-  color: #6366f1;
+  color: #4338ca;
   font-weight: 500;
   letter-spacing: 0.2px;
 }

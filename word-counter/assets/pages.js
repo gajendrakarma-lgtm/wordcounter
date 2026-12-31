@@ -1,3 +1,10 @@
+function visibleCharacterCount(value) {
+  if (typeof Intl !== "undefined" && Intl.Segmenter) {
+    return Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(value)).length;
+  }
+  return Array.from(value).length;
+}
+
 /* ================================================
    pages.js — Wordcnt
    All page-specific JS in one file.
@@ -64,10 +71,10 @@ function updateAll() {
   var paras   = raw === "" ? 0 : raw.split(/\n\s*\n/).filter(function (p) {
     return p.trim().length > 0;
   }).length;
-  var chars   = raw.length;
+  var chars   = visibleCharacterCount(raw);
 
   document.getElementById("totalChars").textContent    = chars;
-  document.getElementById("noSpaceChars").textContent  = noSpace.length;
+  document.getElementById("noSpaceChars").textContent  = visibleCharacterCount(noSpace);
   document.getElementById("wordCount").textContent     = words;
   document.getElementById("lineCount").textContent     = lines;
   document.getElementById("sentenceCount").textContent = sents;
@@ -111,7 +118,7 @@ function countWords() {
   var words = text === "" ? 0 : text.split(/\s+/).filter(function (w) {
     return w.length > 0;
   }).length;
-  var chars    = document.getElementById("upscText").value.length;
+  var chars    = visibleCharacterCount(document.getElementById("upscText").value);
   var readMins = words > 0 ? Math.ceil(words / 200) : 0;
 
   document.getElementById("wCount").textContent = words;
@@ -233,7 +240,7 @@ function sscCountWords() {
   var words   = trimmed === "" ? 0 : trimmed.split(/\s+/).filter(function (w) {
     return w.length > 0;
   }).length;
-  var chars = text.length;
+  var chars = visibleCharacterCount(text);
   var mins  = words > 0 ? Math.ceil(words / 200) : 0;
 
   document.getElementById("wCount").textContent = words;
@@ -337,7 +344,7 @@ function _essayCountWords(text) {
 }
 
 function _essayCountChars(text) {
-  return text.replace(/\s/g, "").length;
+  return visibleCharacterCount(text.replace(/\s/g, ""));
 }
 
 function _essayCountSentences(text) {

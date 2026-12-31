@@ -92,11 +92,13 @@ function resetTypingSpeed() {
 
 /* Paste → speed reset */
 let pastePageScrollY = null;
+let pasteTextareaHeight = null;
 
 if (textarea) {
   textarea.addEventListener("paste", () => {
     resetTypingSpeed();
     pastePageScrollY = window.scrollY;
+    pasteTextareaHeight = textarea.getBoundingClientRect().height;
   });
 }
 
@@ -548,6 +550,13 @@ function detectLanguage(text){
 ================================ */
 
 function autoGrowTextarea(el) {
+  // Keep pasted content inside the editor so the metrics stay in place.
+  if (pasteTextareaHeight !== null) {
+    el.style.height = pasteTextareaHeight + "px";
+    el.style.overflowY = "auto";
+    return;
+  }
+
   el.style.height = "auto";
 
   let newHeight = el.scrollHeight;
@@ -585,9 +594,9 @@ if (textarea) {
     if (pastePageScrollY !== null) {
       const pageScrollY = pastePageScrollY;
       pastePageScrollY = null;
+      pasteTextareaHeight = null;
       requestAnimationFrame(() => {
-        window.scrollTo({ top: pageScrollY, behavior: "instant" });
-        textarea.scrollTop = textarea.scrollHeight;
+        window.scrollTo({ top: pageScrollY, behavior: "auto" });
       });
     }
   });
